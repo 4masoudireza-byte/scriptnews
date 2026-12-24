@@ -16,7 +16,8 @@
     "d6af5bfcd072dfffd76145ff649a7a781ebc3848c287e7bd53b3b945c097c352",
     "c467f82ca10ec547721f8fd49f5489877af93f6ccc74476297c4d761273c8749",
     "a457485173a59d339456c86a690b2004523b56b51d54d4d0ba79d0728f5cff2c",
-    "eae944e4262dd54ebbb2d584f5fd6a05bd3e6e3bd936f8ee2f7895548a559309"
+    "eae944e4262dd54ebbb2d584f5fd6a05bd3e6e3bd936f8ee2f7895548a559309",
+    "ac89407cdaedaaa91cca65c1c80fd07f5e22463a097fe2069cc69e4b6daa399a"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -35,7 +36,8 @@
     "گیشه روزانه سینما در روز پدر با میزبانی از ۳ فیلم جدید، نسبتا خوب سپری شد",
     "فیلم‌ “غریبه”؛ برنده جشنواره دهوک",
     "Go Into The Story Interview (Part 3): Jordan Santacana",
-    "Önce senarist değişti, sonra kadro genişledi: Sevdan Bir Ateş’e yeni transfer - Ensonhaber"
+    "Önce senarist değişti, sonra kadro genişledi: Sevdan Bir Ateş’e yeni transfer - Ensonhaber",
+    "ماجرای عجیب در اجرای تئاتر «بچه زرنگ؛ گروه نجات جنگل»/ وقتی گوزن‌ها ناپدید شدند"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -68,7 +70,7 @@
   "daily_counts": {
     "date": "2026-12-24",
     "counts": {
-      "iran_script_adapt": 1,
+      "iran_script_adapt": 2,
       "islamic_script_adapt": 1,
       "world_script_adapt": 1
     }
