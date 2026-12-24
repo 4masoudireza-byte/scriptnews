@@ -18,23 +18,19 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel
 
-# --- سهمیه‌بندی روزانه (مجموع ۱۰ پست = ۷۰٪ داخلی + ۳۰٪ خارجی) ---
-# اگر روزی ۲۰ پست می‌خواهید، تمام اعداد زیر را دو برابر کنید
+# --- سهمیه‌بندی روزانه (مجموع ۱۰ پست = ۷۰٪ ایران + ۲۰٪ کشورهای اسلامی + ۱۰٪ سایر کشورها) ---
+# اگر روزی ۲۰ پست می‌خواهید، اعداد زیر را دو برابر کنید: 14, 4, 2
 DAILY_QUOTAS = {
-    "script_iran": 5,         # ۵۰٪ فیلم‌نامه و فیلم کوتاه ایران
-    "industry_iran": 2,       # ۲۰٪ اخبار مرجع و صنعت سینمای ایران
-    "script_gulf_africa": 1,  # ۱۰٪ فیلم‌نامه حوزه خلیج فارس و آفریقا
-    "script_world": 1,        # ۱۰٪ فیلم‌نامه سایر کشورها
-    "industry_world": 1,      # ۱۰٪ صنعت فیلم‌سازی و بازیگران خارج از کشور
+    "iran_script_adapt": 7,     # ۷۰٪ فیلم‌نامه و اقتباس در ایران
+    "islamic_script_adapt": 2,  # ۲۰٪ فیلم‌نامه و اقتباس در کشورهای اسلامی
+    "world_script_adapt": 1,    # ۱۰٪ فیلم‌نامه و اقتباس در سایر کشورها
 }
 
 # حداکثر سن مجاز خبر برای هر دسته (به ساعت)
 MAX_AGE_HOURS = {
-    "script_iran": 168,        # حداکثر ۷ روز (نشریات تخصصی فیلم‌نامه و فیلم کوتاه)
-    "industry_iran": 48,       # حداکثر ۲ روز (اخبار روز سینمای ایران)
-    "script_gulf_africa": 168, # حداکثر ۷ روز
-    "script_world": 168,       # حداکثر ۷ روز
-    "industry_world": 48,      # حداکثر ۲ روز
+    "iran_script_adapt": 120,     # حداکثر ۵ روز
+    "islamic_script_adapt": 168,  # حداکثر ۷ روز
+    "world_script_adapt": 168,    # حداکثر ۷ روز
 }
 
 # بازه ساعات مجاز انتشار به وقت تهران (۸ صبح تا ۱۱ شب)
@@ -42,146 +38,211 @@ ACTIVE_START_HOUR = 8
 ACTIVE_END_HOUR = 23
 
 CATEGORY_META = {
-    "script_iran": {
-        "badge": "✍️ فیلم‌نامه و فیلم کوتاه | ایران",
-        "rule": (
-            "فقط اخبار، مقالات آموزشی، نقد و تحلیل فیلم‌نامه، اخبار فیلم کوتاه داستانی/مستند/تجربی، "
-            "فراخوان‌ها و رویدادهای فیلم‌نامه‌نویسی و اقتباس در ایران پذیرفته است. "
-            "تبلیغات، رپورتاژ و اخبار نامرتبط را رد کن."
+    "iran_script_adapt": {
+        "badge": "✍️ فیلم‌نامه و اقتباس | ایران",
+        "geo_rule": (
+            "مطلب باید مرتبط با ایران (سینما، تلویزیون، نمایش خانگی، فیلم کوتاه یا انیمیشن ایران) باشد. "
+            "اخبار صرفاً خارجی بدون پیوند با ایران را در این دسته رد کن."
         ),
     },
-    "industry_iran": {
-        "badge": "🎥 سینمای ایران | صنعت و اخبار",
-        "rule": (
-            "اخبار مرجع سینمای ایران شامل تولیدات جدید، بازیگران، کارگردانان، اکران، "
-            "مستند، پویانمایی، سریال‌های نمایش خانگی و تلویزیون و جشنواره‌ها پذیرفته است. "
-            "رپورتاژ آگهی و حواشی زرد را رد کن."
+    "islamic_script_adapt": {
+        "badge": "🌙 فیلم‌نامه و اقتباس | کشورهای اسلامی",
+        "geo_rule": (
+            "مطلب باید مرتبط با کشورهای اسلامی (مانند ترکیه، عربستان، امارات، قطر، کویت، عمان، مصر، "
+            "لبنان، عراق، سوریه، اردن، فلسطین، مراکش، تونس، الجزایر، پاکستان، اندونزی، مالزی، آذربایجان، "
+            "ازبکستان و سایر کشورهای جهان اسلام) باشد. اخبار مربوط به ایران یا صرفاً هالیوود/اروپا را در این دسته رد کن."
         ),
     },
-    "script_gulf_africa": {
-        "badge": "🌍 فیلم‌نامه | خلیج فارس و آفریقا",
-        "rule": (
-            "فقط مطالب مرتبط با فیلم‌نامه، فیلم‌نامه‌نویسان، توسعه داستان، کارگاه‌های نگارش "
-            "و اقتباس در کشورهای حوزه خلیج فارس (عربستان، امارات، قطر، کویت، عمان، بحرین)، "
-            "جهان عرب و قاره آفریقا (مصر، مراکش، نالیوود/نیجریه، آفریقای جنوبی و...) پذیرفته است."
-        ),
-    },
-    "script_world": {
-        "badge": "🎬 فیلم‌نامه | جهان",
-        "rule": (
-            "فقط آموزش، تحلیل ساختار فیلم‌نامه، مصاحبه با فیلم‌نامه‌نویسان و اخبار نگارش "
-            "در سایر کشورهای جهان (آمریکا، اروپا، آسیای شرقی) پذیرفته است. "
-            "مطالب مربوط به تجهیزات سخت‌افزاری مثل دوربین، لنز و نورپردازی را رد کن."
-        ),
-    },
-    "industry_world": {
-        "badge": "🌐 صنعت فیلم‌سازی | جهان",
-        "rule": (
-            "اخبار صنعت فیلم‌سازی خارج از کشور شامل اخبار بازیگران، کارگردانان، پروژه‌های جدید، "
-            "استودیوها، پلتفرم‌های استریمینگ، جشنواره‌های بین‌المللی و گیشه جهانی پذیرفته است. "
-            "حواشی زرد زندگی شخصی و ورزش/موسیقی نامرتبط را رد کن."
+    "world_script_adapt": {
+        "badge": "🌍 فیلم‌نامه و اقتباس | جهان",
+        "geo_rule": (
+            "مطلب باید مرتبط با سایر کشورهای جهان (مانند آمریکا، اروپا، کره جنوبی، ژاپن، چین، هند و...) باشد. "
+            "اخبار مربوط به ایران یا کشورهای اسلامی را در این دسته رد کن."
         ),
     },
 }
 
+# کلیدواژه‌های پیش‌فیلتر برای سایت‌های خبری عمومی‌تر (صرفه‌جویی در سهمیه Gemini)
+FA_SCRIPT_KEYWORDS = [
+    "فیلمنامه", "فیلم‌نامه", "اقتباس", "نگارش", "نویسنده", "نویسندگان",
+    "رمان", "داستان", "کتاب", "طرح فیلم", "بازنویسی", "تله‌فیلم",
+    "انیمیشن", "پویانمایی", "فیلم کوتاه", "سریال", "نمایشنامه",
+]
+EN_SCRIPT_KEYWORDS = [
+    "script", "screenplay", "screenwrit", "adapt", "novel", "book",
+    "writer", "story", "drama", "series", "animation", "short film", "ip",
+]
 
-def google_news_rss(query: str, hl: str, gl: str, ceid: str, when: str = "2d") -> str:
+
+def google_news_rss(query: str, hl: str, gl: str, ceid: str, when: str = "5d") -> str:
     full_query = f"{query} when:{when}"
     return f"https://news.google.com/rss/search?q={quote(full_query)}&hl={hl}&gl={gl}&ceid={ceid}"
 
 
 RSS_FEEDS = [
     # ==========================================================
-    # ۷۰ درصد اخبار داخلی: بخش ۱ (رسانه‌های تخصصی فیلم‌نامه و فیلم کوتاه)
+    # ۷۰ درصد: فیلم‌نامه و اقتباس در ایران
     # ==========================================================
     {
         "name": "ماهنامه فیلم‌نگار",
         "url": "https://filmnegar.ir/feed/",
         "fallback_domain": "filmnegar.ir",
         "fallback_when": "7d",
-        "category": "script_iran",
+        "category": "iran_script_adapt",
     },
     {
         "name": "فیدان",
         "url": "https://fidanfilm.ir/feed/",
         "fallback_domain": "fidanfilm.ir",
         "fallback_when": "7d",
-        "category": "script_iran",
+        "category": "iran_script_adapt",
+        "require_keywords": FA_SCRIPT_KEYWORDS,
     },
     {
         "name": "درگاه فیلم ایران",
         "url": "https://iranfilmport.com/feed/",
         "fallback_domain": "iranfilmport.com",
         "fallback_when": "7d",
-        "category": "script_iran",
+        "category": "iran_script_adapt",
+        "require_keywords": FA_SCRIPT_KEYWORDS,
     },
     {
         "name": "شبکه فیلمنامه‌نویسان",
         "url": "https://filmnamenevisan.ir/feed/",
         "fallback_domain": "filmnamenevisan.ir",
         "fallback_when": "7d",
-        "category": "script_iran",
+        "category": "iran_script_adapt",
     },
-
-    # ==========================================================
-    # ۷۰ درصد اخبار داخلی: بخش ۲ (پایگاه‌های خبری مرجع سینمای ایران)
-    # ==========================================================
     {
         "name": "فیلم‌نیوز",
         "url": "https://filmnews.ir/feed/",
         "fallback_domain": "filmnews.ir",
-        "fallback_when": "2d",
-        "category": "industry_iran",
+        "fallback_when": "5d",
+        "category": "iran_script_adapt",
+        "require_keywords": FA_SCRIPT_KEYWORDS,
     },
     {
         "name": "فوژان نیوز",
         "url": "https://fozhannews.ir/feed/",
         "fallback_domain": "fozhannews.ir",
-        "fallback_when": "2d",
-        "category": "industry_iran",
+        "fallback_when": "5d",
+        "category": "iran_script_adapt",
+        "require_keywords": FA_SCRIPT_KEYWORDS,
     },
     {
         "name": "ژورنال سینما (سینماروزان)",
         "url": "https://cinemajournal.ir/feed/",
         "fallback_domain": "cinemajournal.ir",
-        "fallback_when": "2d",
-        "category": "industry_iran",
+        "fallback_when": "5d",
+        "category": "iran_script_adapt",
+        "require_keywords": FA_SCRIPT_KEYWORDS,
+    },
+    {
+        "name": "خبرگزاری کتاب ایران (ایبنا)",
+        "url": google_news_rss(
+            'site:ibna.ir (اقتباس OR فیلمنامه OR فیلم‌نامه OR "تبدیل رمان" OR انیمیشن)',
+            "fa", "IR", "IR:fa", when="7d",
+        ),
+        "category": "iran_script_adapt",
+    },
+    {
+        "name": "انجمن سینمای جوانان ایران",
+        "url": google_news_rss(
+            'site:iycs.ir (فیلمنامه OR فیلم‌نامه OR اقتباس OR "فیلم کوتاه")',
+            "fa", "IR", "IR:fa", when="7d",
+        ),
+        "category": "iran_script_adapt",
+    },
+    {
+        "name": "اخبار فیلم‌نامه و اقتباس ایران (گوگل‌نیوز)",
+        "url": google_news_rss(
+            '(فیلمنامه OR فیلم‌نامه OR فیلمنامه‌نویس OR "اقتباس ادبی" OR "اقتباس سینمایی" OR "فیلمنامه سریال") (سریال OR سینمایی OR "تله‌فیلم" OR "فیلم کوتاه" OR انیمیشن OR مستند)',
+            "fa", "IR", "IR:fa", when="4d",
+        ),
+        "category": "iran_script_adapt",
     },
 
     # ==========================================================
-    # ۳۰ درصد اخبار بین‌المللی (خلیج فارس/آفریقا + فیلم‌نامه و صنعت جهان)
+    # ۲۰ درصد: فیلم‌نامه و اقتباس در کشورهای اسلامی
     # ==========================================================
-    {"name": "BroadcastPro ME", "url": "https://www.broadcastprome.com/feed/", "category": "script_gulf_africa"},
-    {"name": "Screen Africa", "url": "https://www.screenafrica.com/feed/", "category": "script_gulf_africa"},
     {
-        "name": "رسانه‌های عربی (خلیج فارس و آفریقا)",
+        "name": "رسانه‌های عربی (فیلم‌نامه و اقتباس)",
         "url": google_news_rss(
-            '(سيناريو OR "كاتب سيناريو" OR "كتابة السيناريو") (السعودية OR الإمارات OR الخليج OR قطر OR مصر OR المغرب OR أفريقيا)',
+            '(سيناريو OR "كاتب سيناريو" OR "كتابة السيناريو" OR "اقتباس أدبي" OR "مقتبس عن رواية" OR "مقتبس من رواية") (السعودية OR الإمارات OR قطر OR مصر OR المغرب OR لبنان OR العراق OR سوريا OR الأردن OR تونس OR الكويت)',
             "ar", "AE", "AE:ar", when="7d",
         ),
-        "category": "script_gulf_africa",
+        "category": "islamic_script_adapt",
     },
     {
-        "name": "رسانه‌های بین‌المللی (خلیج فارس و آفریقا)",
+        "name": "رسانه‌های ترکیه (فیلم‌نامه و اقتباس)",
         "url": google_news_rss(
-            '(screenwriting OR screenwriter OR script OR "writers room") (Saudi OR UAE OR Gulf OR MENA OR Africa OR Nollywood OR "Red Sea Film")',
+            '(senaryo OR senarist OR "romandan uyarlama" OR "kitaptan uyarlama" OR uyarlama) (dizi OR film OR "kısa film" OR animasyon)',
+            "tr", "TR", "TR:tr", when="7d",
+        ),
+        "category": "islamic_script_adapt",
+    },
+    {
+        "name": "رسانه‌های بین‌المللی جهان اسلام",
+        "url": google_news_rss(
+            '(screenplay OR screenwriter OR screenwriting OR "film adaptation" OR "TV adaptation" OR "adapted from") (Turkey OR Turkish OR Saudi OR UAE OR Egypt OR Morocco OR Qatar OR Pakistan OR Indonesia OR Malaysia OR Lebanon OR Jordan OR "Red Sea Film")',
             "en", "US", "US:en", when="7d",
         ),
-        "category": "script_gulf_africa",
+        "category": "islamic_script_adapt",
     },
-    {"name": "Go Into The Story", "url": "https://gointothestory.blcklst.com/feed", "category": "script_world"},
-    {"name": "No Film School", "url": "https://nofilmschool.com/rss.xml", "category": "script_world"},
-    {"name": "John August", "url": "https://johnaugust.com/feed", "category": "script_world"},
-    {"name": "Save the Cat", "url": "https://savethecat.com/feed", "category": "script_world"},
-    {"name": "Deadline", "url": "https://deadline.com/feed/", "category": "industry_world"},
-    {"name": "Variety Film", "url": "https://variety.com/v/film/feed", "category": "industry_world"},
-    {"name": "Variety TV", "url": "https://variety.com/v/tv/feed", "category": "industry_world"},
-    {"name": "Hollywood Reporter", "url": "https://www.hollywoodreporter.com/feed/", "category": "industry_world"},
-    {"name": "IndieWire", "url": "https://www.indiewire.com/feed/", "category": "industry_world"},
+    {
+        "name": "BroadcastPro ME",
+        "url": "https://www.broadcastprome.com/feed/",
+        "category": "islamic_script_adapt",
+        "require_keywords": EN_SCRIPT_KEYWORDS,
+    },
+    {
+        "name": "Digital Studio ME",
+        "url": "https://www.digitalstudiome.com/feed/",
+        "category": "islamic_script_adapt",
+        "require_keywords": EN_SCRIPT_KEYWORDS,
+    },
+
+    # ==========================================================
+    # ۱۰ درصد: فیلم‌نامه و اقتباس در سایر کشورها
+    # ==========================================================
+    {
+        "name": "Go Into The Story",
+        "url": "https://gointothestory.blcklst.com/feed",
+        "category": "world_script_adapt",
+    },
+    {
+        "name": "Save the Cat",
+        "url": "https://savethecat.com/feed",
+        "category": "world_script_adapt",
+    },
+    {
+        "name": "John August",
+        "url": "https://johnaugust.com/feed",
+        "category": "world_script_adapt",
+    },
+    {
+        "name": "ScreenCraft",
+        "url": "https://screencraft.org/feed/",
+        "category": "world_script_adapt",
+    },
+    {
+        "name": "No Film School",
+        "url": "https://nofilmschool.com/rss.xml",
+        "category": "world_script_adapt",
+        "require_keywords": EN_SCRIPT_KEYWORDS,
+    },
+    {
+        "name": "اخبار اقتباس و فیلم‌نامه جهان (گوگل‌نیوز)",
+        "url": google_news_rss(
+            '("film adaptation" OR "TV adaptation" OR "series adaptation" OR "animated adaptation" OR "spec script" OR "screenplay") (novel OR book OR webtoon OR manga OR graphic OR documentary)',
+            "en", "US", "US:en", when="5d",
+        ),
+        "category": "world_script_adapt",
+    },
 ]
 
 HISTORY_FILE = Path("history.json")
-MAX_POSTS_PER_RUN = 1        # ۱ پست در هر اجرای ساعتی برای پخش یکنواخت در طول روز
+MAX_POSTS_PER_RUN = 1        # ۱ پست در هر اجرای ساعتی برای پخش منظم از صبح تا شب
 SIMILARITY_THRESHOLD = 0.65
 SLEEP_BETWEEN_CALLS = 6
 MODEL_NAME = "gemini-3.5-flash-lite"
@@ -195,6 +256,7 @@ HEADERS = {
 # --- ساختار خروجی هوش مصنوعی ---
 class NewsOutput(BaseModel):
     is_relevant: bool
+    format_type: str  # یکی از: سریال، سینمایی، تله‌فیلم، فیلم کوتاه، انیمیشن، مستند اقتباسی، عمومی فیلم‌نامه
     headline: str
     lead: str
     body: str
@@ -229,9 +291,11 @@ def load_history() -> dict:
     if daily.get("date") != today:
         data["daily_counts"] = default_daily
     else:
-        counts = daily.setdefault("counts", {})
-        for cat in DAILY_QUOTAS:
-            counts.setdefault(cat, 0)
+        old_counts = daily.get("counts") or {}
+        data["daily_counts"] = {
+            "date": today,
+            "counts": {cat: int(old_counts.get(cat, 0)) for cat in DAILY_QUOTAS},
+        }
 
     return data
 
@@ -261,7 +325,7 @@ def is_duplicate(url: str, title: str, category: str, history: dict) -> bool:
     return False
 
 
-# --- بررسی تاریخ و تازگی خبر ---
+# --- بررسی تاریخ، تازگی و پیش‌فیلتر کلیدواژه‌ای ---
 def get_entry_datetime(entry) -> datetime | None:
     parsed = entry.get("published_parsed") or entry.get("updated_parsed")
     if not parsed:
@@ -280,6 +344,13 @@ def is_fresh_entry(entry, category: str) -> bool:
     return age_hours <= MAX_AGE_HOURS[category]
 
 
+def passes_keyword_prefilter(title: str, summary: str, keywords: list[str] | None) -> bool:
+    if not keywords:
+        return True
+    haystack = f"{title} {clean_html_text(summary)}".lower()
+    return any(kw.lower() in haystack for kw in keywords)
+
+
 # --- خواندن فید با پشتیبان خودکار گوگل‌نیوز برای سایت‌های داخلی ---
 def fetch_feed_entries(feed_info: dict) -> list:
     source_name = feed_info["name"]
@@ -295,7 +366,10 @@ def fetch_feed_entries(feed_info: dict) -> list:
     fallback_domain = feed_info.get("fallback_domain")
     if fallback_domain:
         when = feed_info.get("fallback_when", "7d")
-        fallback_url = google_news_rss(f"site:{fallback_domain}", "fa", "IR", "IR:fa", when=when)
+        fallback_url = google_news_rss(
+            f'site:{fallback_domain} (فیلمنامه OR فیلم‌نامه OR اقتباس OR انیمیشن OR "فیلم کوتاه" OR سریال)',
+            "fa", "IR", "IR:fa", when=when,
+        )
         print(f"تلاش از مسیر جایگزین گوگل‌نیوز برای {source_name} ({fallback_domain})...")
         try:
             resp = requests.get(fallback_url, headers=HEADERS, timeout=20)
@@ -321,11 +395,14 @@ def fetch_article_data(url: str, fallback_summary: str) -> tuple[str, str]:
 
     try:
         resp = requests.get(url, headers=HEADERS, timeout=15)
-        if resp.ok and resp.text:
-            text = trafilatura.extract(resp.text, include_comments=False, include_tables=False)
+        if resp.ok:
+            if not resp.encoding or resp.encoding.lower() == "iso-8859-1":
+                resp.encoding = resp.apparent_encoding or "utf-8"
+            raw_html = resp.text
+            text = trafilatura.extract(raw_html, include_comments=False, include_tables=False)
             if text and len(text) > 150:
-                return text[:3500], resp.text
-            return clean_fallback, resp.text
+                return text[:3500], raw_html
+            return clean_fallback, raw_html
     except Exception as exc:
         print(f"خطا در استخراج صفحه ({url}): {exc}")
     return clean_fallback, ""
@@ -396,27 +473,31 @@ def download_image(image_url: str) -> tuple[bytes, str] | None:
         return None
 
 
-# --- ترجمه/بازنویسی تخصصی با Gemini API ---
+# --- فیلتر سخت‌گیرانه، ترجمه و بازنویسی با Gemini API ---
 def rewrite_with_gemini(
     client: genai.Client, title: str, content: str, source_name: str, category: str
 ) -> NewsOutput | None:
-    cat_rule = CATEGORY_META[category]["rule"]
+    geo_rule = CATEGORY_META[category]["geo_rule"]
     prompt = f"""
-شما سردبیر یک رسانه تخصصی فارسی‌زبان در حوزه «فیلم‌نامه‌نویسی، فیلم کوتاه و صنعت فیلم‌سازی» هستید.
-مطلب زیر را از منبع «{source_name}» بررسی کنید.
+شما سردبیر یک رسانه کاملاً تخصصی فارسی‌زبان با محوریت انحصاری «فیلم‌نامه و اقتباس» هستید.
+مطلب زیر را از منبع «{source_name}» با دقت بسیار بالا ارزیابی کنید.
 
-معیار پذیرش این بخش (بسیار مهم):
-{cat_rule}
-اگر مطلب با معیار بالا همخوانی نداشت یا تبلیغاتی/رپورتاژ بود، حتماً فیلد is_relevant را false بگذارید.
+شروط الزامی پذیرش (اگر حتی یک شرط برقرار نبود، حتماً is_relevant را false بگذارید):
+1. محوریت موضوع: مطلب باید مستقیماً درباره «فیلم‌نامه» (نگارش، بازنویسی، ساختار دراماتیک، اتاق نویسندگان، فروش یا فراخوان فیلم‌نامه، جایزه فیلم‌نامه، گفت‌وگوی تخصصی فیلم‌نامه‌نویس) یا «اقتباس» (تبدیل کتاب، رمان، داستان کوتاه، نمایشنامه، کمیک/وب‌تون یا روایت واقعی/مستند به اثر نمایشی) باشد.
+   - اخبار عمومی سینما (صرفاً انتخاب بازیگر، اکران، فروش گیشه، تیزر، حواشی شخصی، تجهیزات دوربین/نور، تبلیغات و رپورتاژ) را قطعاً رد کن.
+2. قالب‌های مجاز (فقط آثار داستانی):
+   - سریال، تله‌فیلم، فیلم سینمایی، فیلم کوتاه و انیمیشن (پویانمایی).
+   - قانون مستند: اخبار معمولی فیلم مستند را رد کن! خبر مربوط به «مستند» فقط و فقط زمانی مجاز است که مستقیماً به حوزه «اقتباس» مرتبط باشد (مثل اقتباس یک اثر داستانی از مستند، یا تبدیل کتاب/داستان به مستند اقتباسی).
+3. مرز جغرافیایی این دسته:
+   - {geo_rule}
 
-قوانین نگارش فارسی (مهم برای نمایش در کپشن عکس کانال):
-1. اگر متن منبع انگلیسی یا عربی بود، به فارسی روان و تخصصی ترجمه و بازنویسی کنید.
-2. اگر متن منبع فارسی بود، بدون کپی‌برداری عینی جملات، حرفه‌ای بازنویسی کنید.
-3. از اصطلاحات درست سینما و فیلم‌نامه‌نویسی استفاده کنید و نام فیلم‌ها/سریال‌های خارجی را در پرانتز به انگلیسی بیاورید.
-4. تیتر (headline) کوتاه و خبری-تحلیلی باشد.
-5. لید (lead) خلاصه جذاب در ۱ جمله باشد.
-6. بدنه (body) مختصر، دقیق و در ۱ تا ۲ پاراگراف کوتاه (حداکثر ۴۵۰ کاراکتر) نوشته شود تا در کپشن عکس پیام‌رسان کامل جا شود و هیچ جزئیات جعلی اضافه نکنید.
-7. دقیقاً ۳ تا ۴ برچسب فارسی مرتبط (بدون علامت #) پیشنهاد دهید.
+قوانین نگارش فارسی (مناسب برای کپشن عکس کانال):
+1. اگر متن منبع انگلیسی، عربی یا ترکی استانبولی بود، به فارسی روان، دقیق و تخصصی ترجمه و بازنویسی کن.
+2. اگر متن منبع فارسی بود، بدون کپی‌برداری عینی جملات، حرفه‌ای و منسجم بازنویسی کن.
+3. از اصطلاحات حرفه‌ای فیلم‌نامه‌نویسی و اقتباس (پیرنگ، قوس شخصیتی، اقتباس وفادارانه/آزاد، اتاق نویسندگان، شورانر و...) استفاده کن و نام آثار خارجی را در پرانتز به زبان اصلی/انگلیسی بیاور.
+4. فیلد format_type را دقیقاً یکی از این مقادیر بگذار: «سریال»، «سینمایی»، «تله‌فیلم»، «فیلم کوتاه»، «انیمیشن»، «مستند اقتباسی» یا «فیلم‌نامه».
+5. تیتر (headline) کوتاه و تخصصی، لید (lead) خلاصه جذاب در ۱ جمله، و بدنه (body) در ۱ تا ۲ پاراگراف کوتاه (حداکثر ۴۵۰ کاراکتر) و بدون هیچ اطلاعات جعلی باشد.
+6. دقیقاً ۳ تا ۴ برچسب فارسی مرتبط (بدون علامت #) پیشنهاد بده.
 
 عنوان اصلی: {title}
 متن منبع:
@@ -430,7 +511,7 @@ def rewrite_with_gemini(
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
                     response_schema=NewsOutput,
-                    temperature=0.35,
+                    temperature=0.3,
                 ),
             )
             return NewsOutput.model_validate_json(response.text)
@@ -445,7 +526,7 @@ def rewrite_with_gemini(
     return None
 
 
-# --- انتشار در کانال تلگرام یا بله (پست عکس‌دار با پشتیبانی بازگشت به متن) ---
+# --- انتشار در کانال تلگرام یا بله (با تصویر شاخص و بازگشت ایمن به متن) ---
 def publish_to_messenger(
     news: NewsOutput,
     source_name: str,
@@ -464,13 +545,15 @@ def publish_to_messenger(
         api_base = f"https://{api_base}"
 
     badge = CATEGORY_META[category]["badge"]
+    format_label = news.format_type.strip()
+    header_line = f"{badge} | {format_label}" if format_label else badge
     tags_text = " ".join(f"#{tag.strip().replace(' ', '_')}" for tag in news.tags)
     is_bale = "bale.ai" in api_base
 
     if is_bale:
         link_line = f"🔗 {source_url}\n" if len(source_url) <= 120 else ""
         message = (
-            f"{badge}\n\n"
+            f"{header_line}\n\n"
             f"📰 {news.headline}\n\n"
             f"{news.lead}\n\n"
             f"{news.body}\n\n"
@@ -481,7 +564,7 @@ def publish_to_messenger(
         plain_len = len(message)
     else:
         message = (
-            f"<b>{html.escape(badge)}</b>\n\n"
+            f"<b>{html.escape(header_line)}</b>\n\n"
             f"<b>{html.escape(news.headline)}</b>\n\n"
             f"<i>{html.escape(news.lead)}</i>\n\n"
             f"{html.escape(news.body)}\n\n"
@@ -543,10 +626,10 @@ def publish_to_wordpress(
         return False
 
     endpoint = f"{wp_url.rstrip('/')}/wp-json/wp/v2/posts"
-    badge = CATEGORY_META[category]["badge"]
+    header_line = f"{CATEGORY_META[category]['badge']} | {news.format_type.strip()}"
     paragraphs = "".join(f"<p>{html.escape(p)}</p>" for p in news.body.split("\n") if p.strip())
     html_content = (
-        f"<p><em>{html.escape(badge)}</em></p>"
+        f"<p><em>{html.escape(header_line)}</em></p>"
         f"<p><strong>{html.escape(news.lead)}</strong></p>"
         f"{paragraphs}"
         f"<p>منبع: <a href=\"{html.escape(source_url)}\" target=\"_blank\" rel=\"noopener noreferrer\">"
@@ -583,6 +666,8 @@ def main() -> None:
     history = load_history()
     daily_counts = history["daily_counts"]["counts"]
     published_this_run = 0
+    ai_calls_this_run = 0
+    max_ai_calls_per_run = 10  # سقف فراخوانی هوش مصنوعی در هر اجرا برای مدیریت سهمیه رایگان
 
     print(f"زمان تهران: {tehran_now.strftime('%Y-%m-%d %H:%M')} | سهمیه امروز: {daily_counts}")
 
@@ -592,7 +677,7 @@ def main() -> None:
     )
 
     for cat in ordered_categories:
-        if published_this_run >= MAX_POSTS_PER_RUN:
+        if published_this_run >= MAX_POSTS_PER_RUN or ai_calls_this_run >= max_ai_calls_per_run:
             break
         if daily_counts.get(cat, 0) >= DAILY_QUOTAS[cat]:
             continue
@@ -601,7 +686,7 @@ def main() -> None:
         random.shuffle(cat_feeds)
 
         for feed_info in cat_feeds:
-            if published_this_run >= MAX_POSTS_PER_RUN:
+            if published_this_run >= MAX_POSTS_PER_RUN or ai_calls_this_run >= max_ai_calls_per_run:
                 break
             if daily_counts.get(cat, 0) >= DAILY_QUOTAS[cat]:
                 break
@@ -617,8 +702,11 @@ def main() -> None:
                 reverse=True,
             )
 
-            for entry in entries[:6]:
-                if published_this_run >= MAX_POSTS_PER_RUN:
+            # برای سایت‌های عمومی‌تر که پیش‌فیلتر دارند تا ۱۵ خبر اخیر بررسی می‌شود
+            scan_limit = 15 if feed_info.get("require_keywords") else 6
+
+            for entry in entries[:scan_limit]:
+                if published_this_run >= MAX_POSTS_PER_RUN or ai_calls_this_run >= max_ai_calls_per_run:
                     break
                 if daily_counts.get(cat, 0) >= DAILY_QUOTAS[cat]:
                     break
@@ -634,11 +722,15 @@ def main() -> None:
                 if not url or not title:
                     continue
 
+                if not passes_keyword_prefilter(title, summary, feed_info.get("require_keywords")):
+                    continue
+
                 if is_duplicate(url, title, cat, history):
                     continue
 
-                print(f"[{cat}] در حال پردازش: {title} ({entry_source})")
+                print(f"[{cat}] در حال بررسی تخصصی: {title} ({entry_source})")
                 full_text, raw_html = fetch_article_data(url, summary)
+                ai_calls_this_run += 1
                 rewritten = rewrite_with_gemini(client, title, full_text, entry_source, cat)
 
                 if not rewritten:
@@ -646,7 +738,7 @@ def main() -> None:
                     continue
 
                 if not rewritten.is_relevant:
-                    print(f"[{cat}] رد شد (خارج از معیار دسته): {title}")
+                    print(f"[{cat}] رد شد (خارج از معیار فیلم‌نامه/اقتباس یا قالب مجاز): {title}")
                     history["rejected_hashes"].append(get_hash(f"{cat}:{url}"))
                     save_history(history)
                     time.sleep(SLEEP_BETWEEN_CALLS)
@@ -664,7 +756,7 @@ def main() -> None:
                     history["published_hashes"].append(get_hash(url))
                     history["recent_titles"].append(title)
                     save_history(history)
-                    print(f"[{cat}] منتشر شد: {rewritten.headline}")
+                    print(f"[{cat} | {rewritten.format_type}] منتشر شد: {rewritten.headline}")
                 else:
                     print("هشدار: ارسال به مقصد ناموفق بود.")
 
