@@ -24,6 +24,7 @@ HISTORY_FILE = Path("history.json")
 MAX_POSTS_PER_RUN = 3        # سقف انتشار در هر نوبت اجرا (محافظت از سهمیه رایگان)
 SIMILARITY_THRESHOLD = 0.65  # آستانه تشخیص خبر مشابه از دو سایت مختلف (۰ تا ۱)
 SLEEP_BETWEEN_CALLS = 6      # وقفه بین درخواست‌ها به هوش مصنوعی (ثانیه)
+MODEL_NAME = "gemini-3.5-flash-lite"
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; AutoNewsBot/1.0)"
@@ -48,7 +49,6 @@ def load_history() -> dict:
 
 
 def save_history(history: dict) -> None:
-    # نگه داشتن ۱۰۰۰ لینک و ۲۰۰ عنوان اخیر برای سبک ماندن فایل
     history["published_hashes"] = history["published_hashes"][-1000:]
     history["recent_titles"] = history["recent_titles"][-200:]
     with HISTORY_FILE.open("w", encoding="utf-8") as f:
@@ -64,7 +64,6 @@ def is_duplicate(url: str, title: str, history: dict) -> bool:
     if url_hash in history["published_hashes"]:
         return True
 
-    # بررسی شباهت عنوان با اخبار اخیر برای جلوگیری از پوشش تکراری یک رویداد
     clean_title = title.strip()
     for prev_title in history["recent_titles"]:
         ratio = difflib.SequenceMatcher(None, clean_title, prev_title).ratio()
@@ -80,13 +79,13 @@ def extract_full_text(url: str, fallback_summary: str) -> str:
         if downloaded:
             text = trafilatura.extract(downloaded, include_comments=False, include_tables=False)
             if text and len(text) > 150:
-                return text[:4000]  # محدودسازی طول ورودی برای صرفه‌جویی در توکن
+                return text[:4000]
     except Exception as exc:
         print(f"خطا در استخراج متن کامل ({url}): {exc}")
     return fallback_summary
 
 
-# --- بازنویسی با Gemini API رایگان ---
+# --- بازنویسی با Gemini API رایگان (همراه با تلاش مجدد در خطای ۵۰۳/۴۲۹) ---
 def rewrite_with_gemini(
     client: genai.Client, title: str, content: str, source_name: str
 ) -> NewsOutput | None:
@@ -105,31 +104,40 @@ def rewrite_with_gemini(
 متن منبع:
 {content}
 """
-    try:
-        response = client.models.generate_content(
-            model="gemini-3.5-flash-lite",
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=NewsOutput,
-                temperature=0.4,
-            ),
-        )
-        return NewsOutput.model_validate_json(response.text)
-    except Exception as exc:
-        print(f"خطا در ارتباط با Gemini API: {exc}")
-        return None
+    for attempt in range(3):
+        try:
+            response = client.models.generate_content(
+                model=MODEL_NAME,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    response_schema=NewsOutput,
+                    temperature=0.4,
+                ),
+            )
+            return NewsOutput.model_validate_json(response.text)
+        except Exception as exc:
+            error_text = str(exc)
+            if ("503" in error_text or "429" in error_text) and attempt < 2:
+                print(f"سرور هوش مصنوعی شلوغ است (تلاش {attempt + 1} از ۳)؛ صبر به مدت ۱۰ ثانیه...")
+                time.sleep(10)
+                continue
+            print(f"خطا در ارتباط با Gemini API: {exc}")
+            return None
+    return None
 
 
 # --- انتشار در کانال تلگرام یا بله (Bot API) ---
 def publish_to_messenger(news: NewsOutput, source_name: str, source_url: str) -> bool:
-    bot_token = os.getenv("BOT_TOKEN")
-    chat_id = os.getenv("CHAT_ID")
-    # برای تلگرام پیش‌فرض بماند؛ برای پیام‌رسان بله مقدار https://tapi.bale.ai را در Secrets ست کنید
-    api_base = os.getenv("BOT_API_BASE", "https://api.telegram.org").rstrip("/")
+    bot_token = (os.getenv("BOT_TOKEN") or "").strip()
+    chat_id = (os.getenv("CHAT_ID") or "").strip()
+    api_base = (os.getenv("BOT_API_BASE") or "https://api.telegram.org").strip().rstrip("/")
 
     if not bot_token or not chat_id:
         return False
+
+    if not api_base.startswith(("http://", "https://")):
+        api_base = f"https://{api_base}"
 
     tags_text = " ".join(f"#{tag.strip().replace(' ', '_')}" for tag in news.tags)
     is_bale = "bale.ai" in api_base
@@ -163,9 +171,11 @@ def publish_to_messenger(news: NewsOutput, source_name: str, source_url: str) ->
         resp = requests.post(
             f"{api_base}/bot{bot_token}/sendMessage",
             json=payload,
-            timeout=20,
+            timeout=25,
         )
-        resp.raise_for_status()
+        if not resp.ok:
+            print(f"پاسخ خطای پیام‌رسان ({resp.status_code}): {resp.text}")
+            return False
         return True
     except Exception as exc:
         print(f"خطا در ارسال به پیام‌رسان: {exc}")
@@ -174,9 +184,9 @@ def publish_to_messenger(news: NewsOutput, source_name: str, source_url: str) ->
 
 # --- انتشار اختیاری در وردپرس (در صورت تنظیم Secrets وردپرس) ---
 def publish_to_wordpress(news: NewsOutput, source_name: str, source_url: str) -> bool:
-    wp_url = os.getenv("WP_URL")
-    wp_user = os.getenv("WP_USER")
-    wp_pass = os.getenv("WP_APP_PASSWORD")
+    wp_url = (os.getenv("WP_URL") or "").strip()
+    wp_user = (os.getenv("WP_USER") or "").strip()
+    wp_pass = (os.getenv("WP_APP_PASSWORD") or "").strip()
 
     if not all([wp_url, wp_user, wp_pass]):
         return False
@@ -201,9 +211,11 @@ def publish_to_wordpress(news: NewsOutput, source_name: str, source_url: str) ->
             endpoint,
             json=payload,
             auth=(wp_user, wp_pass),
-            timeout=20,
+            timeout=25,
         )
-        resp.raise_for_status()
+        if not resp.ok:
+            print(f"پاسخ خطای وردپرس ({resp.status_code}): {resp.text}")
+            return False
         return True
     except Exception as exc:
         print(f"خطا در انتشار روی وردپرس: {exc}")
@@ -212,7 +224,7 @@ def publish_to_wordpress(news: NewsOutput, source_name: str, source_url: str) ->
 
 # --- حلقه اجرای اصلی ---
 def main() -> None:
-    api_key = os.getenv("GEMINI_API_KEY")
+    api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
     if not api_key:
         raise RuntimeError("متغیر محیطی GEMINI_API_KEY تنظیم نشده است.")
 
@@ -233,7 +245,6 @@ def main() -> None:
             print(f"خطا در خواندن فید {source_name}: {exc}")
             continue
 
-        # بررسی ۵ خبر جدیدتر هر فید
         for entry in feed.entries[:5]:
             if published_count >= MAX_POSTS_PER_RUN:
                 break
@@ -256,12 +267,10 @@ def main() -> None:
                 time.sleep(SLEEP_BETWEEN_CALLS)
                 continue
 
-            # ثبت در تاریخچه حتی اگر نامرتبط باشد تا دوباره بررسی نشود
-            history["published_hashes"].append(get_url_hash(url))
-            history["recent_titles"].append(title)
-
             if not rewritten.is_relevant:
                 print(f"رد شد (نامرتبط/تبلیغاتی): {title}")
+                history["published_hashes"].append(get_url_hash(url))
+                history["recent_titles"].append(title)
                 save_history(history)
                 time.sleep(SLEEP_BETWEEN_CALLS)
                 continue
@@ -271,11 +280,13 @@ def main() -> None:
 
             if sent_msg or sent_wp:
                 published_count += 1
+                history["published_hashes"].append(get_url_hash(url))
+                history["recent_titles"].append(title)
+                save_history(history)
                 print(f"منتشر شد: {rewritten.headline}")
             else:
-                print("هشدار: هیچ مقصد انتشاری تنظیم نشده یا ارسال ناموفق بود.")
+                print("هشدار: ارسال به مقصد ناموفق بود (خبر در تاریخچه قفل نشد).")
 
-            save_history(history)
             time.sleep(SLEEP_BETWEEN_CALLS)
 
     print(f"پایان اجرا. تعداد اخبار منتشرشده در این نوبت: {published_count}")
