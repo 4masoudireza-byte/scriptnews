@@ -22,7 +22,8 @@
     "9c9754ea46aa694e16889d3747c9a18bada84f5975492305259c49fa70f68370",
     "3bf2cd4ae75955202ecc0f38628f6227de9bd561d22ec5561bec5e8e10f3c1c4",
     "fe6004f53dc86cccd901b90e5d4e73292939db744a09fc909f2d76736a125fc1",
-    "d68bb52e1a1522b597b9ac1bf80d1cfe42ffe605edd8f2d284bde4bd87ac2260"
+    "d68bb52e1a1522b597b9ac1bf80d1cfe42ffe605edd8f2d284bde4bd87ac2260",
+    "626e53af2ac6b39da39381625d48c7e56f6e2dddd59d9319ed833984c05beb9d"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -47,7 +48,8 @@
     "«آسیب‌دیدگی» در جشنواره کاپری هالیوود ایتالیا",
     "Oktay Kaynarca Yeni Dizisi “Hamal”ı Anlattı! - Dizi Doktoru",
     "«فرشته و شکاربان» راهی آمریکا آمریکا شد",
-    "«دیدار» آماده نمایش شد"
+    "«دیدار» آماده نمایش شد",
+    "فیلم کوتاه «دختر غزه» راهی جشنواره‌های هند و ترکیه شد"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -86,7 +88,7 @@
   "daily_counts": {
     "date": "2026-12-24",
     "counts": {
-      "iran_script_adapt": 6,
+      "iran_script_adapt": 7,
       "islamic_script_adapt": 2,
       "world_script_adapt": 1
     }
