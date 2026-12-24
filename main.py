@@ -1,3 +1,4 @@
+import calendar
 import difflib
 import hashlib
 import html
@@ -7,7 +8,7 @@ import re
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urljoin
 
 import feedparser
 import requests
@@ -16,8 +17,7 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel
 
-# --- تنظیمات اصلی و سهمیه‌بندی روزانه (مجموع ۱۰ پست = نسبت دقیق ۴۰/۲۰/۱۰/۱۰/۲۰) ---
-# برای ۲۰ پست در روز، اعداد زیر را دو برابر کنید: 8, 4, 2, 2, 4
+# --- سهمیه‌بندی روزانه (مجموع ۱۰ پست = نسبت دقیق ۴۰/۲۰/۱۰/۱۰/۲۰) ---
 DAILY_QUOTAS = {
     "script_iran": 4,         # ۴۰٪ فیلم‌نامه ایرانی
     "script_gulf_africa": 2,  # ۲۰٪ فیلم‌نامه حوزه خلیج فارس و آفریقا
@@ -25,6 +25,19 @@ DAILY_QUOTAS = {
     "industry_iran": 1,       # ۱۰٪ صنعت فیلم‌سازی و بازیگران ایران
     "industry_world": 2,      # ۲۰٪ صنعت فیلم‌سازی و بازیگران جهان
 }
+
+# حداکثر سن مجاز خبر برای هر دسته (به ساعت)
+MAX_AGE_HOURS = {
+    "script_iran": 72,         # حداکثر ۳ روز
+    "script_gulf_africa": 168, # حداکثر ۷ روز
+    "script_world": 168,       # حداکثر ۷ روز
+    "industry_iran": 48,       # حداکثر ۲ روز (کاملاً به‌روز)
+    "industry_world": 48,      # حداکثر ۲ روز (کاملاً به‌روز)
+}
+
+# بازه ساعات مجاز انتشار به وقت تهران (۸ صبح تا ۱۱ شب)
+ACTIVE_START_HOUR = 8
+ACTIVE_END_HOUR = 23
 
 CATEGORY_META = {
     "script_iran": {
@@ -69,29 +82,32 @@ CATEGORY_META = {
 }
 
 
-def google_news_rss(query: str, hl: str, gl: str, ceid: str) -> str:
-    return f"https://news.google.com/rss/search?q={quote(query)}&hl={hl}&gl={gl}&ceid={ceid}"
+def google_news_rss(query: str, hl: str, gl: str, ceid: str, when: str = "2d") -> str:
+    full_query = f"{query} when:{when}"
+    return f"https://news.google.com/rss/search?q={quote(full_query)}&hl={hl}&gl={gl}&ceid={ceid}"
 
 
 RSS_FEEDS = [
     # --- ۴۰٪: فیلم‌نامه ایران ---
+    {"name": "سینماسینما", "url": "https://cinemacinema.ir/feed/", "category": "script_iran"},
+    {"name": "فیلیموشات", "url": "https://www.filimo.com/shot/feed/", "category": "script_iran"},
     {
         "name": "اخبار فیلم‌نامه ایران (گوگل‌نیوز)",
         "url": google_news_rss(
             'فیلمنامه OR فیلمنامه‌نویس OR "فیلمنامه نویسی" OR "نگارش فیلمنامه" OR "اقتباس سینمایی"',
-            "fa", "IR", "IR:fa",
+            "fa", "IR", "IR:fa", when="3d",
         ),
         "category": "script_iran",
     },
-    {"name": "سینماسینما", "url": "https://cinemacinema.ir/feed/", "category": "script_iran"},
-    {"name": "فیلیموشات", "url": "https://www.filimo.com/shot/feed/", "category": "script_iran"},
 
     # --- ۲۰٪: فیلم‌نامه حوزه خلیج فارس و آفریقا ---
+    {"name": "BroadcastPro ME", "url": "https://www.broadcastprome.com/feed/", "category": "script_gulf_africa"},
+    {"name": "Screen Africa", "url": "https://www.screenafrica.com/feed/", "category": "script_gulf_africa"},
     {
         "name": "رسانه‌های عربی (خلیج فارس و آفریقا)",
         "url": google_news_rss(
             '(سيناريو OR "كاتب سيناريو" OR "كتابة السيناريو") (السعودية OR الإمارات OR الخليج OR قطر OR مصر OR المغرب OR أفريقيا)',
-            "ar", "AE", "AE:ar",
+            "ar", "AE", "AE:ar", when="7d",
         ),
         "category": "script_gulf_africa",
     },
@@ -99,12 +115,10 @@ RSS_FEEDS = [
         "name": "رسانه‌های بین‌المللی (خلیج فارس و آفریقا)",
         "url": google_news_rss(
             '(screenwriting OR screenwriter OR script OR "writers room") (Saudi OR UAE OR Gulf OR MENA OR Africa OR Nollywood OR "Red Sea Film")',
-            "en", "US", "US:en",
+            "en", "US", "US:en", when="7d",
         ),
         "category": "script_gulf_africa",
     },
-    {"name": "BroadcastPro ME", "url": "https://www.broadcastprome.com/feed/", "category": "script_gulf_africa"},
-    {"name": "Screen Africa", "url": "https://www.screenafrica.com/feed/", "category": "script_gulf_africa"},
 
     # --- ۱۰٪: فیلم‌نامه سایر کشورها ---
     {"name": "Go Into The Story", "url": "https://gointothestory.blcklst.com/feed", "category": "script_world"},
@@ -112,17 +126,17 @@ RSS_FEEDS = [
     {"name": "John August", "url": "https://johnaugust.com/feed", "category": "script_world"},
     {"name": "Save the Cat", "url": "https://savethecat.com/feed", "category": "script_world"},
 
-    # --- ۱۰٪: صنعت فیلم‌سازی ایران (بازیگران، تولید، اکران) ---
+    # --- ۱۰٪: صنعت فیلم‌سازی ایران ---
+    {"name": "سینماسینما", "url": "https://cinemacinema.ir/feed/", "category": "industry_iran"},
+    {"name": "فیلیموشات", "url": "https://www.filimo.com/shot/feed/", "category": "industry_iran"},
     {
         "name": "اخبار سینمای ایران (گوگل‌نیوز)",
         "url": google_news_rss(
             '"سینمای ایران" OR "فیلمبرداری" فیلم OR "بازیگر" سینما OR "سریال نمایش خانگی"',
-            "fa", "IR", "IR:fa",
+            "fa", "IR", "IR:fa", when="2d",
         ),
         "category": "industry_iran",
     },
-    {"name": "سینماسینما", "url": "https://cinemacinema.ir/feed/", "category": "industry_iran"},
-    {"name": "فیلیموشات", "url": "https://www.filimo.com/shot/feed/", "category": "industry_iran"},
 
     # --- ۲۰٪: صنعت فیلم‌سازی خارج از کشور ---
     {"name": "Deadline", "url": "https://deadline.com/feed/", "category": "industry_world"},
@@ -133,18 +147,18 @@ RSS_FEEDS = [
 ]
 
 HISTORY_FILE = Path("history.json")
-MAX_POSTS_PER_RUN = 3        # سقف انتشار در هر اجرای ۳۰ دقیقه‌ای
-SIMILARITY_THRESHOLD = 0.65  # آستانه تشخیص خبر مشابه
-SLEEP_BETWEEN_CALLS = 6      # وقفه بین درخواست‌ها به هوش مصنوعی (ثانیه)
+MAX_POSTS_PER_RUN = 1        # ۱ پست در هر اجرای ساعتی برای پخش یکنواخت در طول روز
+SIMILARITY_THRESHOLD = 0.65
+SLEEP_BETWEEN_CALLS = 6
 MODEL_NAME = "gemini-3.5-flash-lite"
 TEHRAN_TZ = timezone(timedelta(hours=3, minutes=30))
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; AutoNewsBot/1.0)"
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 }
 
 
-# --- ساختار خروجی اجباری هوش مصنوعی ---
+# --- ساختار خروجی هوش مصنوعی ---
 class NewsOutput(BaseModel):
     is_relevant: bool
     headline: str
@@ -153,13 +167,13 @@ class NewsOutput(BaseModel):
     tags: list[str]
 
 
-# --- مدیریت حافظه، ضدتکرار و سهمیه روزانه ---
-def get_tehran_today() -> str:
-    return datetime.now(TEHRAN_TZ).strftime("%Y-%m-%d")
+# --- مدیریت زمان، حافظه و ضدتکرار ---
+def get_tehran_now() -> datetime:
+    return datetime.now(TEHRAN_TZ)
 
 
 def load_history() -> dict:
-    today = get_tehran_today()
+    today = get_tehran_now().strftime("%Y-%m-%d")
     default_daily = {"date": today, "counts": {k: 0 for k in DAILY_QUOTAS}}
 
     if not HISTORY_FILE.exists():
@@ -208,35 +222,123 @@ def is_duplicate(url: str, title: str, category: str, history: dict) -> bool:
 
     clean_title = title.strip()
     for prev_title in history["recent_titles"]:
-        ratio = difflib.SequenceMatcher(None, clean_title, prev_title).ratio()
-        if ratio >= SIMILARITY_THRESHOLD:
+        if difflib.SequenceMatcher(None, clean_title, prev_title).ratio() >= SIMILARITY_THRESHOLD:
             return True
     return False
 
 
-# --- استخراج متن تمیز مقاله ---
+# --- بررسی تاریخ و تازگی خبر ---
+def get_entry_datetime(entry) -> datetime | None:
+    parsed = entry.get("published_parsed") or entry.get("updated_parsed")
+    if not parsed:
+        return None
+    try:
+        return datetime.fromtimestamp(calendar.timegm(parsed), tz=timezone.utc)
+    except Exception:
+        return None
+
+
+def is_fresh_entry(entry, category: str) -> bool:
+    entry_dt = get_entry_datetime(entry)
+    if not entry_dt:
+        return True
+    age_hours = (datetime.now(timezone.utc) - entry_dt).total_seconds() / 3600
+    return age_hours <= MAX_AGE_HOURS[category]
+
+
+# --- استخراج متن کامل و تصویر شاخص ---
 def clean_html_text(raw: str) -> str:
     no_tags = re.sub(r"<[^>]+>", " ", raw or "")
     return re.sub(r"\s+", " ", html.unescape(no_tags)).strip()
 
 
-def extract_full_text(url: str, fallback_summary: str) -> str:
+def fetch_article_data(url: str, fallback_summary: str) -> tuple[str, str]:
     clean_fallback = clean_html_text(fallback_summary)
     if "news.google.com" in url:
-        return clean_fallback
+        return clean_fallback, ""
 
     try:
         downloaded = trafilatura.fetch_url(url)
         if downloaded:
             text = trafilatura.extract(downloaded, include_comments=False, include_tables=False)
             if text and len(text) > 150:
-                return text[:4000]
+                return text[:3500], downloaded
+            return clean_fallback, downloaded
     except Exception as exc:
-        print(f"خطا در استخراج متن کامل ({url}): {exc}")
-    return clean_fallback
+        print(f"خطا در استخراج صفحه ({url}): {exc}")
+    return clean_fallback, ""
 
 
-# --- ترجمه/بازنویسی تخصصی و فیلتر با Gemini API ---
+def is_valid_image_url(img_url: str) -> bool:
+    if not img_url or img_url.startswith("data:"):
+        return False
+    lower = img_url.lower()
+    if any(ext in lower for ext in (".svg", ".ico", "favicon", "gravatar", "pixel")):
+        return False
+    return True
+
+
+def extract_image_url(entry, article_url: str, raw_html: str) -> str | None:
+    candidates: list[str] = []
+
+    # ۱. تگ‌های استاندارد رسانه در فید RSS
+    for media in entry.get("media_content", []) or []:
+        if media.get("url"):
+            candidates.append(media["url"])
+    for thumb in entry.get("media_thumbnail", []) or []:
+        if thumb.get("url"):
+            candidates.append(thumb["url"])
+    for enc in entry.get("enclosures", []) or []:
+        if enc.get("href") and str(enc.get("type", "")).startswith("image"):
+            candidates.append(enc["href"])
+
+    # ۲. متاتگ og:image و twitter:image داخل HTML صفحه
+    if raw_html:
+        meta_patterns = [
+            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+            r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']twitter:image["\']',
+        ]
+        for pattern in meta_patterns:
+            match = re.search(pattern, raw_html, re.IGNORECASE)
+            if match:
+                candidates.append(html.unescape(match.group(1).strip()))
+
+    # ۳. تگ <img> داخل متن خلاصه فید RSS
+    content_blocks = [entry.get("summary", "")]
+    for item in entry.get("content", []) or []:
+        content_blocks.append(item.get("value", ""))
+    for block in content_blocks:
+        match = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', block or "", re.IGNORECASE)
+        if match:
+            candidates.append(html.unescape(match.group(1).strip()))
+
+    for img in candidates:
+        full_url = urljoin(article_url, img)
+        if is_valid_image_url(full_url):
+            return full_url
+    return None
+
+
+def download_image(image_url: str) -> tuple[bytes, str] | None:
+    try:
+        resp = requests.get(image_url, headers=HEADERS, timeout=15)
+        if not resp.ok:
+            return None
+        content_type = resp.headers.get("Content-Type", "").split(";")[0].strip().lower()
+        if not content_type.startswith("image/"):
+            return None
+        # رد کردن تصاویر خیلی کوچک (آیکون‌ها) یا بیش از ۵ مگابایت
+        if not (3_000 <= len(resp.content) <= 5_000_000):
+            return None
+        return resp.content, content_type
+    except Exception as exc:
+        print(f"خطا در دانلود تصویر ({image_url}): {exc}")
+        return None
+
+
+# --- ترجمه/بازنویسی تخصصی با Gemini API ---
 def rewrite_with_gemini(
     client: genai.Client, title: str, content: str, source_name: str, category: str
 ) -> NewsOutput | None:
@@ -249,13 +351,14 @@ def rewrite_with_gemini(
 {cat_rule}
 اگر مطلب با معیار بالا همخوانی نداشت یا تبلیغاتی/رپورتاژ بود، حتماً فیلد is_relevant را false بگذارید.
 
-قوانین نگارش فارسی:
-1. اگر متن منبع انگلیسی یا عربی بود، آن را به فارسی روان، دقیق و تخصصی ترجمه و بازنویسی کنید.
-2. اگر متن منبع فارسی بود، آن را با لحن اختصاصی و بدون کپی‌برداری عینی جملات بازنویسی کنید.
-3. از اصطلاحات حرفه‌ای سینما و فیلم‌نامه‌نویسی (پیرنگ، قوس شخصیتی، اقتباس، شورانر، فیلم‌برداری و...) استفاده کنید و نام فیلم‌ها/سریال‌های خارجی را در پرانتز به انگلیسی بیاورید.
-4. اگر متن منبع کوتاه و در حد خبر کوتاه یا تیتر بود، هیچ جزئیات جعلی از خودتان اضافه نکنید و بدنه (body) را در یک پاراگراف کوتاه و دقیق بنویسید؛ در غیر این صورت بدنه ۲ تا ۳ پاراگراف روان باشد.
-5. تیتر (headline) کوتاه و خبری-تحلیلی و لید (lead) خلاصه جذاب در ۱ تا ۲ جمله باشد.
-6. بین ۳ تا ۵ برچسب فارسی مرتبط (بدون علامت #) پیشنهاد دهید.
+قوانین نگارش فارسی (مهم برای نمایش در کپشن عکس کانال):
+1. اگر متن منبع انگلیسی یا عربی بود، به فارسی روان و تخصصی ترجمه و بازنویسی کنید.
+2. اگر متن منبع فارسی بود، بدون کپی‌برداری عینی جملات، حرفه‌ای بازنویسی کنید.
+3. از اصطلاحات درست سینما و فیلم‌نامه‌نویسی استفاده کنید و نام فیلم‌ها/سریال‌های خارجی را در پرانتز به انگلیسی بیاورید.
+4. تیتر (headline) کوتاه و خبری-تحلیلی باشد.
+5. لید (lead) خلاصه جذاب در ۱ جمله باشد.
+6. بدنه (body) مختصر، دقیق و در ۱ تا ۲ پاراگراف کوتاه (حداکثر ۴۵۰ کاراکتر) نوشته شود تا در کپشن عکس پیام‌رسان کامل جا شود و هیچ جزئیات جعلی اضافه نکنید.
+7. دقیقاً ۳ تا ۴ برچسب فارسی مرتبط (بدون علامت #) پیشنهاد دهید.
 
 عنوان اصلی: {title}
 متن منبع:
@@ -284,9 +387,13 @@ def rewrite_with_gemini(
     return None
 
 
-# --- انتشار در کانال تلگرام یا بله ---
+# --- انتشار در کانال تلگرام یا بله (پست عکس‌دار با پشتیبانی بازگشت به متن) ---
 def publish_to_messenger(
-    news: NewsOutput, source_name: str, source_url: str, category: str
+    news: NewsOutput,
+    source_name: str,
+    source_url: str,
+    category: str,
+    image_data: tuple[bytes, str] | None,
 ) -> bool:
     bot_token = (os.getenv("BOT_TOKEN") or "").strip()
     chat_id = (os.getenv("CHAT_ID") or "").strip()
@@ -303,16 +410,18 @@ def publish_to_messenger(
     is_bale = "bale.ai" in api_base
 
     if is_bale:
+        # برای لینک‌های خیلی طولانی گوگل‌نیوز، فقط نام منبع می‌آید تا کپشن از ۱۰۲۴ کاراکتر نزند
+        link_line = f"🔗 {source_url}\n" if len(source_url) <= 120 else ""
         message = (
             f"{badge}\n\n"
             f"📰 {news.headline}\n\n"
             f"{news.lead}\n\n"
             f"{news.body}\n\n"
             f"📌 منبع: {source_name}\n"
-            f"🔗 {source_url}\n\n"
+            f"{link_line}\n"
             f"{tags_text}"
         )
-        payload = {"chat_id": chat_id, "text": message}
+        plain_len = len(message)
     else:
         message = (
             f"<b>{html.escape(badge)}</b>\n\n"
@@ -322,12 +431,35 @@ def publish_to_messenger(
             f"📌 منبع: <a href=\"{html.escape(source_url)}\">{html.escape(source_name)}</a>\n\n"
             f"{html.escape(tags_text)}"
         )
-        payload = {
-            "chat_id": chat_id,
-            "text": message,
-            "parse_mode": "HTML",
-            "disable_web_page_preview": False,
-        }
+        plain_len = len(re.sub(r"<[^>]+>", "", message))
+
+    # ۱. تلاش برای ارسال با عکس (در صورت وجود تصویر و رعایت سقف ۱۰۲۴ کاراکتر کپشن)
+    if image_data and plain_len <= 1000:
+        img_bytes, content_type = image_data
+        ext = content_type.split("/")[-1].replace("jpeg", "jpg")
+        data = {"chat_id": chat_id, "caption": message}
+        if not is_bale:
+            data["parse_mode"] = "HTML"
+
+        try:
+            resp = requests.post(
+                f"{api_base}/bot{bot_token}/sendPhoto",
+                data=data,
+                files={"photo": (f"news.{ext}", img_bytes, content_type)},
+                timeout=30,
+            )
+            if resp.ok:
+                print("ارسال با تصویر (sendPhoto) موفق بود.")
+                return True
+            print(f"خطای sendPhoto ({resp.status_code})؛ بازگشت به ارسال متنی: {resp.text}")
+        except Exception as exc:
+            print(f"خطا در sendPhoto؛ بازگشت به ارسال متنی: {exc}")
+
+    # ۲. ارسال متنی (اگر عکس نبود یا کپشن طولانی‌تر از سقف مجاز بود)
+    payload = {"chat_id": chat_id, "text": message}
+    if not is_bale:
+        payload["parse_mode"] = "HTML"
+        payload["disable_web_page_preview"] = False
 
     try:
         resp = requests.post(
@@ -366,19 +498,10 @@ def publish_to_wordpress(
         f"{html.escape(source_name)}</a></p>"
     )
 
-    payload = {
-        "title": news.headline,
-        "content": html_content,
-        "status": "draft",
-    }
+    payload = {"title": news.headline, "content": html_content, "status": "draft"}
 
     try:
-        resp = requests.post(
-            endpoint,
-            json=payload,
-            auth=(wp_user, wp_pass),
-            timeout=25,
-        )
+        resp = requests.post(endpoint, json=payload, auth=(wp_user, wp_pass), timeout=25)
         if not resp.ok:
             print(f"پاسخ خطای وردپرس ({resp.status_code}): {resp.text}")
             return False
@@ -388,8 +511,16 @@ def publish_to_wordpress(
         return False
 
 
-# --- حلقه اجرای اصلی با سهمیه‌بندی روزانه ---
+# --- حلقه اجرای اصلی ---
 def main() -> None:
+    tehran_now = get_tehran_now()
+    is_manual = os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"
+
+    # کنترل ساعات فعالیت (فقط در اجرای خودکار؛ در تست دستی اجرا می‌شود)
+    if not is_manual and not (ACTIVE_START_HOUR <= tehran_now.hour < ACTIVE_END_HOUR):
+        print(f"خارج از ساعت فعالیت ({tehran_now.strftime('%H:%M')} تهران). توقف تا ساعت {ACTIVE_START_HOUR}:00.")
+        return
+
     api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
     if not api_key:
         raise RuntimeError("متغیر محیطی GEMINI_API_KEY تنظیم نشده است.")
@@ -399,73 +530,95 @@ def main() -> None:
     daily_counts = history["daily_counts"]["counts"]
     published_this_run = 0
 
-    print(f"وضعیت سهمیه امروز ({history['daily_counts']['date']}): {daily_counts}")
+    print(f"زمان تهران: {tehran_now.strftime('%Y-%m-%d %H:%M')} | سهمیه امروز: {daily_counts}")
 
-    for feed_info in RSS_FEEDS:
+    # اولویت‌بندی دسته‌هایی که نسبت کمتری از سهمیه روزانه‌شان پر شده (برای تنوع پست‌ها در طول روز)
+    ordered_categories = sorted(
+        DAILY_QUOTAS.keys(),
+        key=lambda c: daily_counts.get(c, 0) / DAILY_QUOTAS[c],
+    )
+
+    for cat in ordered_categories:
         if published_this_run >= MAX_POSTS_PER_RUN:
             break
-
-        cat = feed_info["category"]
         if daily_counts.get(cat, 0) >= DAILY_QUOTAS[cat]:
             continue
 
-        source_name = feed_info["name"]
-        try:
-            resp = requests.get(feed_info["url"], headers=HEADERS, timeout=30)
-            resp.raise_for_status()
-            feed = feedparser.parse(resp.content)
-        except Exception as exc:
-            print(f"خطا در خواندن فید {source_name}: {exc}")
-            continue
-
-        for entry in feed.entries[:6]:
+        cat_feeds = [f for f in RSS_FEEDS if f["category"] == cat]
+        for feed_info in cat_feeds:
             if published_this_run >= MAX_POSTS_PER_RUN:
                 break
             if daily_counts.get(cat, 0) >= DAILY_QUOTAS[cat]:
                 break
 
-            url = entry.get("link", "").strip()
-            title = entry.get("title", "").strip()
-            summary = entry.get("summary", "").strip()
-
-            # در گوگل‌نیوز، نام دقیق خبرگزاری در فیلد source وجود دارد
-            entry_source = entry.get("source", {}).get("title") or source_name
-
-            if not url or not title:
+            source_name = feed_info["name"]
+            try:
+                resp = requests.get(feed_info["url"], headers=HEADERS, timeout=30)
+                resp.raise_for_status()
+                feed = feedparser.parse(resp.content)
+            except Exception as exc:
+                print(f"خطا در خواندن فید {source_name}: {exc}")
                 continue
 
-            if is_duplicate(url, title, cat, history):
-                continue
+            # مرتب‌سازی از جدیدترین به قدیمی‌ترین خبر
+            entries = sorted(
+                feed.entries,
+                key=lambda e: get_entry_datetime(e) or datetime.min.replace(tzinfo=timezone.utc),
+                reverse=True,
+            )
 
-            print(f"[{cat}] در حال پردازش: {title} ({entry_source})")
-            full_text = extract_full_text(url, summary)
-            rewritten = rewrite_with_gemini(client, title, full_text, entry_source, cat)
+            for entry in entries[:6]:
+                if published_this_run >= MAX_POSTS_PER_RUN:
+                    break
+                if daily_counts.get(cat, 0) >= DAILY_QUOTAS[cat]:
+                    break
 
-            if not rewritten:
+                if not is_fresh_entry(entry, cat):
+                    continue
+
+                url = entry.get("link", "").strip()
+                title = entry.get("title", "").strip()
+                summary = entry.get("summary", "").strip()
+                entry_source = entry.get("source", {}).get("title") or source_name
+
+                if not url or not title:
+                    continue
+
+                if is_duplicate(url, title, cat, history):
+                    continue
+
+                print(f"[{cat}] در حال پردازش: {title} ({entry_source})")
+                full_text, raw_html = fetch_article_data(url, summary)
+                rewritten = rewrite_with_gemini(client, title, full_text, entry_source, cat)
+
+                if not rewritten:
+                    time.sleep(SLEEP_BETWEEN_CALLS)
+                    continue
+
+                if not rewritten.is_relevant:
+                    print(f"[{cat}] رد شد (خارج از معیار دسته): {title}")
+                    history["rejected_hashes"].append(get_hash(f"{cat}:{url}"))
+                    save_history(history)
+                    time.sleep(SLEEP_BETWEEN_CALLS)
+                    continue
+
+                image_url = extract_image_url(entry, url, raw_html)
+                image_data = download_image(image_url) if image_url else None
+
+                sent_msg = publish_to_messenger(rewritten, entry_source, url, cat, image_data)
+                sent_wp = publish_to_wordpress(rewritten, entry_source, url, cat)
+
+                if sent_msg or sent_wp:
+                    published_this_run += 1
+                    daily_counts[cat] = daily_counts.get(cat, 0) + 1
+                    history["published_hashes"].append(get_hash(url))
+                    history["recent_titles"].append(title)
+                    save_history(history)
+                    print(f"[{cat}] منتشر شد: {rewritten.headline}")
+                else:
+                    print("هشدار: ارسال به مقصد ناموفق بود.")
+
                 time.sleep(SLEEP_BETWEEN_CALLS)
-                continue
-
-            if not rewritten.is_relevant:
-                print(f"[{cat}] رد شد (خارج از معیار دسته): {title}")
-                history["rejected_hashes"].append(get_hash(f"{cat}:{url}"))
-                save_history(history)
-                time.sleep(SLEEP_BETWEEN_CALLS)
-                continue
-
-            sent_msg = publish_to_messenger(rewritten, entry_source, url, cat)
-            sent_wp = publish_to_wordpress(rewritten, entry_source, url, cat)
-
-            if sent_msg or sent_wp:
-                published_this_run += 1
-                daily_counts[cat] = daily_counts.get(cat, 0) + 1
-                history["published_hashes"].append(get_hash(url))
-                history["recent_titles"].append(title)
-                save_history(history)
-                print(f"[{cat}] منتشر شد: {rewritten.headline}")
-            else:
-                print("هشدار: ارسال به مقصد ناموفق بود.")
-
-            time.sleep(SLEEP_BETWEEN_CALLS)
 
     print(f"پایان اجرا. منتشرشده در این نوبت: {published_this_run} | وضعیت روزانه: {daily_counts}")
 
