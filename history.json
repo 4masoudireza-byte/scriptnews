@@ -15,7 +15,8 @@
     "3c233055932e0605c664f82e34b4685c5a142682627b5d543f819123dda1d081",
     "d6af5bfcd072dfffd76145ff649a7a781ebc3848c287e7bd53b3b945c097c352",
     "c467f82ca10ec547721f8fd49f5489877af93f6ccc74476297c4d761273c8749",
-    "a457485173a59d339456c86a690b2004523b56b51d54d4d0ba79d0728f5cff2c"
+    "a457485173a59d339456c86a690b2004523b56b51d54d4d0ba79d0728f5cff2c",
+    "eae944e4262dd54ebbb2d584f5fd6a05bd3e6e3bd936f8ee2f7895548a559309"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -33,7 +34,8 @@
     "Abu Dhabi unveils ‘Dune: Part Three’ behind-the-scenes video",
     "گیشه روزانه سینما در روز پدر با میزبانی از ۳ فیلم جدید، نسبتا خوب سپری شد",
     "فیلم‌ “غریبه”؛ برنده جشنواره دهوک",
-    "Go Into The Story Interview (Part 3): Jordan Santacana"
+    "Go Into The Story Interview (Part 3): Jordan Santacana",
+    "Önce senarist değişti, sonra kadro genişledi: Sevdan Bir Ateş’e yeni transfer - Ensonhaber"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -60,13 +62,14 @@
     "0dd9177c8d41dc394991c672b834b19051467312126896c6972d096b68f8a7a7",
     "dc41062c01bdbf8869d82ab6dfa1ce76432811e404f70d6ba8c280090ad8fc94",
     "04c2a5eb4b694f6f75daf6748baf3094080f39e286bcc23c906f720d8a74736a",
-    "ebd855fdb9f45810eee6a6acc79f745369e0bf4a0997212b7aac3f34fc0fbd3e"
+    "ebd855fdb9f45810eee6a6acc79f745369e0bf4a0997212b7aac3f34fc0fbd3e",
+    "43508a253cff779579c76203fbd708ed64bf5cbb42bfe2759c746babdf773da6"
   ],
   "daily_counts": {
     "date": "2026-12-24",
     "counts": {
       "iran_script_adapt": 1,
-      "islamic_script_adapt": 0,
+      "islamic_script_adapt": 1,
       "world_script_adapt": 1
     }
   }
