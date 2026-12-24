@@ -1,15 +1,16 @@
 name: Auto News Publisher
 
 on:
-  schedule:
-    # هر نیم‌ساعت در ساعات ۵ تا ۱۸ به وقت جهانی (۸:۴۳ صبح تا ۲۲:۱۳ شب تهران)
-    - cron: "13,43 5-18 * * *"
   workflow_dispatch:
+    inputs:
+      force_run:
+        description: "اجرای دستی حتی در ساعات شبانه"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
-# جلوگیری از تداخل اجراهای هم‌زمان
 concurrency:
   group: auto-news-publisher
   cancel-in-progress: false
@@ -42,6 +43,7 @@ jobs:
           WP_URL: ${{ secrets.WP_URL }}
           WP_USER: ${{ secrets.WP_USER }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          FORCE_RUN: ${{ inputs.force_run }}
         run: python main.py
 
       - name: Commit updated history
