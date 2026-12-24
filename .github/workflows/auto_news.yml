@@ -2,8 +2,8 @@ name: Auto News Publisher
 
 on:
   schedule:
-    # اجرا هر ۱ ساعت یک‌بار
-    - cron: "0 * * * *"
+    # اجرا در دقیقه ۲۳ هر ساعت UTC (معادل دقیقه ۵۳ هر ساعت به وقت تهران - بدون ترافیک)
+    - cron: "23 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -50,5 +52,5 @@ jobs:
           if ! git diff --staged --quiet; then
             git commit -m "chore: update published news history"
             git pull --rebase -X theirs origin main
-            git push
+            git push origin HEAD:main
           fi
