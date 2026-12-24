@@ -18,7 +18,8 @@
     "a457485173a59d339456c86a690b2004523b56b51d54d4d0ba79d0728f5cff2c",
     "eae944e4262dd54ebbb2d584f5fd6a05bd3e6e3bd936f8ee2f7895548a559309",
     "ac89407cdaedaaa91cca65c1c80fd07f5e22463a097fe2069cc69e4b6daa399a",
-    "2a5370c5e0c513422bdcfc05d6d322833bbaad45d2c9ca4c752d688c82e3034c"
+    "2a5370c5e0c513422bdcfc05d6d322833bbaad45d2c9ca4c752d688c82e3034c",
+    "9c9754ea46aa694e16889d3747c9a18bada84f5975492305259c49fa70f68370"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -39,7 +40,8 @@
     "Go Into The Story Interview (Part 3): Jordan Santacana",
     "Önce senarist değişti, sonra kadro genişledi: Sevdan Bir Ateş’e yeni transfer - Ensonhaber",
     "ماجرای عجیب در اجرای تئاتر «بچه زرنگ؛ گروه نجات جنگل»/ وقتی گوزن‌ها ناپدید شدند",
-    "«مسافران»؛ مواجهه‌ی بهرام بیضایی با مرگ، زندگی و آینه"
+    "«مسافران»؛ مواجهه‌ی بهرام بیضایی با مرگ، زندگی و آینه",
+    "«آسیب‌دیدگی» در جشنواره کاپری هالیوود ایتالیا"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -68,12 +70,13 @@
     "04c2a5eb4b694f6f75daf6748baf3094080f39e286bcc23c906f720d8a74736a",
     "ebd855fdb9f45810eee6a6acc79f745369e0bf4a0997212b7aac3f34fc0fbd3e",
     "43508a253cff779579c76203fbd708ed64bf5cbb42bfe2759c746babdf773da6",
-    "1ea526301dbd43d31e2714f92147be2dfd795b8b14c7252f3b5c129a6f9a4728"
+    "1ea526301dbd43d31e2714f92147be2dfd795b8b14c7252f3b5c129a6f9a4728",
+    "3061da6b8255220daba1c37c3065c4daab15a38dea6c26a514738c4c90f7805f"
   ],
   "daily_counts": {
     "date": "2026-12-24",
     "counts": {
-      "iran_script_adapt": 3,
+      "iran_script_adapt": 4,
       "islamic_script_adapt": 1,
       "world_script_adapt": 1
     }
