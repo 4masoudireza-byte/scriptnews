@@ -21,7 +21,8 @@
     "2a5370c5e0c513422bdcfc05d6d322833bbaad45d2c9ca4c752d688c82e3034c",
     "9c9754ea46aa694e16889d3747c9a18bada84f5975492305259c49fa70f68370",
     "3bf2cd4ae75955202ecc0f38628f6227de9bd561d22ec5561bec5e8e10f3c1c4",
-    "fe6004f53dc86cccd901b90e5d4e73292939db744a09fc909f2d76736a125fc1"
+    "fe6004f53dc86cccd901b90e5d4e73292939db744a09fc909f2d76736a125fc1",
+    "d68bb52e1a1522b597b9ac1bf80d1cfe42ffe605edd8f2d284bde4bd87ac2260"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -45,7 +46,8 @@
     "«مسافران»؛ مواجهه‌ی بهرام بیضایی با مرگ، زندگی و آینه",
     "«آسیب‌دیدگی» در جشنواره کاپری هالیوود ایتالیا",
     "Oktay Kaynarca Yeni Dizisi “Hamal”ı Anlattı! - Dizi Doktoru",
-    "«فرشته و شکاربان» راهی آمریکا آمریکا شد"
+    "«فرشته و شکاربان» راهی آمریکا آمریکا شد",
+    "«دیدار» آماده نمایش شد"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -78,12 +80,13 @@
     "3061da6b8255220daba1c37c3065c4daab15a38dea6c26a514738c4c90f7805f",
     "ef4e608d51ad2c4dcfd176b559e3efb86e1ad767a7c7e082ef887155fc52dfed",
     "4281461d2d9131fc54891d1beed812ef13578360dc48bb1f5411ad08d4feb4e7",
-    "f07657e3f0a86bd05a1021b06c6b48935e5c6d449c906977fc7406cd07c9d329"
+    "f07657e3f0a86bd05a1021b06c6b48935e5c6d449c906977fc7406cd07c9d329",
+    "a38051779edad078864c1992168a3c43373a7975a284478e75d07a3867b91449"
   ],
   "daily_counts": {
     "date": "2026-12-24",
     "counts": {
-      "iran_script_adapt": 5,
+      "iran_script_adapt": 6,
       "islamic_script_adapt": 2,
       "world_script_adapt": 1
     }
