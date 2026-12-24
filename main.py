@@ -8,8 +8,9 @@ import random
 import re
 import time
 from datetime import datetime, timedelta, timezone
+from io import BytesIO
 from pathlib import Path
-from urllib.parse import quote, urljoin
+from urllib.parse import quote, urljoin, urlparse
 
 import feedparser
 import requests
@@ -19,13 +20,23 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel
 
+try:
+    from googlenewsdecoder import new_decoderv1
+except ImportError:
+    new_decoderv1 = None
+
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
+
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
-# --- سهمیه‌بندی روزانه (مجموع ۱۰ پست = ۷۰٪ ایران + ۲۰٪ کشورهای اسلامی + ۱۰٪ سایر کشورها) ---
+# --- سهمیه‌بندی روزانه (مجموع ۱۵ پست = ۷۰٪ ایران + ۲۰٪ کشورهای اسلامی + ۱۰٪ سایر کشورها) ---
 DAILY_QUOTAS = {
-    "iran_script_adapt": 11,    # ~۷۳٪ فیلم‌نامه و اقتباس در ایران (یا ۱۰)
+    "iran_script_adapt": 11,    # ~۷۳٪ فیلم‌نامه و اقتباس در ایران
     "islamic_script_adapt": 3,  # ۲۰٪ فیلم‌نامه و اقتباس در کشورهای اسلامی
-    "world_script_adapt": 1,    # ~۷٪ فیلم‌نامه و اقتباس در سایر کشورها (یا ۲)
+    "world_script_adapt": 1,    # ~۷٪ فیلم‌نامه و اقتباس در سایر کشورها
 }
 
 # حداکثر سن مجاز خبر برای هر دسته (به ساعت)
@@ -71,7 +82,7 @@ FA_CINEMA_KEYWORDS = [
     "انیمیشن", "پویانمایی", "فیلم کوتاه", "نمایشنامه",
 ]
 
-# کلیدواژه‌های پیش‌فیلتر برای سایت‌های کتاب و خبرگزاری‌های عمومی (جلوگیری از ورود اخبار صرفاً کتابی/سیاسی)
+# کلیدواژه‌های پیش‌فیلتر برای سایت‌های کتاب و خبرگزاری‌های عمومی
 FA_BOOK_ADAPT_KEYWORDS = [
     "فیلمنامه", "فیلم‌نامه", "اقتباس", "سینما", "سینمایی", "سریال",
     "تله‌فیلم", "انیمیشن", "پویانمایی", "فیلم کوتاه", "نمایش خانگی", "فیلمسازی",
@@ -90,7 +101,7 @@ def google_news_rss(query: str, hl: str, gl: str, ceid: str, when: str = "7d") -
 
 RSS_FEEDS = [
     # ==========================================================
-    # ۷۰ درصد: فیلم‌نامه و اقتباس در ایران (رسانه‌های تخصصی + ۶ منبع جدید)
+    # ۷۰ درصد: فیلم‌نامه و اقتباس در ایران
     # ==========================================================
     {
         "name": "ماهنامه فیلم‌نگار",
@@ -278,14 +289,15 @@ RSS_FEEDS = [
 ]
 
 HISTORY_FILE = Path("history.json")
-MAX_POSTS_PER_RUN = 1        # ۱ پست در هر اجرای ساعتی برای پخش منظم از صبح تا شب
+MAX_POSTS_PER_RUN = 1
 SIMILARITY_THRESHOLD = 0.65
 SLEEP_BETWEEN_CALLS = 6
 MODEL_NAME = "gemini-3.5-flash-lite"
 TEHRAN_TZ = timezone(timedelta(hours=3, minutes=30))
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+    "Accept-Language": "fa,en-US;q=0.9,en;q=0.8",
 }
 
 
@@ -299,12 +311,32 @@ class NewsOutput(BaseModel):
     tags: list[str]
 
 
-# --- درخواست HTTP مقاوم در برابر خطای SSL سایت‌های داخلی ---
-def safe_get(url: str, timeout: int = 20) -> requests.Response:
+# --- درخواست HTTP مقاوم در برابر خطای SSL ---
+def safe_get(url: str, timeout: int = 20, extra_headers: dict | None = None) -> requests.Response:
+    req_headers = dict(HEADERS)
+    if extra_headers:
+        req_headers.update(extra_headers)
     try:
-        return requests.get(url, headers=HEADERS, timeout=timeout)
+        return requests.get(url, headers=req_headers, timeout=timeout, allow_redirects=True)
     except requests.exceptions.SSLError:
-        return requests.get(url, headers=HEADERS, timeout=timeout, verify=False)
+        return requests.get(url, headers=req_headers, timeout=timeout, verify=False, allow_redirects=True)
+
+
+# --- رمزگشایی لینک واسط گوگل‌نیوز به لینک اصلی سایت خبری ---
+def resolve_article_url(url: str) -> str:
+    if "news.google.com" not in url:
+        return url
+    if new_decoderv1 is None:
+        return url
+    try:
+        decoded = new_decoderv1(url, interval=1)
+        if decoded.get("status") and decoded.get("decoded_url"):
+            real_url = decoded["decoded_url"].strip()
+            print(f"لینک گوگل‌نیوز رمزگشایی شد -> {real_url}")
+            return real_url
+    except Exception as exc:
+        print(f"رمزگشایی لینک گوگل‌نیوز ناموفق بود: {exc}")
+    return url
 
 
 # --- مدیریت زمان، حافظه و ضدتکرار ---
@@ -430,31 +462,35 @@ def clean_html_text(raw: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(no_tags)).strip()
 
 
-def fetch_article_data(url: str, fallback_summary: str) -> tuple[str, str]:
+def fetch_article_data(url: str, fallback_summary: str) -> tuple[str, str, str]:
     clean_fallback = clean_html_text(fallback_summary)
-    if "news.google.com" in url:
-        return clean_fallback, ""
+    real_url = resolve_article_url(url)
+
+    if "news.google.com" in real_url:
+        return clean_fallback, "", real_url
 
     try:
-        resp = safe_get(url, timeout=15)
+        resp = safe_get(real_url, timeout=15)
         if resp.ok:
+            final_url = resp.url or real_url
             if not resp.encoding or resp.encoding.lower() == "iso-8859-1":
                 resp.encoding = resp.apparent_encoding or "utf-8"
             raw_html = resp.text
             text = trafilatura.extract(raw_html, include_comments=False, include_tables=False)
             if text and len(text) > 150:
-                return text[:3500], raw_html
-            return clean_fallback, raw_html
+                return text[:3500], raw_html, final_url
+            return clean_fallback, raw_html, final_url
     except Exception as exc:
-        print(f"خطا در استخراج صفحه ({url}): {exc}")
-    return clean_fallback, ""
+        print(f"خطا در استخراج صفحه ({real_url}): {exc}")
+    return clean_fallback, "", real_url
 
 
 def is_valid_image_url(img_url: str) -> bool:
     if not img_url or img_url.startswith("data:"):
         return False
     lower = img_url.lower()
-    if any(ext in lower for ext in (".svg", ".ico", "favicon", "gravatar", "pixel")):
+    blocked = (".svg", ".ico", "favicon", "gravatar", "pixel", "logo", "lh3.googleusercontent.com")
+    if any(b in lower for b in blocked):
         return False
     return True
 
@@ -474,15 +510,18 @@ def extract_image_url(entry, article_url: str, raw_html: str) -> str | None:
 
     if raw_html:
         meta_patterns = [
+            r'<meta[^>]+property=["\']og:image:secure_url["\'][^>]+content=["\']([^"\']+)["\']',
             r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
             r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
             r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
             r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']twitter:image["\']',
+            r'<meta[^>]+itemprop=["\']image["\'][^>]+content=["\']([^"\']+)["\']',
+            r'"image"\s*:\s*\{\s*"@type"\s*:\s*"ImageObject"[^}]*"url"\s*:\s*"([^"]+)"',
         ]
         for pattern in meta_patterns:
             match = re.search(pattern, raw_html, re.IGNORECASE)
             if match:
-                candidates.append(html.unescape(match.group(1).strip()))
+                candidates.append(html.unescape(match.group(1).strip().replace("\\/", "/")))
 
     content_blocks = [entry.get("summary", "")]
     for item in entry.get("content", []) or []:
@@ -499,17 +538,44 @@ def extract_image_url(entry, article_url: str, raw_html: str) -> str | None:
     return None
 
 
-def download_image(image_url: str) -> tuple[bytes, str] | None:
+def normalize_image(img_bytes: bytes, content_type: str) -> tuple[bytes, str]:
+    # تبدیل فرمت‌های WebP/AVIF و مشابه به JPEG استاندارد برای پذیرش قطعی در بله و تلگرام
+    if content_type in ("image/jpeg", "image/jpg", "image/png") and len(img_bytes) <= 4_500_000:
+        return img_bytes, content_type
+    if Image is None:
+        return img_bytes, content_type
     try:
-        resp = safe_get(image_url, timeout=15)
+        with Image.open(BytesIO(img_bytes)) as img:
+            rgb_img = img.convert("RGB")
+            rgb_img.thumbnail((1600, 1600))
+            out = BytesIO()
+            rgb_img.save(out, format="JPEG", quality=88, optimize=True)
+            return out.getvalue(), "image/jpeg"
+    except Exception as exc:
+        print(f"تبدیل فرمت تصویر ({content_type}) به JPEG ناموفق بود: {exc}")
+        return img_bytes, content_type
+
+
+def download_image(image_url: str, article_url: str) -> tuple[bytes, str] | None:
+    parsed = urlparse(article_url)
+    referer = f"{parsed.scheme}://{parsed.netloc}/" if parsed.netloc else ""
+    extra_headers = {"Accept": "image/jpeg,image/png,image/webp,*/*;q=0.8"}
+    if referer:
+        extra_headers["Referer"] = referer
+
+    try:
+        resp = safe_get(image_url, timeout=15, extra_headers=extra_headers)
         if not resp.ok:
+            print(f"دانلود تصویر ناموفق بود (کد {resp.status_code}): {image_url}")
             return None
         content_type = resp.headers.get("Content-Type", "").split(";")[0].strip().lower()
         if not content_type.startswith("image/"):
+            print(f"محتوای لینک تصویر معتبر نیست ({content_type}): {image_url}")
             return None
-        if not (3_000 <= len(resp.content) <= 5_000_000):
+        if not (3_000 <= len(resp.content) <= 8_000_000):
+            print(f"حجم تصویر خارج از بازه مجاز است ({len(resp.content)} بایت): {image_url}")
             return None
-        return resp.content, content_type
+        return normalize_image(resp.content, content_type)
     except Exception as exc:
         print(f"خطا در دانلود تصویر ({image_url}): {exc}")
         return None
@@ -535,11 +601,12 @@ def rewrite_with_gemini(
 
 قوانین نگارش فارسی (مناسب برای کپشن عکس کانال):
 1. اگر متن منبع انگلیسی، عربی یا ترکی استانبولی بود، به فارسی روان، دقیق و تخصصی ترجمه و بازنویسی کن.
-2. اگر متن منبع فارسی بود، بدون کپی‌برداری عینی جملات، حرفه‌ای و منسجم بازنویسی کن.
-3. از اصطلاحات حرفه‌ای فیلم‌نامه‌نویسی و اقتباس (پیرنگ، قوس شخصیتی، اقتباس وفادارانه/آزاد، اتاق نویسندگان، شورانر و...) استفاده کن و نام آثار خارجی را در پرانتز به زبان اصلی/انگلیسی بیاور.
-4. فیلد format_type را دقیقاً یکی از این مقادیر بگذار: «سریال»، «سینمایی»، «تله‌فیلم»، «فیلم کوتاه»، «انیمیشن»، «مستند اقتباسی» یا «فیلم‌نامه».
-5. تیتر (headline) کوتاه و تخصصی، لید (lead) خلاصه جذاب در ۱ جمله، و بدنه (body) در ۱ تا ۲ پاراگراف کوتاه (حداکثر ۴۵۰ کاراکتر) و بدون هیچ اطلاعات جعلی باشد.
-6. دقیقاً ۳ تا ۴ برچسب فارسی مرتبط (بدون علامت #) پیشنهاد بده.
+2. از هیچ حرف روسی/سیریلیک یا کاراکتر ترکی در کلمات فارسی استفاده نکن؛ نام اشخاص را کاملاً با الفبای فارسی بنویس.
+3. اگر متن منبع فارسی بود، بدون کپی‌برداری عینی جملات، حرفه‌ای و منسجم بازنویسی کن.
+4. از اصطلاحات حرفه‌ای فیلم‌نامه‌نویسی و اقتباس (پیرنگ، قوس شخصیتی، اقتباس وفادارانه/آزاد، اتاق نویسندگان، شورانر و...) استفاده کن و نام آثار خارجی را در پرانتز به زبان اصلی/انگلیسی بیاور.
+5. فیلد format_type را دقیقاً یکی از این مقادیر بگذار: «سریال»، «سینمایی»، «تله‌فیلم»، «فیلم کوتاه»، «انیمیشن»، «مستند اقتباسی» یا «فیلم‌نامه».
+6. تیتر (headline) کوتاه و تخصصی، لید (lead) خلاصه جذاب در ۱ جمله، و بدنه (body) در ۱ تا ۲ پاراگراف کوتاه (حداکثر ۴۲۰ کاراکتر) و بدون هیچ اطلاعات جعلی باشد.
+7. دقیقاً ۳ تا ۴ برچسب فارسی مرتبط (بدون علامت #) پیشنهاد بده.
 
 عنوان اصلی: {title}
 متن منبع:
@@ -568,7 +635,54 @@ def rewrite_with_gemini(
     return None
 
 
-# --- انتشار در کانال تلگرام یا بله (با تصویر شاخص و بازگشت ایمن به متن) ---
+# --- ساخت متن پیام با رعایت سقف ۱۰۰۰ کاراکتر برای کپشن عکس ---
+def build_messenger_text(
+    news: NewsOutput,
+    source_name: str,
+    source_url: str,
+    category: str,
+    is_bale: bool,
+    max_plain_len: int | None = None,
+) -> tuple[str, int]:
+    badge = CATEGORY_META[category]["badge"]
+    format_label = news.format_type.strip()
+    header_line = f"{badge} | {format_label}" if format_label else badge
+    tags_text = " ".join(f"#{tag.strip().replace(' ', '_')}" for tag in news.tags)
+    body_text = news.body.strip()
+
+    def render(body_val: str) -> tuple[str, int]:
+        if is_bale:
+            link_line = f"🔗 {source_url}\n" if len(source_url) <= 120 else ""
+            msg = (
+                f"{header_line}\n\n"
+                f"📰 {news.headline}\n\n"
+                f"{news.lead}\n\n"
+                f"{body_val}\n\n"
+                f"📌 منبع: {source_name}\n"
+                f"{link_line}\n"
+                f"{tags_text}"
+            )
+            return msg, len(msg)
+        msg = (
+            f"<b>{html.escape(header_line)}</b>\n\n"
+            f"<b>{html.escape(news.headline)}</b>\n\n"
+            f"<i>{html.escape(news.lead)}</i>\n\n"
+            f"{html.escape(body_val)}\n\n"
+            f"📌 منبع: <a href=\"{html.escape(source_url)}\">{html.escape(source_name)}</a>\n\n"
+            f"{html.escape(tags_text)}"
+        )
+        return msg, len(re.sub(r"<[^>]+>", "", msg))
+
+    msg, plain_len = render(body_text)
+    if max_plain_len and plain_len > max_plain_len:
+        excess = plain_len - max_plain_len + 4
+        if len(body_text) > excess + 40:
+            trimmed = body_text[:-excess].rsplit(" ", 1)[0].rstrip("،؛:. ") + "..."
+            msg, plain_len = render(trimmed)
+    return msg, plain_len
+
+
+# --- انتشار در کانال تلگرام یا بله (اولویت قطعی با پست عکس‌دار) ---
 def publish_to_messenger(
     news: NewsOutput,
     source_name: str,
@@ -586,57 +700,39 @@ def publish_to_messenger(
     if not api_base.startswith(("http://", "https://")):
         api_base = f"https://{api_base}"
 
-    badge = CATEGORY_META[category]["badge"]
-    format_label = news.format_type.strip()
-    header_line = f"{badge} | {format_label}" if format_label else badge
-    tags_text = " ".join(f"#{tag.strip().replace(' ', '_')}" for tag in news.tags)
     is_bale = "bale.ai" in api_base
 
-    if is_bale:
-        link_line = f"🔗 {source_url}\n" if len(source_url) <= 120 else ""
-        message = (
-            f"{header_line}\n\n"
-            f"📰 {news.headline}\n\n"
-            f"{news.lead}\n\n"
-            f"{news.body}\n\n"
-            f"📌 منبع: {source_name}\n"
-            f"{link_line}\n"
-            f"{tags_text}"
+    if image_data:
+        caption_msg, plain_len = build_messenger_text(
+            news, source_name, source_url, category, is_bale, max_plain_len=990
         )
-        plain_len = len(message)
+        if plain_len <= 1020:
+            img_bytes, content_type = image_data
+            ext = content_type.split("/")[-1].replace("jpeg", "jpg")
+            data = {"chat_id": chat_id, "caption": caption_msg}
+            if not is_bale:
+                data["parse_mode"] = "HTML"
+
+            try:
+                resp = requests.post(
+                    f"{api_base}/bot{bot_token}/sendPhoto",
+                    data=data,
+                    files={"photo": (f"news.{ext}", img_bytes, content_type)},
+                    timeout=30,
+                )
+                if resp.ok:
+                    print("ارسال با تصویر (sendPhoto) موفق بود.")
+                    return True
+                print(f"خطای sendPhoto ({resp.status_code})؛ بازگشت به ارسال متنی: {resp.text}")
+            except Exception as exc:
+                print(f"خطا در sendPhoto؛ بازگشت به ارسال متنی: {exc}")
+        else:
+            print(f"کپشن حتی پس از کوتاه‌سازی بلند بود ({plain_len} کاراکتر)؛ ارسال به‌صورت متنی.")
     else:
-        message = (
-            f"<b>{html.escape(header_line)}</b>\n\n"
-            f"<b>{html.escape(news.headline)}</b>\n\n"
-            f"<i>{html.escape(news.lead)}</i>\n\n"
-            f"{html.escape(news.body)}\n\n"
-            f"📌 منبع: <a href=\"{html.escape(source_url)}\">{html.escape(source_name)}</a>\n\n"
-            f"{html.escape(tags_text)}"
-        )
-        plain_len = len(re.sub(r"<[^>]+>", "", message))
+        print("تصویر معتبری برای این خبر به دست نیامد؛ ارسال به‌صورت متنی.")
 
-    if image_data and plain_len <= 1000:
-        img_bytes, content_type = image_data
-        ext = content_type.split("/")[-1].replace("jpeg", "jpg")
-        data = {"chat_id": chat_id, "caption": message}
-        if not is_bale:
-            data["parse_mode"] = "HTML"
-
-        try:
-            resp = requests.post(
-                f"{api_base}/bot{bot_token}/sendPhoto",
-                data=data,
-                files={"photo": (f"news.{ext}", img_bytes, content_type)},
-                timeout=30,
-            )
-            if resp.ok:
-                print("ارسال با تصویر (sendPhoto) موفق بود.")
-                return True
-            print(f"خطای sendPhoto ({resp.status_code})؛ بازگشت به ارسال متنی: {resp.text}")
-        except Exception as exc:
-            print(f"خطا در sendPhoto؛ بازگشت به ارسال متنی: {exc}")
-
-    payload = {"chat_id": chat_id, "text": message}
+    full_msg, _ = build_messenger_text(news, source_name, source_url, category, is_bale)
+    payload = {"chat_id": chat_id, "text": full_msg}
     if not is_bale:
         payload["parse_mode"] = "HTML"
         payload["disable_web_page_preview"] = False
@@ -694,9 +790,9 @@ def publish_to_wordpress(
 # --- حلقه اجرای اصلی ---
 def main() -> None:
     tehran_now = get_tehran_now()
-    is_manual = os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"
+    force_run = (os.getenv("FORCE_RUN") or "").strip().lower() == "true"
 
-    if not is_manual and not (ACTIVE_START_HOUR <= tehran_now.hour < ACTIVE_END_HOUR):
+    if not force_run and not (ACTIVE_START_HOUR <= tehran_now.hour < ACTIVE_END_HOUR):
         print(f"خارج از ساعت فعالیت ({tehran_now.strftime('%H:%M')} تهران). توقف تا ساعت {ACTIVE_START_HOUR}:00.")
         return
 
@@ -770,7 +866,7 @@ def main() -> None:
                     continue
 
                 print(f"[{cat}] در حال بررسی تخصصی: {title} ({entry_source})")
-                full_text, raw_html = fetch_article_data(url, summary)
+                full_text, raw_html, real_url = fetch_article_data(url, summary)
                 ai_calls_this_run += 1
                 rewritten = rewrite_with_gemini(client, title, full_text, entry_source, cat)
 
@@ -785,16 +881,20 @@ def main() -> None:
                     time.sleep(SLEEP_BETWEEN_CALLS)
                     continue
 
-                image_url = extract_image_url(entry, url, raw_html)
-                image_data = download_image(image_url) if image_url else None
+                image_url = extract_image_url(entry, real_url, raw_html)
+                if image_url:
+                    print(f"تصویر یافت شد: {image_url}")
+                image_data = download_image(image_url, real_url) if image_url else None
 
-                sent_msg = publish_to_messenger(rewritten, entry_source, url, cat, image_data)
-                sent_wp = publish_to_wordpress(rewritten, entry_source, url, cat)
+                sent_msg = publish_to_messenger(rewritten, entry_source, real_url, cat, image_data)
+                sent_wp = publish_to_wordpress(rewritten, entry_source, real_url, cat)
 
                 if sent_msg or sent_wp:
                     published_this_run += 1
                     daily_counts[cat] = daily_counts.get(cat, 0) + 1
                     history["published_hashes"].append(get_hash(url))
+                    if real_url != url:
+                        history["published_hashes"].append(get_hash(real_url))
                     history["recent_titles"].append(title)
                     save_history(history)
                     print(f"[{cat} | {rewritten.format_type}] منتشر شد: {rewritten.headline}")
