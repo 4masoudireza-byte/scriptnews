@@ -23,7 +23,8 @@
     "3bf2cd4ae75955202ecc0f38628f6227de9bd561d22ec5561bec5e8e10f3c1c4",
     "fe6004f53dc86cccd901b90e5d4e73292939db744a09fc909f2d76736a125fc1",
     "d68bb52e1a1522b597b9ac1bf80d1cfe42ffe605edd8f2d284bde4bd87ac2260",
-    "626e53af2ac6b39da39381625d48c7e56f6e2dddd59d9319ed833984c05beb9d"
+    "626e53af2ac6b39da39381625d48c7e56f6e2dddd59d9319ed833984c05beb9d",
+    "9e250d108f93c8d6de877c2db18b31ef4800a3c643a40fa63f084630f7cacf1f"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -49,7 +50,8 @@
     "Oktay Kaynarca Yeni Dizisi “Hamal”ı Anlattı! - Dizi Doktoru",
     "«فرشته و شکاربان» راهی آمریکا آمریکا شد",
     "«دیدار» آماده نمایش شد",
-    "فیلم کوتاه «دختر غزه» راهی جشنواره‌های هند و ترکیه شد"
+    "فیلم کوتاه «دختر غزه» راهی جشنواره‌های هند و ترکیه شد",
+    "Sevdan Bir Ateş'in yeni senaristleri belli oldu - Ekranom"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -83,13 +85,15 @@
     "ef4e608d51ad2c4dcfd176b559e3efb86e1ad767a7c7e082ef887155fc52dfed",
     "4281461d2d9131fc54891d1beed812ef13578360dc48bb1f5411ad08d4feb4e7",
     "f07657e3f0a86bd05a1021b06c6b48935e5c6d449c906977fc7406cd07c9d329",
-    "a38051779edad078864c1992168a3c43373a7975a284478e75d07a3867b91449"
+    "a38051779edad078864c1992168a3c43373a7975a284478e75d07a3867b91449",
+    "39d525cb84b17119eef5589870a655c9fc71163f140524153a2fcb0091bc10e5",
+    "62af2d0eeb34e318ed43417a3944c58ef23fe6180c9ed80f4ebcf8f0a59a0474"
   ],
   "daily_counts": {
     "date": "2026-12-24",
     "counts": {
       "iran_script_adapt": 7,
-      "islamic_script_adapt": 2,
+      "islamic_script_adapt": 3,
       "world_script_adapt": 1
     }
   }
