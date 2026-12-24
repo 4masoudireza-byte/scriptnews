@@ -12,7 +12,8 @@
     "f6bf09b5acb3bf38defea63e7d9929b28c755f51d6616f10297b3a6bfe374124",
     "8b4ecad9f7e3f2b30427b21fa3931058b476fe1555e83c189061c653baf27d4b",
     "460fb26a4e8306bc39ef3126a0b4fe0f0c74ffdcb420c8e2ef88fbbcd806571c",
-    "3c233055932e0605c664f82e34b4685c5a142682627b5d543f819123dda1d081"
+    "3c233055932e0605c664f82e34b4685c5a142682627b5d543f819123dda1d081",
+    "d6af5bfcd072dfffd76145ff649a7a781ebc3848c287e7bd53b3b945c097c352"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -27,7 +28,8 @@
     "۵۲۵۳ روز در سیاره سرخ؛ کاوشگر کنجکاوی رکورد طولانی‌ترین مأموریت سطح مریخ را شکست",
     "فراخوان طرح فیلمنامه دانشجویی برای مستند زندگی بانو طاهره صفارزاده ; قرآن پژوه - دانشگاه رازی",
     "China is a main character, but Africa needs to write the script - dandc.eu",
-    "Abu Dhabi unveils ‘Dune: Part Three’ behind-the-scenes video"
+    "Abu Dhabi unveils ‘Dune: Part Three’ behind-the-scenes video",
+    "گیشه روزانه سینما در روز پدر با میزبانی از ۳ فیلم جدید، نسبتا خوب سپری شد"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -52,7 +54,7 @@
       "script_iran": 1,
       "script_gulf_africa": 2,
       "script_world": 0,
-      "industry_iran": 0,
+      "industry_iran": 1,
       "industry_world": 0
     }
   }
