@@ -107,7 +107,7 @@ def rewrite_with_gemini(
 """
     try:
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-3.5-flash-lite",
             contents=prompt,
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",
@@ -226,7 +226,7 @@ def main() -> None:
 
         source_name = feed_info["name"]
         try:
-            resp = requests.get(feed_info["url"], headers=HEADERS, timeout=15)
+            resp = requests.get(feed_info["url"], headers=HEADERS, timeout=30)
             resp.raise_for_status()
             feed = feedparser.parse(resp.content)
         except Exception as exc:
