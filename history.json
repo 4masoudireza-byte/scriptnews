@@ -14,7 +14,8 @@
     "460fb26a4e8306bc39ef3126a0b4fe0f0c74ffdcb420c8e2ef88fbbcd806571c",
     "3c233055932e0605c664f82e34b4685c5a142682627b5d543f819123dda1d081",
     "d6af5bfcd072dfffd76145ff649a7a781ebc3848c287e7bd53b3b945c097c352",
-    "c467f82ca10ec547721f8fd49f5489877af93f6ccc74476297c4d761273c8749"
+    "c467f82ca10ec547721f8fd49f5489877af93f6ccc74476297c4d761273c8749",
+    "a457485173a59d339456c86a690b2004523b56b51d54d4d0ba79d0728f5cff2c"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -31,7 +32,8 @@
     "China is a main character, but Africa needs to write the script - dandc.eu",
     "Abu Dhabi unveils ‘Dune: Part Three’ behind-the-scenes video",
     "گیشه روزانه سینما در روز پدر با میزبانی از ۳ فیلم جدید، نسبتا خوب سپری شد",
-    "فیلم‌ “غریبه”؛ برنده جشنواره دهوک"
+    "فیلم‌ “غریبه”؛ برنده جشنواره دهوک",
+    "Go Into The Story Interview (Part 3): Jordan Santacana"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -49,14 +51,22 @@
     "eca8ca209a8e3e317723a835299ce0ea59bc3e600e9d58e8e7befb9b2f950e12",
     "bb968b282bd8560993eb89936bf256f82b83f4c28da8c042fd74f86ad38d3327",
     "9c77d4a86874013c88fb03128887e0046bce59330d06a3dd6a8cbc08bff30259",
-    "e14fd17f908883c3b191ae75848f94b84f3440ad8171221ed6e2bfc03811f756"
+    "e14fd17f908883c3b191ae75848f94b84f3440ad8171221ed6e2bfc03811f756",
+    "3aeef60628cdb089fd875f5c7cd915f728b6c48f44d567cbfb4dd01d89d7df26",
+    "dfee423a0454f4455b6cadfe76affb7a7fe99ecad67c0fc63342403ab36b3c72",
+    "3701d2146ddc376595cbe13efd5e076c36c313a555354d07279bb574b8f7d1de",
+    "b96b1378fb91ec476343a84f0a9e7d0606420c9070e88f79e299edf9b62278c9",
+    "960296dbce98f33133c593ecf38ae9cb8d0ca78168a3f6bd0b547b7366f1c29a",
+    "0dd9177c8d41dc394991c672b834b19051467312126896c6972d096b68f8a7a7",
+    "dc41062c01bdbf8869d82ab6dfa1ce76432811e404f70d6ba8c280090ad8fc94",
+    "04c2a5eb4b694f6f75daf6748baf3094080f39e286bcc23c906f720d8a74736a"
   ],
   "daily_counts": {
     "date": "2026-12-24",
     "counts": {
       "iran_script_adapt": 1,
       "islamic_script_adapt": 0,
-      "world_script_adapt": 0
+      "world_script_adapt": 1
     }
   }
 }
