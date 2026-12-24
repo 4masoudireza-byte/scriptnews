@@ -64,12 +64,19 @@ CATEGORY_META = {
     },
 }
 
-# کلیدواژه‌های پیش‌فیلتر برای سایت‌های خبری عمومی‌تر (صرفه‌جویی در سهمیه Gemini)
-FA_SCRIPT_KEYWORDS = [
+# کلیدواژه‌های پیش‌فیلتر برای سایت‌های سینمایی ایران
+FA_CINEMA_KEYWORDS = [
     "فیلمنامه", "فیلم‌نامه", "اقتباس", "نگارش", "نویسنده", "نویسندگان",
     "رمان", "داستان", "کتاب", "طرح فیلم", "بازنویسی", "تله‌فیلم",
-    "انیمیشن", "پویانمایی", "فیلم کوتاه", "سریال", "نمایشنامه",
+    "انیمیشن", "پویانمایی", "فیلم کوتاه", "نمایشنامه",
 ]
+
+# کلیدواژه‌های پیش‌فیلتر برای سایت‌های کتاب و خبرگزاری‌های عمومی (جلوگیری از ورود اخبار صرفاً کتابی/سیاسی)
+FA_BOOK_ADAPT_KEYWORDS = [
+    "فیلمنامه", "فیلم‌نامه", "اقتباس", "سینما", "سینمایی", "سریال",
+    "تله‌فیلم", "انیمیشن", "پویانمایی", "فیلم کوتاه", "نمایش خانگی", "فیلمسازی",
+]
+
 EN_SCRIPT_KEYWORDS = [
     "script", "screenplay", "screenwrit", "adapt", "novel", "book",
     "writer", "story", "drama", "series", "animation", "short film", "ip",
@@ -83,7 +90,7 @@ def google_news_rss(query: str, hl: str, gl: str, ceid: str, when: str = "7d") -
 
 RSS_FEEDS = [
     # ==========================================================
-    # ۷۰ درصد: فیلم‌نامه و اقتباس در ایران
+    # ۷۰ درصد: فیلم‌نامه و اقتباس در ایران (رسانه‌های تخصصی + ۶ منبع جدید)
     # ==========================================================
     {
         "name": "ماهنامه فیلم‌نگار",
@@ -93,12 +100,63 @@ RSS_FEEDS = [
         "category": "iran_script_adapt",
     },
     {
+        "name": "انجمن سینمای جوانان ایران",
+        "url": "https://iycs.ir/feed/",
+        "fallback_domain": "iycs.ir",
+        "fallback_when": "14d",
+        "category": "iran_script_adapt",
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
+    {
+        "name": "خبرگزاری کتاب ایران (ایبنا)",
+        "url": "https://www.ibna.ir/rss",
+        "fallback_domain": "ibna.ir",
+        "fallback_when": "10d",
+        "fallback_query": 'site:ibna.ir (اقتباس OR فیلمنامه OR فیلم‌نامه OR سریال OR سینما)',
+        "category": "iran_script_adapt",
+        "require_keywords": FA_BOOK_ADAPT_KEYWORDS,
+    },
+    {
+        "name": "خانه کتاب و ادبیات ایران",
+        "url": google_news_rss(
+            'site:ketab.ir (اقتباس OR فیلمنامه OR فیلم‌نامه OR سینما OR سریال OR انیمیشن)',
+            "fa", "IR", "IR:fa", when="14d",
+        ),
+        "category": "iran_script_adapt",
+        "require_keywords": FA_BOOK_ADAPT_KEYWORDS,
+    },
+    {
+        "name": "اعتماد آنلاین",
+        "url": google_news_rss(
+            'site:etemadonline.com (اقتباس OR فیلمنامه OR فیلم‌نامه OR "سریال می‌شود" OR رمان سریال)',
+            "fa", "IR", "IR:fa", when="10d",
+        ),
+        "category": "iran_script_adapt",
+        "require_keywords": FA_BOOK_ADAPT_KEYWORDS,
+    },
+    {
+        "name": "فیلم‌نت نیوز",
+        "url": "https://filmnet.ir/news/category/news/feed/",
+        "fallback_domain": "filmnet.ir",
+        "fallback_when": "7d",
+        "category": "iran_script_adapt",
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
+    {
+        "name": "کافه‌سینما",
+        "url": "https://caffecinema.com/rss",
+        "fallback_domain": "caffecinema.com",
+        "fallback_when": "7d",
+        "category": "iran_script_adapt",
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
+    {
         "name": "فیدان",
         "url": "https://fidanfilm.ir/feed/",
         "fallback_domain": "fidanfilm.ir",
         "fallback_when": "14d",
         "category": "iran_script_adapt",
-        "require_keywords": FA_SCRIPT_KEYWORDS,
+        "require_keywords": FA_CINEMA_KEYWORDS,
     },
     {
         "name": "درگاه فیلم ایران",
@@ -106,7 +164,7 @@ RSS_FEEDS = [
         "fallback_domain": "iranfilmport.com",
         "fallback_when": "14d",
         "category": "iran_script_adapt",
-        "require_keywords": FA_SCRIPT_KEYWORDS,
+        "require_keywords": FA_CINEMA_KEYWORDS,
     },
     {
         "name": "شبکه فیلمنامه‌نویسان",
@@ -121,7 +179,7 @@ RSS_FEEDS = [
         "fallback_domain": "filmnews.ir",
         "fallback_when": "7d",
         "category": "iran_script_adapt",
-        "require_keywords": FA_SCRIPT_KEYWORDS,
+        "require_keywords": FA_CINEMA_KEYWORDS,
     },
     {
         "name": "فوژان نیوز",
@@ -129,7 +187,7 @@ RSS_FEEDS = [
         "fallback_domain": "fozhannews.ir",
         "fallback_when": "7d",
         "category": "iran_script_adapt",
-        "require_keywords": FA_SCRIPT_KEYWORDS,
+        "require_keywords": FA_CINEMA_KEYWORDS,
     },
     {
         "name": "ژورنال سینما (سینماروزان)",
@@ -137,12 +195,7 @@ RSS_FEEDS = [
         "fallback_domain": "cinemajournal.ir",
         "fallback_when": "7d",
         "category": "iran_script_adapt",
-        "require_keywords": FA_SCRIPT_KEYWORDS,
-    },
-    {
-        "name": "خبرگزاری کتاب ایران (ایبنا)",
-        "url": google_news_rss("site:ibna.ir اقتباس OR فیلمنامه", "fa", "IR", "IR:fa", when="10d"),
-        "category": "iran_script_adapt",
+        "require_keywords": FA_CINEMA_KEYWORDS,
     },
     {
         "name": "اخبار فیلم‌نامه ایران (گوگل‌نیوز)",
@@ -151,7 +204,10 @@ RSS_FEEDS = [
     },
     {
         "name": "اخبار اقتباس سینمایی ایران (گوگل‌نیوز)",
-        "url": google_news_rss('"اقتباس ادبی" OR "اقتباس سینمایی" OR "اقتباس تلویزیونی" OR "اقتباس از رمان"', "fa", "IR", "IR:fa", when="7d"),
+        "url": google_news_rss(
+            '"اقتباس ادبی" OR "اقتباس سینمایی" OR "اقتباس تلویزیونی" OR "اقتباس از رمان"',
+            "fa", "IR", "IR:fa", when="7d",
+        ),
         "category": "iran_script_adapt",
     },
 
@@ -339,7 +395,7 @@ def passes_keyword_prefilter(title: str, summary: str, keywords: list[str] | Non
     return any(kw.lower() in haystack for kw in keywords)
 
 
-# --- خواندن فید با پشتیبان ساده و پربازده گوگل‌نیوز ---
+# --- خواندن فید با پشتیبان خودکار گوگل‌نیوز ---
 def fetch_feed_entries(feed_info: dict) -> list:
     source_name = feed_info["name"]
     try:
@@ -354,7 +410,8 @@ def fetch_feed_entries(feed_info: dict) -> list:
     fallback_domain = feed_info.get("fallback_domain")
     if fallback_domain:
         when = feed_info.get("fallback_when", "14d")
-        fallback_url = google_news_rss(f"site:{fallback_domain}", "fa", "IR", "IR:fa", when=when)
+        query = feed_info.get("fallback_query") or f"site:{fallback_domain}"
+        fallback_url = google_news_rss(query, "fa", "IR", "IR:fa", when=when)
         print(f"تلاش از مسیر جایگزین گوگل‌نیوز برای {source_name} ({fallback_domain})...")
         try:
             resp = safe_get(fallback_url, timeout=20)
@@ -469,7 +526,7 @@ def rewrite_with_gemini(
 
 شروط الزامی پذیرش (اگر حتی یک شرط برقرار نبود، حتماً is_relevant را false بگذارید):
 1. محوریت موضوع: مطلب باید مستقیماً درباره «فیلم‌نامه» (نگارش، بازنویسی، ساختار دراماتیک، اتاق نویسندگان، فروش یا فراخوان فیلم‌نامه، جایزه فیلم‌نامه، گفت‌وگوی تخصصی فیلم‌نامه‌نویس) یا «اقتباس» (تبدیل کتاب، رمان، داستان کوتاه، نمایشنامه، کمیک/وب‌تون یا روایت واقعی/مستند به اثر نمایشی) باشد.
-   - اخبار عمومی سینما (صرفاً انتخاب بازیگر، اکران، فروش گیشه، تیزر، حواشی شخصی، جایزه غیرمرتبط با فیلم‌نامه، تجهیزات دوربین/نور، تبلیغات و رپورتاژ) را قطعاً رد کن و هرگز به اجبار یک خبر غیرمرتبط را در تیتر به فیلم‌نامه ربط نده.
+   - اخبار عمومی سینما یا کتاب (صرفاً رونمایی کتاب بدون بحث اقتباس، انتخاب بازیگر، اکران، فروش گیشه، تیزر، حواشی شخصی، جایزه غیرمرتبط با فیلم‌نامه، تجهیزات دوربین/نور، تبلیغات و رپورتاژ) را قطعاً رد کن و هرگز به اجبار یک خبر غیرمرتبط را در تیتر به فیلم‌نامه ربط نده.
 2. قالب‌های مجاز (فقط آثار داستانی):
    - سریال، تله‌فیلم، فیلم سینمایی، فیلم کوتاه و انیمیشن (پویانمایی).
    - قانون مستند: اخبار معمولی فیلم مستند را رد کن! خبر مربوط به «مستند» فقط و فقط زمانی مجاز است که مستقیماً به حوزه «اقتباس» مرتبط باشد (مثل اقتباس یک اثر داستانی از مستند، یا تبدیل کتاب/داستان به مستند اقتباسی).
