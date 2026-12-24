@@ -14,12 +14,14 @@ from urllib.parse import quote, urljoin
 import feedparser
 import requests
 import trafilatura
+import urllib3
 from google import genai
 from google.genai import types
 from pydantic import BaseModel
 
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+
 # --- سهمیه‌بندی روزانه (مجموع ۱۰ پست = ۷۰٪ ایران + ۲۰٪ کشورهای اسلامی + ۱۰٪ سایر کشورها) ---
-# اگر روزی ۲۰ پست می‌خواهید، اعداد زیر را دو برابر کنید: 14, 4, 2
 DAILY_QUOTAS = {
     "iran_script_adapt": 7,     # ۷۰٪ فیلم‌نامه و اقتباس در ایران
     "islamic_script_adapt": 2,  # ۲۰٪ فیلم‌نامه و اقتباس در کشورهای اسلامی
@@ -28,8 +30,8 @@ DAILY_QUOTAS = {
 
 # حداکثر سن مجاز خبر برای هر دسته (به ساعت)
 MAX_AGE_HOURS = {
-    "iran_script_adapt": 120,     # حداکثر ۵ روز
-    "islamic_script_adapt": 168,  # حداکثر ۷ روز
+    "iran_script_adapt": 168,     # حداکثر ۷ روز
+    "islamic_script_adapt": 240,  # حداکثر ۱۰ روز
     "world_script_adapt": 168,    # حداکثر ۷ روز
 }
 
@@ -74,8 +76,8 @@ EN_SCRIPT_KEYWORDS = [
 ]
 
 
-def google_news_rss(query: str, hl: str, gl: str, ceid: str, when: str = "5d") -> str:
-    full_query = f"{query} when:{when}"
+def google_news_rss(query: str, hl: str, gl: str, ceid: str, when: str = "7d") -> str:
+    full_query = f"{query} when:{when}" if when else query
     return f"https://news.google.com/rss/search?q={quote(full_query)}&hl={hl}&gl={gl}&ceid={ceid}"
 
 
@@ -87,14 +89,14 @@ RSS_FEEDS = [
         "name": "ماهنامه فیلم‌نگار",
         "url": "https://filmnegar.ir/feed/",
         "fallback_domain": "filmnegar.ir",
-        "fallback_when": "7d",
+        "fallback_when": "14d",
         "category": "iran_script_adapt",
     },
     {
         "name": "فیدان",
         "url": "https://fidanfilm.ir/feed/",
         "fallback_domain": "fidanfilm.ir",
-        "fallback_when": "7d",
+        "fallback_when": "14d",
         "category": "iran_script_adapt",
         "require_keywords": FA_SCRIPT_KEYWORDS,
     },
@@ -102,7 +104,7 @@ RSS_FEEDS = [
         "name": "درگاه فیلم ایران",
         "url": "https://iranfilmport.com/feed/",
         "fallback_domain": "iranfilmport.com",
-        "fallback_when": "7d",
+        "fallback_when": "14d",
         "category": "iran_script_adapt",
         "require_keywords": FA_SCRIPT_KEYWORDS,
     },
@@ -110,14 +112,14 @@ RSS_FEEDS = [
         "name": "شبکه فیلمنامه‌نویسان",
         "url": "https://filmnamenevisan.ir/feed/",
         "fallback_domain": "filmnamenevisan.ir",
-        "fallback_when": "7d",
+        "fallback_when": "14d",
         "category": "iran_script_adapt",
     },
     {
         "name": "فیلم‌نیوز",
         "url": "https://filmnews.ir/feed/",
         "fallback_domain": "filmnews.ir",
-        "fallback_when": "5d",
+        "fallback_when": "7d",
         "category": "iran_script_adapt",
         "require_keywords": FA_SCRIPT_KEYWORDS,
     },
@@ -125,7 +127,7 @@ RSS_FEEDS = [
         "name": "فوژان نیوز",
         "url": "https://fozhannews.ir/feed/",
         "fallback_domain": "fozhannews.ir",
-        "fallback_when": "5d",
+        "fallback_when": "7d",
         "category": "iran_script_adapt",
         "require_keywords": FA_SCRIPT_KEYWORDS,
     },
@@ -133,32 +135,23 @@ RSS_FEEDS = [
         "name": "ژورنال سینما (سینماروزان)",
         "url": "https://cinemajournal.ir/feed/",
         "fallback_domain": "cinemajournal.ir",
-        "fallback_when": "5d",
+        "fallback_when": "7d",
         "category": "iran_script_adapt",
         "require_keywords": FA_SCRIPT_KEYWORDS,
     },
     {
         "name": "خبرگزاری کتاب ایران (ایبنا)",
-        "url": google_news_rss(
-            'site:ibna.ir (اقتباس OR فیلمنامه OR فیلم‌نامه OR "تبدیل رمان" OR انیمیشن)',
-            "fa", "IR", "IR:fa", when="7d",
-        ),
+        "url": google_news_rss("site:ibna.ir اقتباس OR فیلمنامه", "fa", "IR", "IR:fa", when="10d"),
         "category": "iran_script_adapt",
     },
     {
-        "name": "انجمن سینمای جوانان ایران",
-        "url": google_news_rss(
-            'site:iycs.ir (فیلمنامه OR فیلم‌نامه OR اقتباس OR "فیلم کوتاه")',
-            "fa", "IR", "IR:fa", when="7d",
-        ),
+        "name": "اخبار فیلم‌نامه ایران (گوگل‌نیوز)",
+        "url": google_news_rss('فیلمنامه OR فیلم‌نامه OR فیلمنامه‌نویس', "fa", "IR", "IR:fa", when="5d"),
         "category": "iran_script_adapt",
     },
     {
-        "name": "اخبار فیلم‌نامه و اقتباس ایران (گوگل‌نیوز)",
-        "url": google_news_rss(
-            '(فیلمنامه OR فیلم‌نامه OR فیلمنامه‌نویس OR "اقتباس ادبی" OR "اقتباس سینمایی" OR "فیلمنامه سریال") (سریال OR سینمایی OR "تله‌فیلم" OR "فیلم کوتاه" OR انیمیشن OR مستند)',
-            "fa", "IR", "IR:fa", when="4d",
-        ),
+        "name": "اخبار اقتباس سینمایی ایران (گوگل‌نیوز)",
+        "url": google_news_rss('"اقتباس ادبی" OR "اقتباس سینمایی" OR "اقتباس تلویزیونی" OR "اقتباس از رمان"', "fa", "IR", "IR:fa", when="7d"),
         "category": "iran_script_adapt",
     },
 
@@ -166,38 +159,28 @@ RSS_FEEDS = [
     # ۲۰ درصد: فیلم‌نامه و اقتباس در کشورهای اسلامی
     # ==========================================================
     {
-        "name": "رسانه‌های عربی (فیلم‌نامه و اقتباس)",
-        "url": google_news_rss(
-            '(سيناريو OR "كاتب سيناريو" OR "كتابة السيناريو" OR "اقتباس أدبي" OR "مقتبس عن رواية" OR "مقتبس من رواية") (السعودية OR الإمارات OR قطر OR مصر OR المغرب OR لبنان OR العراق OR سوريا OR الأردن OR تونس OR الكويت)',
-            "ar", "AE", "AE:ar", when="7d",
-        ),
+        "name": "رسانه‌های عربی مصر و جهان عرب",
+        "url": google_news_rss('سيناريو مسلسل OR "كاتب سيناريو" OR "مقتبس عن رواية"', "ar", "EG", "EG:ar", when="7d"),
         "category": "islamic_script_adapt",
     },
     {
-        "name": "رسانه‌های ترکیه (فیلم‌نامه و اقتباس)",
-        "url": google_news_rss(
-            '(senaryo OR senarist OR "romandan uyarlama" OR "kitaptan uyarlama" OR uyarlama) (dizi OR film OR "kısa film" OR animasyon)',
-            "tr", "TR", "TR:tr", when="7d",
-        ),
+        "name": "رسانه‌های خلیج فارس",
+        "url": google_news_rss('سيناريو السعودية OR الإمارات OR قطر OR "البحر الأحمر السينمائي"', "ar", "AE", "AE:ar", when="10d"),
         "category": "islamic_script_adapt",
     },
     {
-        "name": "رسانه‌های بین‌المللی جهان اسلام",
-        "url": google_news_rss(
-            '(screenplay OR screenwriter OR screenwriting OR "film adaptation" OR "TV adaptation" OR "adapted from") (Turkey OR Turkish OR Saudi OR UAE OR Egypt OR Morocco OR Qatar OR Pakistan OR Indonesia OR Malaysia OR Lebanon OR Jordan OR "Red Sea Film")',
-            "en", "US", "US:en", when="7d",
-        ),
+        "name": "رسانه‌های ترکیه (سریال و فیلم‌نامه)",
+        "url": google_news_rss('senarist OR "romandan uyarlama" OR "senaryosunu" dizi', "tr", "TR", "TR:tr", when="7d"),
+        "category": "islamic_script_adapt",
+    },
+    {
+        "name": "رسانه‌های انگلیسی جهان اسلام",
+        "url": google_news_rss('screenplay OR adaptation Turkish OR Saudi OR Egyptian OR MENA film OR series', "en", "US", "US:en", when="10d"),
         "category": "islamic_script_adapt",
     },
     {
         "name": "BroadcastPro ME",
         "url": "https://www.broadcastprome.com/feed/",
-        "category": "islamic_script_adapt",
-        "require_keywords": EN_SCRIPT_KEYWORDS,
-    },
-    {
-        "name": "Digital Studio ME",
-        "url": "https://www.digitalstudiome.com/feed/",
         "category": "islamic_script_adapt",
         "require_keywords": EN_SCRIPT_KEYWORDS,
     },
@@ -233,10 +216,7 @@ RSS_FEEDS = [
     },
     {
         "name": "اخبار اقتباس و فیلم‌نامه جهان (گوگل‌نیوز)",
-        "url": google_news_rss(
-            '("film adaptation" OR "TV adaptation" OR "series adaptation" OR "animated adaptation" OR "spec script" OR "screenplay") (novel OR book OR webtoon OR manga OR graphic OR documentary)',
-            "en", "US", "US:en", when="5d",
-        ),
+        "url": google_news_rss('"film adaptation" OR "TV adaptation" OR "spec script" novel OR book', "en", "US", "US:en", when="5d"),
         "category": "world_script_adapt",
     },
 ]
@@ -256,11 +236,19 @@ HEADERS = {
 # --- ساختار خروجی هوش مصنوعی ---
 class NewsOutput(BaseModel):
     is_relevant: bool
-    format_type: str  # یکی از: سریال، سینمایی، تله‌فیلم، فیلم کوتاه، انیمیشن، مستند اقتباسی، عمومی فیلم‌نامه
+    format_type: str  # سریال، سینمایی، تله‌فیلم، فیلم کوتاه، انیمیشن، مستند اقتباسی، فیلم‌نامه
     headline: str
     lead: str
     body: str
     tags: list[str]
+
+
+# --- درخواست HTTP مقاوم در برابر خطای SSL سایت‌های داخلی ---
+def safe_get(url: str, timeout: int = 20) -> requests.Response:
+    try:
+        return requests.get(url, headers=HEADERS, timeout=timeout)
+    except requests.exceptions.SSLError:
+        return requests.get(url, headers=HEADERS, timeout=timeout, verify=False)
 
 
 # --- مدیریت زمان، حافظه و ضدتکرار ---
@@ -351,11 +339,11 @@ def passes_keyword_prefilter(title: str, summary: str, keywords: list[str] | Non
     return any(kw.lower() in haystack for kw in keywords)
 
 
-# --- خواندن فید با پشتیبان خودکار گوگل‌نیوز برای سایت‌های داخلی ---
+# --- خواندن فید با پشتیبان ساده و پربازده گوگل‌نیوز ---
 def fetch_feed_entries(feed_info: dict) -> list:
     source_name = feed_info["name"]
     try:
-        resp = requests.get(feed_info["url"], headers=HEADERS, timeout=20)
+        resp = safe_get(feed_info["url"], timeout=20)
         resp.raise_for_status()
         feed = feedparser.parse(resp.content)
         if feed.entries:
@@ -365,14 +353,11 @@ def fetch_feed_entries(feed_info: dict) -> list:
 
     fallback_domain = feed_info.get("fallback_domain")
     if fallback_domain:
-        when = feed_info.get("fallback_when", "7d")
-        fallback_url = google_news_rss(
-            f'site:{fallback_domain} (فیلمنامه OR فیلم‌نامه OR اقتباس OR انیمیشن OR "فیلم کوتاه" OR سریال)',
-            "fa", "IR", "IR:fa", when=when,
-        )
+        when = feed_info.get("fallback_when", "14d")
+        fallback_url = google_news_rss(f"site:{fallback_domain}", "fa", "IR", "IR:fa", when=when)
         print(f"تلاش از مسیر جایگزین گوگل‌نیوز برای {source_name} ({fallback_domain})...")
         try:
-            resp = requests.get(fallback_url, headers=HEADERS, timeout=20)
+            resp = safe_get(fallback_url, timeout=20)
             resp.raise_for_status()
             feed = feedparser.parse(resp.content)
             return feed.entries
@@ -394,7 +379,7 @@ def fetch_article_data(url: str, fallback_summary: str) -> tuple[str, str]:
         return clean_fallback, ""
 
     try:
-        resp = requests.get(url, headers=HEADERS, timeout=15)
+        resp = safe_get(url, timeout=15)
         if resp.ok:
             if not resp.encoding or resp.encoding.lower() == "iso-8859-1":
                 resp.encoding = resp.apparent_encoding or "utf-8"
@@ -459,7 +444,7 @@ def extract_image_url(entry, article_url: str, raw_html: str) -> str | None:
 
 def download_image(image_url: str) -> tuple[bytes, str] | None:
     try:
-        resp = requests.get(image_url, headers=HEADERS, timeout=15)
+        resp = safe_get(image_url, timeout=15)
         if not resp.ok:
             return None
         content_type = resp.headers.get("Content-Type", "").split(";")[0].strip().lower()
@@ -484,7 +469,7 @@ def rewrite_with_gemini(
 
 شروط الزامی پذیرش (اگر حتی یک شرط برقرار نبود، حتماً is_relevant را false بگذارید):
 1. محوریت موضوع: مطلب باید مستقیماً درباره «فیلم‌نامه» (نگارش، بازنویسی، ساختار دراماتیک، اتاق نویسندگان، فروش یا فراخوان فیلم‌نامه، جایزه فیلم‌نامه، گفت‌وگوی تخصصی فیلم‌نامه‌نویس) یا «اقتباس» (تبدیل کتاب، رمان، داستان کوتاه، نمایشنامه، کمیک/وب‌تون یا روایت واقعی/مستند به اثر نمایشی) باشد.
-   - اخبار عمومی سینما (صرفاً انتخاب بازیگر، اکران، فروش گیشه، تیزر، حواشی شخصی، تجهیزات دوربین/نور، تبلیغات و رپورتاژ) را قطعاً رد کن.
+   - اخبار عمومی سینما (صرفاً انتخاب بازیگر، اکران، فروش گیشه، تیزر، حواشی شخصی، جایزه غیرمرتبط با فیلم‌نامه، تجهیزات دوربین/نور، تبلیغات و رپورتاژ) را قطعاً رد کن و هرگز به اجبار یک خبر غیرمرتبط را در تیتر به فیلم‌نامه ربط نده.
 2. قالب‌های مجاز (فقط آثار داستانی):
    - سریال، تله‌فیلم، فیلم سینمایی، فیلم کوتاه و انیمیشن (پویانمایی).
    - قانون مستند: اخبار معمولی فیلم مستند را رد کن! خبر مربوط به «مستند» فقط و فقط زمانی مجاز است که مستقیماً به حوزه «اقتباس» مرتبط باشد (مثل اقتباس یک اثر داستانی از مستند، یا تبدیل کتاب/داستان به مستند اقتباسی).
@@ -667,7 +652,7 @@ def main() -> None:
     daily_counts = history["daily_counts"]["counts"]
     published_this_run = 0
     ai_calls_this_run = 0
-    max_ai_calls_per_run = 10  # سقف فراخوانی هوش مصنوعی در هر اجرا برای مدیریت سهمیه رایگان
+    max_ai_calls_per_run = 10
 
     print(f"زمان تهران: {tehran_now.strftime('%Y-%m-%d %H:%M')} | سهمیه امروز: {daily_counts}")
 
@@ -702,8 +687,7 @@ def main() -> None:
                 reverse=True,
             )
 
-            # برای سایت‌های عمومی‌تر که پیش‌فیلتر دارند تا ۱۵ خبر اخیر بررسی می‌شود
-            scan_limit = 15 if feed_info.get("require_keywords") else 6
+            scan_limit = 25 if feed_info.get("require_keywords") else 8
 
             for entry in entries[:scan_limit]:
                 if published_this_run >= MAX_POSTS_PER_RUN or ai_calls_this_run >= max_ai_calls_per_run:
