@@ -23,9 +23,9 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 # --- سهمیه‌بندی روزانه (مجموع ۱۰ پست = ۷۰٪ ایران + ۲۰٪ کشورهای اسلامی + ۱۰٪ سایر کشورها) ---
 DAILY_QUOTAS = {
-    "iran_script_adapt": 7,     # ۷۰٪ فیلم‌نامه و اقتباس در ایران
-    "islamic_script_adapt": 2,  # ۲۰٪ فیلم‌نامه و اقتباس در کشورهای اسلامی
-    "world_script_adapt": 1,    # ۱۰٪ فیلم‌نامه و اقتباس در سایر کشورها
+    "iran_script_adapt": 11,    # ~۷۳٪ فیلم‌نامه و اقتباس در ایران (یا ۱۰)
+    "islamic_script_adapt": 3,  # ۲۰٪ فیلم‌نامه و اقتباس در کشورهای اسلامی
+    "world_script_adapt": 1,    # ~۷٪ فیلم‌نامه و اقتباس در سایر کشورها (یا ۲)
 }
 
 # حداکثر سن مجاز خبر برای هر دسته (به ساعت)
