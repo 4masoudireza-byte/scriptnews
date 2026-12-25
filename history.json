@@ -88,14 +88,24 @@
     "a38051779edad078864c1992168a3c43373a7975a284478e75d07a3867b91449",
     "39d525cb84b17119eef5589870a655c9fc71163f140524153a2fcb0091bc10e5",
     "62af2d0eeb34e318ed43417a3944c58ef23fe6180c9ed80f4ebcf8f0a59a0474",
-    "b2bf7d3b75452eb48615de26abb3bb5d00ccfdf7e41c7413ef5bd5e541cf067a"
+    "b2bf7d3b75452eb48615de26abb3bb5d00ccfdf7e41c7413ef5bd5e541cf067a",
+    "8f1dde9221d79949968563a576f4ffd8b01bbc87c7a63ded5ff0fccb12b959a1",
+    "9f91a30f7a55a853c416f8b2cbbf5477e2cd108cda18e38ff94594a2241eee7e",
+    "0be84f7ebe40e7be76002f2a0c6720571d778eaad4c335cec69437ea1eee1d28",
+    "002f6a2b31deb202e50affed7f6a83d21fb70d091196009f8114a610e8ed0600",
+    "c1cd419eb14d9626eaaa6139bb466688a3dae13c8911dc51b9d79daea97ecf49",
+    "a601dcc7600928844e08559c0f638d4460d566ca0f85c2d9450100f2ecf79bf8",
+    "7df10d76f6b3252095ec04acf809c26e74a9ffdc91c38ba7c5d86cad68d56b6a",
+    "2ff9a3563cb6fc4173fb74cb8e66a17ec3011682b1c6b21b8a5b4c9e8b9ad45b",
+    "6506fcd46ea1c7fb7eeb3a0757c72cd7e9a65c3d16731266cb40b66f14dceb47",
+    "49b2cc60f05345ff49d42b26a4a138b60ff0ea211d06d2242703bca86427812a"
   ],
   "daily_counts": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "counts": {
-      "iran_script_adapt": 7,
-      "islamic_script_adapt": 3,
-      "world_script_adapt": 1
+      "iran_script_adapt": 0,
+      "islamic_script_adapt": 0,
+      "world_script_adapt": 0
     }
   }
 }
