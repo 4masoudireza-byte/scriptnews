@@ -24,7 +24,8 @@
     "fe6004f53dc86cccd901b90e5d4e73292939db744a09fc909f2d76736a125fc1",
     "d68bb52e1a1522b597b9ac1bf80d1cfe42ffe605edd8f2d284bde4bd87ac2260",
     "626e53af2ac6b39da39381625d48c7e56f6e2dddd59d9319ed833984c05beb9d",
-    "9e250d108f93c8d6de877c2db18b31ef4800a3c643a40fa63f084630f7cacf1f"
+    "9e250d108f93c8d6de877c2db18b31ef4800a3c643a40fa63f084630f7cacf1f",
+    "27ae431a8203481153c3e78de22fe1e41f6b0efae41609625912af17a71d9be0"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -51,7 +52,8 @@
     "«فرشته و شکاربان» راهی آمریکا آمریکا شد",
     "«دیدار» آماده نمایش شد",
     "فیلم کوتاه «دختر غزه» راهی جشنواره‌های هند و ترکیه شد",
-    "Sevdan Bir Ateş'in yeni senaristleri belli oldu - Ekranom"
+    "Sevdan Bir Ateş'in yeni senaristleri belli oldu - Ekranom",
+    "مسلسل أحلى نصيب السعودي.. قصة ركان ونورة وأسماء الأبطال وعدد الحلقات - مصر تايمز"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -114,7 +116,7 @@
     "date": "2026-12-25",
     "counts": {
       "iran_script_adapt": 0,
-      "islamic_script_adapt": 0,
+      "islamic_script_adapt": 1,
       "world_script_adapt": 0
     }
   }
