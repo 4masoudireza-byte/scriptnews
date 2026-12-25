@@ -26,7 +26,8 @@
     "626e53af2ac6b39da39381625d48c7e56f6e2dddd59d9319ed833984c05beb9d",
     "9e250d108f93c8d6de877c2db18b31ef4800a3c643a40fa63f084630f7cacf1f",
     "27ae431a8203481153c3e78de22fe1e41f6b0efae41609625912af17a71d9be0",
-    "3ac8c3d7a3b4b6a3ec66fcf7123e6af8ca13082ec066cd8073474be3b9026c04"
+    "3ac8c3d7a3b4b6a3ec66fcf7123e6af8ca13082ec066cd8073474be3b9026c04",
+    "cb974a282df2771d9f2e645b2b53444b4a74f52929e672d14b6da300eef99803"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -55,7 +56,8 @@
     "فیلم کوتاه «دختر غزه» راهی جشنواره‌های هند و ترکیه شد",
     "Sevdan Bir Ateş'in yeni senaristleri belli oldu - Ekranom",
     "مسلسل أحلى نصيب السعودي.. قصة ركان ونورة وأسماء الأبطال وعدد الحلقات - مصر تايمز",
-    "Holiday TV Movies"
+    "Holiday TV Movies",
+    "من يجسّد شخصية محمد عبد الوهاب في مسلسل \"بين الشك واليقين\"؟ - فوشيا"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -112,13 +114,15 @@
     "ee8ae0f44bfcd7f63d8e85882161ea23589bf454a367ff5158b39b81f47ae9de",
     "d4c9d0d17d70b1f1716c188c9319cb0ffc7fdd7b19226762f0f3b84783435277",
     "61b2c8b92741fea1023da610c01da7d8d8d42840a744e7bfbe0c326b6911779e",
-    "02844389699080a4dcb360cab2165d2ed2cab44eec89694e17bb2f739bd03284"
+    "02844389699080a4dcb360cab2165d2ed2cab44eec89694e17bb2f739bd03284",
+    "6963e07d301a0adf9e9dd78ff3297bccd3207732304533196a0f77c44c7e3ebe",
+    "d7df88d989fa017f39e65e818cf1de5d3fa67236b6da32c1dcaf439a1e82771f"
   ],
   "daily_counts": {
     "date": "2026-12-25",
     "counts": {
       "iran_script_adapt": 0,
-      "islamic_script_adapt": 1,
+      "islamic_script_adapt": 2,
       "world_script_adapt": 1
     }
   }
