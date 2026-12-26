@@ -30,7 +30,8 @@
     "cb974a282df2771d9f2e645b2b53444b4a74f52929e672d14b6da300eef99803",
     "4069716cd170f2e71aeb746771b5404a58decbf392d90f39eb17cc1186f74187",
     "df2e6dd1f3d7890798ee7b3430ad431e6159de04546cce833101f6e35b11ae3e",
-    "3c996604d80a0d344edba7053b386b04150f74d1c4fee15ae4c1819f591f4a16"
+    "3c996604d80a0d344edba7053b386b04150f74d1c4fee15ae4c1819f591f4a16",
+    "472025e4f2fdc22ccda46da887cce8d1c7f698ccba82117d2741d21c73d8f502"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -63,7 +64,8 @@
     "من يجسّد شخصية محمد عبد الوهاب في مسلسل \"بين الشك واليقين\"؟ - فوشيا",
     "مسلسل ما زلت في السابعة عشر Daha 17.. تفاصيل القصة ومواعيد عرض الحلقات - العين الإخبارية",
     "مأخوذ من فيلم «الخطيئة الأصلية» … «نص يوم».. تشويق وصورة مميزة ونقل مطابق لعمل أجنبي.. ومطبات إخراجية - صحيفة الوطن السورية",
-    "'Ebenezer': Creating A New Take On A Classic Tale"
+    "'Ebenezer': Creating A New Take On A Classic Tale",
+    "مسلسل البئر المظلم الحلقة 2.. بعد محاولة قتلها وحرق أرضها كهرمان يطلب الزواج من فيردا - مجلة سيدتي"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -139,13 +141,22 @@
     "16bc2e24046375cc5a9cc35ab3f3b80304bda81effb19c76a4c961196708efe6",
     "15864ffab531a233bce8d81ba97f17ad2a011206b1ea4c4d9049861529533504",
     "f15463de4ef92f200b397716a8a96dc079e13584b45eefc9c66efbadfbd55e3b",
-    "843325510fc73105b6028f5b52db06943a075573fbcdcbde74f79826f7f778f9"
+    "843325510fc73105b6028f5b52db06943a075573fbcdcbde74f79826f7f778f9",
+    "c83e752b4052b91c0ec8c4574f8a96e48ac042af743b1e2b356d0d7de3774311",
+    "88158d22d564840ad882094f2a4bac959bc777627989833a02794369022fda63",
+    "302ad01d3bd64a4db0a3864d3219641fcb405e1a7f08cfc530b2ff7e95cee33f",
+    "10f86fa38ae1df21f389c30d5490761d4068484e6b7cd5c38237759e66795339",
+    "e9379538e5cff6c9142fd71228b151db2a080f395caa17b220c465d692814f1e",
+    "c44bc18b82b2171a1a0b1466536543ed9b0132fba9229dcbfc346184ad986436",
+    "f81413ed7df7cf5fe8e2ed9dfc36f0144463383d02d7bcbc240162c63af3ef74",
+    "f093e51bd46a03b4715626ccc9a7cb01681e1e6d4ea447344d8da7817a0fc793",
+    "40cbd08ea1d8f9a4fcca86226f27e7afa6088d8f947feb10da04350928abd6e4"
   ],
   "daily_counts": {
     "date": "2026-12-26",
     "counts": {
       "iran_script_adapt": 0,
-      "islamic_script_adapt": 1,
+      "islamic_script_adapt": 2,
       "world_script_adapt": 1
     }
   }
