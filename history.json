@@ -33,7 +33,9 @@
     "3c996604d80a0d344edba7053b386b04150f74d1c4fee15ae4c1819f591f4a16",
     "472025e4f2fdc22ccda46da887cce8d1c7f698ccba82117d2741d21c73d8f502",
     "23220fe3fde3a46e54126bc72e2936e7f3437587a30154bc370ae711e3376eb3",
-    "8646fc19cc2cd50a95bd9b6c806e2a3e2d2b0c07629118f791652358eddc9184"
+    "8646fc19cc2cd50a95bd9b6c806e2a3e2d2b0c07629118f791652358eddc9184",
+    "4a6bbc4457efd27a4971819a33fb2195bfead4225028f2d7732d9b13c14bd950",
+    "d0150a84a085751e38ef9aa156ddce1cf134ad1f6957943207b3019e5564192c"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -69,7 +71,8 @@
     "'Ebenezer': Creating A New Take On A Classic Tale",
     "مسلسل البئر المظلم الحلقة 2.. بعد محاولة قتلها وحرق أرضها كهرمان يطلب الزواج من فيردا - مجلة سيدتي",
     "مسلسل \"كلام هوانم\" رمضان 2027.. القصة والأبطال - فوشيا",
-    "فروپاشی اخلاق در سودای رفاه و قدرت"
+    "فروپاشی اخلاق در سودای رفاه و قدرت",
+    "رونمایی از پوستر «لایو»"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -162,7 +165,7 @@
   "daily_counts": {
     "date": "2026-12-26",
     "counts": {
-      "iran_script_adapt": 1,
+      "iran_script_adapt": 2,
       "islamic_script_adapt": 3,
       "world_script_adapt": 1
     }
