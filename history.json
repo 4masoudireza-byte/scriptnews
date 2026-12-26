@@ -29,7 +29,8 @@
     "3ac8c3d7a3b4b6a3ec66fcf7123e6af8ca13082ec066cd8073474be3b9026c04",
     "cb974a282df2771d9f2e645b2b53444b4a74f52929e672d14b6da300eef99803",
     "4069716cd170f2e71aeb746771b5404a58decbf392d90f39eb17cc1186f74187",
-    "df2e6dd1f3d7890798ee7b3430ad431e6159de04546cce833101f6e35b11ae3e"
+    "df2e6dd1f3d7890798ee7b3430ad431e6159de04546cce833101f6e35b11ae3e",
+    "3c996604d80a0d344edba7053b386b04150f74d1c4fee15ae4c1819f591f4a16"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -61,7 +62,8 @@
     "Holiday TV Movies",
     "من يجسّد شخصية محمد عبد الوهاب في مسلسل \"بين الشك واليقين\"؟ - فوشيا",
     "مسلسل ما زلت في السابعة عشر Daha 17.. تفاصيل القصة ومواعيد عرض الحلقات - العين الإخبارية",
-    "مأخوذ من فيلم «الخطيئة الأصلية» … «نص يوم».. تشويق وصورة مميزة ونقل مطابق لعمل أجنبي.. ومطبات إخراجية - صحيفة الوطن السورية"
+    "مأخوذ من فيلم «الخطيئة الأصلية» … «نص يوم».. تشويق وصورة مميزة ونقل مطابق لعمل أجنبي.. ومطبات إخراجية - صحيفة الوطن السورية",
+    "'Ebenezer': Creating A New Take On A Classic Tale"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -135,14 +137,16 @@
     "80d278a52d8cf725616051aef771624fd9ed1bd9b89de0569f226aebc2517ca9",
     "cfea79fb0074c3de3c6654ac493796b80fcf6f2a8c65646fcc0cfe75db66456a",
     "16bc2e24046375cc5a9cc35ab3f3b80304bda81effb19c76a4c961196708efe6",
-    "15864ffab531a233bce8d81ba97f17ad2a011206b1ea4c4d9049861529533504"
+    "15864ffab531a233bce8d81ba97f17ad2a011206b1ea4c4d9049861529533504",
+    "f15463de4ef92f200b397716a8a96dc079e13584b45eefc9c66efbadfbd55e3b",
+    "843325510fc73105b6028f5b52db06943a075573fbcdcbde74f79826f7f778f9"
   ],
   "daily_counts": {
     "date": "2026-12-26",
     "counts": {
       "iran_script_adapt": 0,
       "islamic_script_adapt": 1,
-      "world_script_adapt": 0
+      "world_script_adapt": 1
     }
   }
 }
