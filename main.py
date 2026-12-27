@@ -92,16 +92,20 @@ CATEGORY_META = {
     },
 }
 
-# کلیدواژه‌های پیش‌فیلتر موضوعی
+# کلیدواژه‌های پیش‌فیلتر موضوعی (گسترش‌یافته برای شکار اخبار تلویزیون، فیلم‌نامه و اقتباس)
 FA_CINEMA_KEYWORDS = [
-    "فیلمنامه", "فیلم‌نامه", "اقتباس", "نگارش", "نویسنده", "نویسندگان",
-    "رمان", "داستان", "کتاب", "طرح فیلم", "بازنویسی", "تله‌فیلم", "تله فیلم",
-    "انیمیشن", "پویانمایی", "فیلم کوتاه", "نمایشنامه", "سیمافیلم", "سریال",
+    "فیلمنامه", "فیلم‌نامه", "فیلمنامه‌نویس", "فیلم‌نامه‌نویس",
+    "اقتباس", "مقتبس", "برگرفته از", "نگارش", "نویسنده", "نویسندگان",
+    "رمان", "داستان", "قصه", "کتاب", "طرح فیلم", "بازنویسی",
+    "تله‌فیلم", "تله فیلم", "انیمیشن", "پویانمایی", "فیلم کوتاه",
+    "نمایشنامه", "سیمافیلم", "سریال", "مینی‌سریال",
+    "تلویزیون", "تلویزیونی", "صداوسیما", "صدا و سیما", "سیما", "نمایش خانگی",
 ]
 
 FA_BOOK_ADAPT_KEYWORDS = [
-    "فیلمنامه", "فیلم‌نامه", "اقتباس", "سینما", "سینمایی", "سریال", "تلویزیون",
-    "تله‌فیلم", "انیمیشن", "پویانمایی", "فیلم کوتاه", "نمایش خانگی", "سیمافیلم",
+    "فیلمنامه", "فیلم‌نامه", "اقتباس", "مقتبس", "سینما", "سینمایی",
+    "سریال", "تلویزیون", "تلویزیونی", "تله‌فیلم", "انیمیشن",
+    "پویانمایی", "فیلم کوتاه", "نمایش خانگی", "سیمافیلم",
 ]
 
 EN_SCRIPT_KEYWORDS = [
@@ -138,21 +142,8 @@ def google_news_rss(query: str, hl: str, gl: str, ceid: str, when: str = "7d") -
 RSS_FEEDS = [
     # ==========================================================
     # ۷۰ درصد: فیلم‌نامه و اقتباس در ایران
-    # اولویت ۱: تلویزیون (medium="tv") — ابتدا منابع مستقیم، سپس ۲ کوئری متمرکز گوگل‌نیوز
+    # اولویت ۱: تلویزیون (medium="tv") — فیدهای مستقیم خبرگزاری‌ها + فرهیختگان
     # ==========================================================
-    {
-        "name": "فرهیختگان آنلاین (فرهنگ و هنر)",
-        "url": "https://farhikhteganonline.ir/news-archive/22",
-        "type": "html_archive",
-        "link_pattern": r"/news/\d+(?:[/?#]|$)",
-        "fallback_domain": "farhikhteganonline.ir",
-        "fallback_query": 'site:farhikhteganonline.ir فیلمنامه OR فیلم‌نامه OR اقتباس OR سریال',
-        "fallback_when": "10d",
-        "category": "iran_script_adapt",
-        "medium": "tv",
-        "priority": 1,
-        "require_keywords": FA_CINEMA_KEYWORDS,
-    },
     {
         "name": "خبرگزاری ایسنا (فرهنگ و هنر)",
         "url": "https://www.isna.ir/rss/tp/20",
@@ -170,6 +161,48 @@ RSS_FEEDS = [
         "require_keywords": FA_CINEMA_KEYWORDS,
     },
     {
+        "name": "خبرگزاری ایرنا (فرهنگ و هنر)",
+        "url": "https://www.irna.ir/rss/tp/41",
+        "category": "iran_script_adapt",
+        "medium": "tv",
+        "priority": 1,
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
+    {
+        "name": "خبرگزاری تسنیم (فرهنگی)",
+        "url": "https://www.tasnimnews.com/fa/rss/feed/0/7/4/%D9%81%D8%B1%D9%87%D9%86%DA%AF%DB%8C",
+        "category": "iran_script_adapt",
+        "medium": "tv",
+        "priority": 1,
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
+    {
+        "name": "خبرگزاری صبا",
+        "url": "https://sabakhabar.ir/feed/",
+        "category": "iran_script_adapt",
+        "medium": "tv",
+        "priority": 1,
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
+    {
+        "name": "باشگاه خبرنگاران جوان (فرهنگی هنری)",
+        "url": "https://www.yjc.ir/fa/rss/4",
+        "category": "iran_script_adapt",
+        "medium": "tv",
+        "priority": 1,
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
+    {
+        "name": "فرهیختگان آنلاین (فرهنگ و هنر)",
+        "url": "https://farhikhteganonline.ir/news-archive/22",
+        "type": "html_archive",
+        "link_pattern": r"/(?:fa/)?(?:news|content|article)/\d+",
+        "category": "iran_script_adapt",
+        "medium": "tv",
+        "priority": 1,
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
+    {
         "name": "اخبار سیمافیلم و سریال تلویزیونی (گوگل‌نیوز)",
         "url": google_news_rss(
             'سیمافیلم OR "سریال تلویزیونی" OR "مرکز فیلمنامه" OR تله‌فیلم',
@@ -181,7 +214,7 @@ RSS_FEEDS = [
         "require_keywords": FA_CINEMA_KEYWORDS,
     },
     {
-        "name": "اخبار فیلم‌نامه تلویزیون، صبا و جام‌جم (گوگل‌نیوز)",
+        "name": "اخبار فیلم‌نامه تلویزیون و صداوسیما (گوگل‌نیوز)",
         "url": google_news_rss(
             'تلویزیون OR صداوسیما OR سیما فیلمنامه OR فیلم‌نامه OR اقتباس OR نگارش',
             "fa", "IR", "IR:fa", when="10d",
@@ -195,6 +228,22 @@ RSS_FEEDS = [
     # ==========================================================
     # اولویت ۲: سینما و اقتباس ادبی (medium="cinema")
     # ==========================================================
+    {
+        "name": "خبرآنلاین (فرهنگ و هنر)",
+        "url": "https://www.khabaronline.ir/rss/tp/11",
+        "category": "iran_script_adapt",
+        "medium": "cinema",
+        "priority": 2,
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
+    {
+        "name": "همشهری آنلاین (فرهنگ و هنر)",
+        "url": "https://www.hamshahrionline.ir/rss/tp/11",
+        "category": "iran_script_adapt",
+        "medium": "cinema",
+        "priority": 2,
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
     {
         "name": "ژورنال سینما (سینماروزان)",
         "url": "https://cinemajournal.ir/feed/",
@@ -228,17 +277,6 @@ RSS_FEEDS = [
         "category": "iran_script_adapt",
         "medium": "cinema",
         "priority": 2,
-    },
-    {
-        "name": "خانه کتاب، اعتماد آنلاین و کافه‌سینما (گوگل‌نیوز)",
-        "url": google_news_rss(
-            'site:ketab.ir OR site:etemadonline.com OR site:caffecinema.com اقتباس OR فیلمنامه OR فیلم‌نامه',
-            "fa", "IR", "IR:fa", when="14d",
-        ),
-        "category": "iran_script_adapt",
-        "medium": "cinema",
-        "priority": 2,
-        "require_keywords": FA_BOOK_ADAPT_KEYWORDS,
     },
 
     # ==========================================================
@@ -614,27 +652,38 @@ def entry_medium_priority_score(entry, preferred_medium: str | None) -> int:
     return 0
 
 
-# --- استخراج مستقیم لیست خبرها از صفحات آرشیو HTML (برای سایت‌های بدون RSS) ---
+# --- استخراج مستقیم لیست خبرها از صفحات آرشیو HTML (با کشف خودکار RSS و عیب‌یاب) ---
 def extract_html_archive_entries(raw_html: str, base_url: str, link_pattern: str, source_name: str) -> list[dict]:
     entries: list[dict] = []
     seen_urls: set[str] = set()
+    sample_links: list[str] = []
+    base_host = urlparse(base_url).netloc.lower()
     anchor_re = re.compile(r'<a\b([^>]*?)href=["\']([^"\']+)["\']([^>]*)>(.*?)</a>', re.IGNORECASE | re.DOTALL)
 
     for pre_attr, href, post_attr, inner in anchor_re.findall(raw_html):
-        full_url = urljoin(base_url, html.unescape(href.strip()))
+        href_clean = html.unescape(href.strip())
+        if not href_clean or href_clean.startswith(("#", "javascript:", "mailto:", "tel:")):
+            continue
+        full_url = urljoin(base_url, href_clean)
+        parsed = urlparse(full_url)
+        if parsed.netloc.lower() != base_host:
+            continue
+        if len(sample_links) < 6 and parsed.path not in sample_links:
+            sample_links.append(parsed.path)
+
         if not re.search(link_pattern, full_url, re.IGNORECASE):
             continue
         if full_url in seen_urls:
             continue
 
         title = clean_html_text(inner)
-        if len(title) < 12:
+        if len(title) < 10:
             attr_blob = f"{pre_attr} {post_attr} {inner}"
-            m_attr = re.search(r'(?:title|alt)=["\']([^"\']{12,})["\']', attr_blob, re.IGNORECASE)
+            m_attr = re.search(r'(?:title|alt)=["\']([^"\']{10,})["\']', attr_blob, re.IGNORECASE)
             if m_attr:
                 title = clean_html_text(m_attr.group(1))
 
-        if len(title) < 12:
+        if len(title) < 10:
             continue
 
         seen_urls.add(full_url)
@@ -644,6 +693,9 @@ def extract_html_archive_entries(raw_html: str, base_url: str, link_pattern: str
             "summary": "",
             "source": {"title": source_name},
         })
+
+    if not entries:
+        print(f"عیب‌یابی آرشیو {source_name}: طول HTML={len(raw_html)} | نمونه مسیرها={sample_links}")
     return entries
 
 
@@ -668,10 +720,29 @@ def fetch_feed_entries(feed_info: dict) -> list:
         if feed_type == "html_archive":
             if not resp.encoding or resp.encoding.lower() == "iso-8859-1":
                 resp.encoding = resp.apparent_encoding or "utf-8"
+
+            # اگر داخل صفحه لینک RSS رسمی بود، اولویت با آن است
+            rss_match = re.search(
+                r'<link[^>]+type=["\']application/rss\+xml["\'][^>]+href=["\']([^"\']+)["\']',
+                resp.text,
+                re.IGNORECASE,
+            )
+            if rss_match:
+                rss_url = urljoin(resp.url or url, html.unescape(rss_match.group(1).strip()))
+                try:
+                    rss_resp = safe_get(rss_url, timeout=15)
+                    if rss_resp.ok:
+                        parsed_rss = feedparser.parse(rss_resp.content)
+                        if parsed_rss.entries:
+                            print(f"فید RSS کشف‌شده برای {source_name}: {len(parsed_rss.entries)} مورد.")
+                            return parsed_rss.entries
+                except Exception:
+                    pass
+
             entries = extract_html_archive_entries(
                 resp.text,
                 resp.url or url,
-                feed_info.get("link_pattern", r"/news/\d+"),
+                feed_info.get("link_pattern", r"/(?:fa/)?(?:news|content|article)/\d+"),
                 source_name,
             )
             print(f"آرشیو {source_name}: {len(entries)} خبر استخراج شد.")
@@ -1125,6 +1196,10 @@ def main() -> None:
             )
 
             scan_limit = 40 if feed_info.get("require_keywords") else 12
+            skipped_old = 0
+            skipped_kw = 0
+            skipped_dup = 0
+            checked_ai = 0
 
             for entry in entries[:scan_limit]:
                 if published_this_run >= MAX_POSTS_PER_RUN or ai_calls_this_run >= max_ai_calls_per_run:
@@ -1133,6 +1208,7 @@ def main() -> None:
                     break
 
                 if not is_fresh_entry(entry, cat):
+                    skipped_old += 1
                     continue
 
                 url = entry.get("link", "").strip()
@@ -1144,11 +1220,14 @@ def main() -> None:
                     continue
 
                 if not passes_keyword_prefilter(title, summary, feed_info.get("require_keywords")):
+                    skipped_kw += 1
                     continue
 
                 if is_duplicate(url, title, cat, history):
+                    skipped_dup += 1
                     continue
 
+                checked_ai += 1
                 print(f"[{cat}] در حال بررسی تخصصی: {title} ({entry_source})")
                 full_text, raw_html, real_url = fetch_article_data(url, summary)
                 ai_calls_this_run += 1
@@ -1189,6 +1268,12 @@ def main() -> None:
                     print("هشدار: ارسال به مقصد ناموفق بود.")
 
                 time.sleep(SLEEP_BETWEEN_CALLS)
+
+            if checked_ai == 0:
+                print(
+                    f"  └─ نتیجه {source_name}: رد پیش‌فیلتر={skipped_kw} | "
+                    f"تکراری/قبلاً بررسی‌شده={skipped_dup} | قدیمی={skipped_old}"
+                )
 
     print(
         f"پایان اجرا. منتشرشده در این نوبت: {published_this_run} | "
