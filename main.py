@@ -39,6 +39,16 @@ DAILY_QUOTAS = {
     "world_script_adapt": 1,    # ~۷٪ فیلم‌نامه و اقتباس در سایر کشورها
 }
 
+# اولویت‌بندی و هدف‌گذاری داخلی ایران (مجموع = ۱۱ خبر)
+# اولویت ۱: تلویزیون | اولویت ۲: سینما | اولویت ۳: وی‌او‌دی | اولویت ۴: سایر (فیلم کوتاه، انیمیشن، مستند اقتباسی)
+IRAN_MEDIUM_TARGETS = {
+    "tv": 5,
+    "cinema": 3,
+    "vod": 2,
+    "other": 1,
+}
+IRAN_MEDIUM_PRIORITY = ["tv", "cinema", "vod", "other"]
+
 # حداکثر سن مجاز خبر برای هر دسته (به ساعت)
 MAX_AGE_HOURS = {
     "iran_script_adapt": 168,     # حداکثر ۷ روز
@@ -46,7 +56,7 @@ MAX_AGE_HOURS = {
     "world_script_adapt": 168,    # حداکثر ۷ روز
 }
 
-# بازه ساعات مجاز انتشار به وقت تهران (۸ صبح تا ۱۱ شب)
+# بازه ساعات مجاز انتشار به وقت تهران (۸ صبح تا ۲۳ شب = ۱۵ ساعت برای پخش یکنواخت ۱۵ خبر)
 ACTIVE_START_HOUR = 8
 ACTIVE_END_HOUR = 23
 
@@ -54,16 +64,18 @@ CATEGORY_META = {
     "iran_script_adapt": {
         "badge": "✍️ فیلم‌نامه و اقتباس | ایران",
         "geo_rule": (
-            "مطلب باید مرتبط با ایران (سینما، تلویزیون، نمایش خانگی، فیلم کوتاه یا انیمیشن ایران) باشد. "
+            "مطلب باید مرتبط با ایران (تلویزیون/صداوسیما، سینما، وی‌او‌دی/نمایش خانگی، فیلم کوتاه یا انیمیشن ایران) باشد. "
             "اخبار صرفاً خارجی بدون پیوند با ایران را در این دسته رد کن."
         ),
     },
     "islamic_script_adapt": {
         "badge": "🌙 فیلم‌نامه و اقتباس | کشورهای اسلامی",
         "geo_rule": (
-            "مطلب باید مرتبط با کشورهای اسلامی (مانند ترکیه، عربستان، امارات، قطر، کویت، عمان، مصر، "
-            "لبنان، عراق، سوریه، اردن، فلسطین، مراکش، تونس، الجزایر، پاکستان، اندونزی، مالزی، آذربایجان، "
-            "ازبکستان و سایر کشورهای جهان اسلام) باشد. اخبار مربوط به ایران یا صرفاً هالیوود/اروپا را در این دسته رد کن."
+            "مطلب باید مرتبط با کشورهای اسلامی باشد. "
+            "اولویت اول با کشورهای آفریقایی (مصر، مراکش، تونس، الجزایر، نیجریه، سودان، آفریقای جنوبی و...)، "
+            "سوریه، عراق، مصر، یمن، لبنان، افغانستان و تاجیکستان است و اولویت بعدی سایر کشورهای اسلامی "
+            "(ترکیه، اردن، فلسطین، پاکستان، اندونزی، مالزی، حوزه خلیج فارس و...). "
+            "اخبار مربوط به ایران یا صرفاً هالیوود/اروپا را در این دسته رد کن."
         ),
     },
     "world_script_adapt": {
@@ -75,23 +87,42 @@ CATEGORY_META = {
     },
 }
 
-# کلیدواژه‌های پیش‌فیلتر برای سایت‌های سینمایی ایران
+# کلیدواژه‌های پیش‌فیلتر موضوعی
 FA_CINEMA_KEYWORDS = [
     "فیلمنامه", "فیلم‌نامه", "اقتباس", "نگارش", "نویسنده", "نویسندگان",
-    "رمان", "داستان", "کتاب", "طرح فیلم", "بازنویسی", "تله‌فیلم",
-    "انیمیشن", "پویانمایی", "فیلم کوتاه", "نمایشنامه",
+    "رمان", "داستان", "کتاب", "طرح فیلم", "بازنویسی", "تله‌فیلم", "تله فیلم",
+    "انیمیشن", "پویانمایی", "فیلم کوتاه", "نمایشنامه", "سیمافیلم", "سریال",
 ]
 
-# کلیدواژه‌های پیش‌فیلتر برای سایت‌های کتاب و خبرگزاری‌های عمومی
 FA_BOOK_ADAPT_KEYWORDS = [
-    "فیلمنامه", "فیلم‌نامه", "اقتباس", "سینما", "سینمایی", "سریال",
-    "تله‌فیلم", "انیمیشن", "پویانمایی", "فیلم کوتاه", "نمایش خانگی", "فیلمسازی",
+    "فیلمنامه", "فیلم‌نامه", "اقتباس", "سینما", "سینمایی", "سریال", "تلویزیون",
+    "تله‌فیلم", "انیمیشن", "پویانمایی", "فیلم کوتاه", "نمایش خانگی", "سیمافیلم",
 ]
 
 EN_SCRIPT_KEYWORDS = [
     "script", "screenplay", "screenwrit", "adapt", "novel", "book",
     "writer", "story", "drama", "series", "animation", "short film", "ip",
 ]
+
+# کلیدواژه‌های تشخیص اولویت مدیوم در اخبار ایران
+IRAN_MEDIUM_KEYWORDS = {
+    "tv": [
+        "تلویزیون", "تلویزیونی", "صداوسیما", "صدا و سیما", "سیمافیلم", "مرکز فیلمنامه",
+        "تله‌فیلم", "تله فیلم", "شبکه یک", "شبکه دو", "شبکه سه", "شبکه چهار",
+        "شبکه نسیم", "آی‌فیلم", "سیما", "سریال ماه رمضان", "سریال نوروزی",
+    ],
+    "cinema": [
+        "سینمایی", "سینما", "جشنواره فجر", "اکران", "فیلم بلند", "کارگردان سینما",
+        "پروانه ساخت", "فارابی", "حوزه هنری",
+    ],
+    "vod": [
+        "نمایش خانگی", "وی‌او‌دی", "وی او دی", "vod", "فیلیمو", "فیلم‌نت", "فیلم نت",
+        "نماوا", "شیدا", "تلوبیون پلاس", "پلتفرم", "ساترا",
+    ],
+    "other": [
+        "فیلم کوتاه", "انجمن سینمای جوانان", "انیمیشن", "پویانمایی", "مستند",
+    ],
+}
 
 
 def google_news_rss(query: str, hl: str, gl: str, ceid: str, when: str = "7d") -> str:
@@ -102,6 +133,62 @@ def google_news_rss(query: str, hl: str, gl: str, ceid: str, when: str = "7d") -
 RSS_FEEDS = [
     # ==========================================================
     # ۷۰ درصد: فیلم‌نامه و اقتباس در ایران
+    # اولویت ۱: تلویزیون (medium="tv")
+    # ==========================================================
+    {
+        "name": "اخبار فیلم‌نامه و سریال تلویزیون (گوگل‌نیوز)",
+        "url": google_news_rss(
+            '("سریال تلویزیونی" OR سیمافیلم OR صداوسیما OR تله‌فیلم) (فیلمنامه OR فیلم‌نامه OR اقتباس OR نگارش)',
+            "fa", "IR", "IR:fa", when="7d",
+        ),
+        "category": "iran_script_adapt",
+        "medium": "tv",
+        "priority": 1,
+    },
+    {
+        "name": "خبرگزاری صبا (تلویزیون و فیلم‌نامه)",
+        "url": google_news_rss(
+            'site:sabakhabar.ir (فیلمنامه OR فیلم‌نامه OR اقتباس OR سیمافیلم OR "سریال تلویزیونی")',
+            "fa", "IR", "IR:fa", when="7d",
+        ),
+        "category": "iran_script_adapt",
+        "medium": "tv",
+        "priority": 1,
+    },
+    {
+        "name": "جام‌جم آنلاین (تلویزیون و سریال)",
+        "url": google_news_rss(
+            'site:jamejamonline.ir (فیلمنامه OR فیلم‌نامه OR اقتباس OR سریال OR سیمافیلم)',
+            "fa", "IR", "IR:fa", when="10d",
+        ),
+        "category": "iran_script_adapt",
+        "medium": "tv",
+        "priority": 1,
+        "require_keywords": FA_BOOK_ADAPT_KEYWORDS,
+    },
+    {
+        "name": "ایسنا (تلویزیون، فیلم‌نامه و اقتباس)",
+        "url": google_news_rss(
+            'site:isna.ir (فیلمنامه OR فیلم‌نامه OR اقتباس) (تلویزیون OR سیما OR سریال OR تله‌فیلم)',
+            "fa", "IR", "IR:fa", when="7d",
+        ),
+        "category": "iran_script_adapt",
+        "medium": "tv",
+        "priority": 1,
+    },
+    {
+        "name": "خبرگزاری مهر (تلویزیون و فیلم‌نامه)",
+        "url": google_news_rss(
+            'site:mehrnews.com (فیلمنامه OR فیلم‌نامه OR اقتباس) (تلویزیون OR سیما OR سریال OR صداوسیما)',
+            "fa", "IR", "IR:fa", when="7d",
+        ),
+        "category": "iran_script_adapt",
+        "medium": "tv",
+        "priority": 1,
+    },
+
+    # ==========================================================
+    # اولویت ۲: سینما و اقتباس ادبی (medium="cinema")
     # ==========================================================
     {
         "name": "ماهنامه فیلم‌نگار",
@@ -109,13 +196,47 @@ RSS_FEEDS = [
         "fallback_domain": "filmnegar.ir",
         "fallback_when": "14d",
         "category": "iran_script_adapt",
+        "medium": "cinema",
+        "priority": 2,
     },
     {
-        "name": "انجمن سینمای جوانان ایران",
-        "url": "https://iycs.ir/feed/",
-        "fallback_domain": "iycs.ir",
-        "fallback_when": "14d",
+        "name": "فیلم‌نیوز",
+        "url": "https://filmnews.ir/feed/",
+        "fallback_domain": "filmnews.ir",
+        "fallback_when": "7d",
         "category": "iran_script_adapt",
+        "medium": "cinema",
+        "priority": 2,
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
+    {
+        "name": "فوژان نیوز",
+        "url": "https://fozhannews.ir/feed/",
+        "fallback_domain": "fozhannews.ir",
+        "fallback_when": "7d",
+        "category": "iran_script_adapt",
+        "medium": "cinema",
+        "priority": 2,
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
+    {
+        "name": "ژورنال سینما (سینماروزان)",
+        "url": "https://cinemajournal.ir/feed/",
+        "fallback_domain": "cinemajournal.ir",
+        "fallback_when": "7d",
+        "category": "iran_script_adapt",
+        "medium": "cinema",
+        "priority": 2,
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
+    {
+        "name": "کافه‌سینما",
+        "url": "https://caffecinema.com/rss",
+        "fallback_domain": "caffecinema.com",
+        "fallback_when": "7d",
+        "category": "iran_script_adapt",
+        "medium": "cinema",
+        "priority": 2,
         "require_keywords": FA_CINEMA_KEYWORDS,
     },
     {
@@ -125,15 +246,19 @@ RSS_FEEDS = [
         "fallback_when": "10d",
         "fallback_query": 'site:ibna.ir (اقتباس OR فیلمنامه OR فیلم‌نامه OR سریال OR سینما)',
         "category": "iran_script_adapt",
+        "medium": "cinema",
+        "priority": 2,
         "require_keywords": FA_BOOK_ADAPT_KEYWORDS,
     },
     {
         "name": "خانه کتاب و ادبیات ایران",
         "url": google_news_rss(
-            'site:ketab.ir (اقتباس OR فیلمنامه OR فیلم‌نامه OR سینما OR سریال OR انیمیشن)',
+            'site:ketab.ir (اقتباس OR فیلمنامه OR فیلم‌نامه OR سینما OR سریال OR تلویزیون)',
             "fa", "IR", "IR:fa", when="14d",
         ),
         "category": "iran_script_adapt",
+        "medium": "cinema",
+        "priority": 2,
         "require_keywords": FA_BOOK_ADAPT_KEYWORDS,
     },
     {
@@ -143,22 +268,56 @@ RSS_FEEDS = [
             "fa", "IR", "IR:fa", when="10d",
         ),
         "category": "iran_script_adapt",
+        "medium": "cinema",
+        "priority": 2,
         "require_keywords": FA_BOOK_ADAPT_KEYWORDS,
     },
+    {
+        "name": "اخبار اقتباس سینمایی و ادبی ایران (گوگل‌نیوز)",
+        "url": google_news_rss(
+            '"اقتباس ادبی" OR "اقتباس سینمایی" OR "اقتباس تلویزیونی" OR "اقتباس از رمان"',
+            "fa", "IR", "IR:fa", when="7d",
+        ),
+        "category": "iran_script_adapt",
+        "medium": "cinema",
+        "priority": 2,
+    },
+
+    # ==========================================================
+    # اولویت ۳: وی‌او‌دی / نمایش خانگی (medium="vod")
+    # ==========================================================
     {
         "name": "فیلم‌نت نیوز",
         "url": "https://filmnet.ir/news/category/news/feed/",
         "fallback_domain": "filmnet.ir",
         "fallback_when": "7d",
         "category": "iran_script_adapt",
+        "medium": "vod",
+        "priority": 3,
         "require_keywords": FA_CINEMA_KEYWORDS,
     },
     {
-        "name": "کافه‌سینما",
-        "url": "https://caffecinema.com/rss",
-        "fallback_domain": "caffecinema.com",
-        "fallback_when": "7d",
+        "name": "اخبار فیلم‌نامه و اقتباس نمایش خانگی (گوگل‌نیوز)",
+        "url": google_news_rss(
+            '("نمایش خانگی" OR فیلیمو OR فیلم‌نت OR نماوا) (فیلمنامه OR فیلم‌نامه OR اقتباس OR نویسنده)',
+            "fa", "IR", "IR:fa", when="7d",
+        ),
         "category": "iran_script_adapt",
+        "medium": "vod",
+        "priority": 3,
+    },
+
+    # ==========================================================
+    # اولویت ۴: سایر (فیلم کوتاه، انیمیشن، پلتفرم‌های فیلم‌نامه) (medium="other")
+    # ==========================================================
+    {
+        "name": "انجمن سینمای جوانان ایران",
+        "url": "https://iycs.ir/feed/",
+        "fallback_domain": "iycs.ir",
+        "fallback_when": "14d",
+        "category": "iran_script_adapt",
+        "medium": "other",
+        "priority": 4,
         "require_keywords": FA_CINEMA_KEYWORDS,
     },
     {
@@ -167,6 +326,8 @@ RSS_FEEDS = [
         "fallback_domain": "fidanfilm.ir",
         "fallback_when": "14d",
         "category": "iran_script_adapt",
+        "medium": "other",
+        "priority": 4,
         "require_keywords": FA_CINEMA_KEYWORDS,
     },
     {
@@ -175,6 +336,8 @@ RSS_FEEDS = [
         "fallback_domain": "iranfilmport.com",
         "fallback_when": "14d",
         "category": "iran_script_adapt",
+        "medium": "other",
+        "priority": 4,
         "require_keywords": FA_CINEMA_KEYWORDS,
     },
     {
@@ -183,72 +346,100 @@ RSS_FEEDS = [
         "fallback_domain": "filmnamenevisan.ir",
         "fallback_when": "14d",
         "category": "iran_script_adapt",
-    },
-    {
-        "name": "فیلم‌نیوز",
-        "url": "https://filmnews.ir/feed/",
-        "fallback_domain": "filmnews.ir",
-        "fallback_when": "7d",
-        "category": "iran_script_adapt",
-        "require_keywords": FA_CINEMA_KEYWORDS,
-    },
-    {
-        "name": "فوژان نیوز",
-        "url": "https://fozhannews.ir/feed/",
-        "fallback_domain": "fozhannews.ir",
-        "fallback_when": "7d",
-        "category": "iran_script_adapt",
-        "require_keywords": FA_CINEMA_KEYWORDS,
-    },
-    {
-        "name": "ژورنال سینما (سینماروزان)",
-        "url": "https://cinemajournal.ir/feed/",
-        "fallback_domain": "cinemajournal.ir",
-        "fallback_when": "7d",
-        "category": "iran_script_adapt",
-        "require_keywords": FA_CINEMA_KEYWORDS,
-    },
-    {
-        "name": "اخبار فیلم‌نامه ایران (گوگل‌نیوز)",
-        "url": google_news_rss('فیلمنامه OR فیلم‌نامه OR فیلمنامه‌نویس', "fa", "IR", "IR:fa", when="5d"),
-        "category": "iran_script_adapt",
-    },
-    {
-        "name": "اخبار اقتباس سینمایی ایران (گوگل‌نیوز)",
-        "url": google_news_rss(
-            '"اقتباس ادبی" OR "اقتباس سینمایی" OR "اقتباس تلویزیونی" OR "اقتباس از رمان"',
-            "fa", "IR", "IR:fa", when="7d",
-        ),
-        "category": "iran_script_adapt",
+        "medium": "other",
+        "priority": 4,
     },
 
     # ==========================================================
     # ۲۰ درصد: فیلم‌نامه و اقتباس در کشورهای اسلامی
+    # اولویت ۱: آفریقا، سوریه، عراق، مصر، یمن، لبنان، افغانستان، تاجیکستان
     # ==========================================================
     {
-        "name": "رسانه‌های عربی مصر و جهان عرب",
-        "url": google_news_rss('سيناريو مسلسل OR "كاتب سيناريو" OR "مقتبس عن رواية"', "ar", "EG", "EG:ar", when="7d"),
+        "name": "رسانه‌های مصر، سوریه و لبنان (عربی)",
+        "url": google_news_rss(
+            'سيناريو مسلسل OR "كاتب سيناريو" OR "مقتبس عن رواية" مصر OR سوريا OR لبنان',
+            "ar", "EG", "EG:ar", when="10d",
+        ),
         "category": "islamic_script_adapt",
+        "priority": 1,
+    },
+    {
+        "name": "رسانه‌های عراق، یمن، سوریه و لبنان (عربی)",
+        "url": google_news_rss(
+            'سيناريو OR "كتابة السيناريو" OR اقتباس العراق OR اليمن OR سوريا OR لبنان',
+            "ar", "EG", "EG:ar", when="14d",
+        ),
+        "category": "islamic_script_adapt",
+        "priority": 1,
+    },
+    {
+        "name": "رسانه‌های آفریقای شمالی و عربی (مراکش، تونس، الجزایر، آفریقا)",
+        "url": google_news_rss(
+            'سيناريو OR "كاتب سيناريو" OR اقتباس المغرب OR تونس OR الجزائر OR أفريقيا',
+            "ar", "MA", "MA:ar", when="14d",
+        ),
+        "category": "islamic_script_adapt",
+        "priority": 1,
+    },
+    {
+        "name": "Screen Africa",
+        "url": "https://www.screenafrica.com/feed/",
+        "category": "islamic_script_adapt",
+        "priority": 1,
+        "require_keywords": EN_SCRIPT_KEYWORDS,
+    },
+    {
+        "name": "اخبار فیلم‌نامه و اقتباس آفریقا (انگلیسی)",
+        "url": google_news_rss(
+            'screenplay OR screenwriter OR adaptation Africa OR Egyptian OR Moroccan OR Nollywood film OR series',
+            "en", "US", "US:en", when="10d",
+        ),
+        "category": "islamic_script_adapt",
+        "priority": 1,
+    },
+    {
+        "name": "اخبار سینمای افغانستان و تاجیکستان (فارسی)",
+        "url": google_news_rss(
+            '(فیلمنامه OR فیلم‌نامه OR اقتباس OR فیلم OR سریال) (افغانستان OR تاجیکستان)',
+            "fa", "IR", "IR:fa", when="14d",
+        ),
+        "category": "islamic_script_adapt",
+        "priority": 1,
+    },
+    {
+        "name": "اخبار فیلم‌نامه منطقه (افغانستان، تاجیکستان، عراق، سوریه، لبنان، یمن - انگلیسی)",
+        "url": google_news_rss(
+            'screenplay OR script OR adaptation Afghanistan OR Tajikistan OR Iraq OR Syria OR Lebanon OR Yemen film OR series',
+            "en", "US", "US:en", when="14d",
+        ),
+        "category": "islamic_script_adapt",
+        "priority": 1,
+    },
+
+    # --- اولویت ۲ کشورهای اسلامی (پشتیبان در صورت نبود خبر تازه در اولویت ۱) ---
+    {
+        "name": "رسانه‌های ترکیه (سریال و فیلم‌نامه)",
+        "url": google_news_rss(
+            'senarist OR "romandan uyarlama" OR "senaryosunu" dizi',
+            "tr", "TR", "TR:tr", when="7d",
+        ),
+        "category": "islamic_script_adapt",
+        "priority": 2,
     },
     {
         "name": "رسانه‌های خلیج فارس",
-        "url": google_news_rss('سيناريو السعودية OR الإمارات OR قطر OR "البحر الأحمر السينمائي"', "ar", "AE", "AE:ar", when="10d"),
+        "url": google_news_rss(
+            'سيناريو السعودية OR الإمارات OR قطر OR "البحر الأحمر السينمائي"',
+            "ar", "AE", "AE:ar", when="10d",
+        ),
         "category": "islamic_script_adapt",
-    },
-    {
-        "name": "رسانه‌های ترکیه (سریال و فیلم‌نامه)",
-        "url": google_news_rss('senarist OR "romandan uyarlama" OR "senaryosunu" dizi', "tr", "TR", "TR:tr", when="7d"),
-        "category": "islamic_script_adapt",
-    },
-    {
-        "name": "رسانه‌های انگلیسی جهان اسلام",
-        "url": google_news_rss('screenplay OR adaptation Turkish OR Saudi OR Egyptian OR MENA film OR series', "en", "US", "US:en", when="10d"),
-        "category": "islamic_script_adapt",
+        "priority": 2,
     },
     {
         "name": "BroadcastPro ME",
         "url": "https://www.broadcastprome.com/feed/",
         "category": "islamic_script_adapt",
+        "priority": 2,
         "require_keywords": EN_SCRIPT_KEYWORDS,
     },
 
@@ -259,32 +450,41 @@ RSS_FEEDS = [
         "name": "Go Into The Story",
         "url": "https://gointothestory.blcklst.com/feed",
         "category": "world_script_adapt",
+        "priority": 1,
     },
     {
         "name": "Save the Cat",
         "url": "https://savethecat.com/feed",
         "category": "world_script_adapt",
+        "priority": 1,
     },
     {
         "name": "John August",
         "url": "https://johnaugust.com/feed",
         "category": "world_script_adapt",
+        "priority": 1,
     },
     {
         "name": "ScreenCraft",
         "url": "https://screencraft.org/feed/",
         "category": "world_script_adapt",
+        "priority": 1,
     },
     {
         "name": "No Film School",
         "url": "https://nofilmschool.com/rss.xml",
         "category": "world_script_adapt",
+        "priority": 1,
         "require_keywords": EN_SCRIPT_KEYWORDS,
     },
     {
         "name": "اخبار اقتباس و فیلم‌نامه جهان (گوگل‌نیوز)",
-        "url": google_news_rss('"film adaptation" OR "TV adaptation" OR "spec script" novel OR book', "en", "US", "US:en", when="5d"),
+        "url": google_news_rss(
+            '"film adaptation" OR "TV adaptation" OR "spec script" novel OR book',
+            "en", "US", "US:en", when="5d",
+        ),
         "category": "world_script_adapt",
+        "priority": 1,
     },
 ]
 
@@ -304,7 +504,8 @@ HEADERS = {
 # --- ساختار خروجی هوش مصنوعی ---
 class NewsOutput(BaseModel):
     is_relevant: bool
-    format_type: str  # سریال، سینمایی، تله‌فیلم، فیلم کوتاه، انیمیشن، مستند اقتباسی، فیلم‌نامه
+    medium: str       # یکی از: تلویزیون، سینما، وی‌او‌دی، سایر
+    format_type: str  # یکی از: سریال، سینمایی، تله‌فیلم، فیلم کوتاه، انیمیشن، مستند اقتباسی، فیلم‌نامه
     headline: str
     lead: str
     body: str
@@ -339,14 +540,29 @@ def resolve_article_url(url: str) -> str:
     return url
 
 
-# --- مدیریت زمان، حافظه و ضدتکرار ---
+# --- مدیریت زمان، پخش یکنواخت در طول روز، حافظه و ضدتکرار ---
 def get_tehran_now() -> datetime:
     return datetime.now(TEHRAN_TZ)
 
 
+def get_allowed_posts_so_far(tehran_now: datetime) -> int:
+    """محاسبه سقف مجاز انتشار تا ساعت فعلی روز برای جلوگیری از تمام شدن سهمیه در صبح."""
+    total_quota = sum(DAILY_QUOTAS.values())
+    total_hours = max(1, ACTIVE_END_HOUR - ACTIVE_START_HOUR)
+    elapsed_hours = (tehran_now.hour - ACTIVE_START_HOUR) + (tehran_now.minute / 60.0)
+    if elapsed_hours < 0:
+        return 0
+    allowed = int((elapsed_hours / total_hours) * total_quota) + 1
+    return min(total_quota, allowed)
+
+
 def load_history() -> dict:
     today = get_tehran_now().strftime("%Y-%m-%d")
-    default_daily = {"date": today, "counts": {k: 0 for k in DAILY_QUOTAS}}
+    default_daily = {
+        "date": today,
+        "counts": {k: 0 for k in DAILY_QUOTAS},
+        "iran_mediums": {m: 0 for m in IRAN_MEDIUM_TARGETS},
+    }
 
     if not HISTORY_FILE.exists():
         return {
@@ -368,9 +584,11 @@ def load_history() -> dict:
         data["daily_counts"] = default_daily
     else:
         old_counts = daily.get("counts") or {}
+        old_mediums = daily.get("iran_mediums") or {}
         data["daily_counts"] = {
             "date": today,
             "counts": {cat: int(old_counts.get(cat, 0)) for cat in DAILY_QUOTAS},
+            "iran_mediums": {m: int(old_mediums.get(m, 0)) for m in IRAN_MEDIUM_TARGETS},
         }
 
     return data
@@ -401,7 +619,18 @@ def is_duplicate(url: str, title: str, category: str, history: dict) -> bool:
     return False
 
 
-# --- بررسی تاریخ، تازگی و پیش‌فیلتر کلیدواژه‌ای ---
+def normalize_medium_key(medium_text: str) -> str:
+    txt = (medium_text or "").strip().lower()
+    if any(k in txt for k in ("تلویزیون", "صداوسیما", "سیما", "tv")):
+        return "tv"
+    if any(k in txt for k in ("سینما", "cinema")):
+        return "cinema"
+    if any(k in txt for k in ("وی‌او‌دی", "وی او دی", "نمایش خانگی", "پلتفرم", "vod")):
+        return "vod"
+    return "other"
+
+
+# --- بررسی تاریخ، تازگی، پیش‌فیلتر و اولویت‌بندی منابع ---
 def get_entry_datetime(entry) -> datetime | None:
     parsed = entry.get("published_parsed") or entry.get("updated_parsed")
     if not parsed:
@@ -425,6 +654,47 @@ def passes_keyword_prefilter(title: str, summary: str, keywords: list[str] | Non
         return True
     haystack = f"{title} {clean_html_text(summary)}".lower()
     return any(kw.lower() in haystack for kw in keywords)
+
+
+def get_ordered_feeds(category: str, iran_mediums: dict) -> tuple[list[dict], str | None]:
+    """مرتب‌سازی منابع بر اساس اولویت مدیوم (برای ایران) یا اولویت جغرافیایی (برای کشورهای اسلامی)."""
+    cat_feeds = [f for f in RSS_FEEDS if f["category"] == category]
+
+    if category == "iran_script_adapt":
+        # ترتیب نیاز مدیوم‌ها بر اساس درصد پرشدن و سپس اولویت ثابت (تلویزیون -> سینما -> وی‌او‌دی -> سایر)
+        ordered_mediums = sorted(
+            IRAN_MEDIUM_PRIORITY,
+            key=lambda m: (
+                iran_mediums.get(m, 0) / IRAN_MEDIUM_TARGETS[m],
+                IRAN_MEDIUM_PRIORITY.index(m),
+            ),
+        )
+        preferred_medium = ordered_mediums[0]
+        ordered: list[dict] = []
+        for medium in ordered_mediums:
+            group = [f for f in cat_feeds if f.get("medium") == medium]
+            random.shuffle(group)
+            ordered.extend(group)
+        return ordered, preferred_medium
+
+    # برای کشورهای اسلامی و جهان: منابع priority=1 همیشه پیش از priority=2 بررسی می‌شوند
+    ordered = []
+    for prio in sorted({f.get("priority", 1) for f in cat_feeds}):
+        group = [f for f in cat_feeds if f.get("priority", 1) == prio]
+        random.shuffle(group)
+        ordered.extend(group)
+    return ordered, None
+
+
+def entry_medium_priority_score(entry, preferred_medium: str | None) -> int:
+    if not preferred_medium:
+        return 0
+    haystack = f"{entry.get('title', '')} {clean_html_text(entry.get('summary', ''))}".lower()
+    if any(kw in haystack for kw in IRAN_MEDIUM_KEYWORDS.get(preferred_medium, [])):
+        return 2
+    if any(kw in haystack for kw in IRAN_MEDIUM_KEYWORDS["tv"]):
+        return 1
+    return 0
 
 
 # --- خواندن فید با پشتیبان خودکار گوگل‌نیوز ---
@@ -539,7 +809,6 @@ def extract_image_url(entry, article_url: str, raw_html: str) -> str | None:
 
 
 def normalize_image(img_bytes: bytes, content_type: str) -> tuple[bytes, str]:
-    # تبدیل فرمت‌های WebP/AVIF و مشابه به JPEG استاندارد برای پذیرش قطعی در بله و تلگرام
     if content_type in ("image/jpeg", "image/jpg", "image/png") and len(img_bytes) <= 4_500_000:
         return img_bytes, content_type
     if Image is None:
@@ -604,9 +873,10 @@ def rewrite_with_gemini(
 2. از هیچ حرف روسی/سیریلیک یا کاراکتر ترکی در کلمات فارسی استفاده نکن؛ نام اشخاص را کاملاً با الفبای فارسی بنویس.
 3. اگر متن منبع فارسی بود، بدون کپی‌برداری عینی جملات، حرفه‌ای و منسجم بازنویسی کن.
 4. از اصطلاحات حرفه‌ای فیلم‌نامه‌نویسی و اقتباس (پیرنگ، قوس شخصیتی، اقتباس وفادارانه/آزاد، اتاق نویسندگان، شورانر و...) استفاده کن و نام آثار خارجی را در پرانتز به زبان اصلی/انگلیسی بیاور.
-5. فیلد format_type را دقیقاً یکی از این مقادیر بگذار: «سریال»، «سینمایی»، «تله‌فیلم»، «فیلم کوتاه»، «انیمیشن»، «مستند اقتباسی» یا «فیلم‌نامه».
-6. تیتر (headline) کوتاه و تخصصی، لید (lead) خلاصه جذاب در ۱ جمله، و بدنه (body) در ۱ تا ۲ پاراگراف کوتاه (حداکثر ۴۲۰ کاراکتر) و بدون هیچ اطلاعات جعلی باشد.
-7. دقیقاً ۳ تا ۴ برچسب فارسی مرتبط (بدون علامت #) پیشنهاد بده.
+5. فیلد medium را دقیقاً یکی از این ۴ مقدار بگذار: «تلویزیون»، «سینما»، «وی‌او‌دی» یا «سایر».
+6. فیلد format_type را دقیقاً یکی از این مقادیر بگذار: «سریال»، «سینمایی»، «تله‌فیلم»، «فیلم کوتاه»، «انیمیشن»، «مستند اقتباسی» یا «فیلم‌نامه».
+7. تیتر (headline) کوتاه و تخصصی، لید (lead) خلاصه جذاب در ۱ جمله، و بدنه (body) در ۱ تا ۲ پاراگراف کوتاه (حداکثر ۴۲۰ کاراکتر) و بدون هیچ اطلاعات جعلی باشد.
+8. دقیقاً ۳ تا ۴ برچسب فارسی مرتبط (بدون علامت #) پیشنهاد بده.
 
 عنوان اصلی: {title}
 متن منبع:
@@ -635,7 +905,19 @@ def rewrite_with_gemini(
     return None
 
 
-# --- ساخت متن پیام با رعایت سقف ۱۰۰۰ کاراکتر برای کپشن عکس ---
+# --- ساخت هدر و متن پیام با رعایت سقف ۱۰۰۰ کاراکتر برای کپشن عکس ---
+def build_header_line(category: str, news: NewsOutput) -> str:
+    badge = CATEGORY_META[category]["badge"]
+    medium_label = news.medium.strip()
+    format_label = news.format_type.strip()
+
+    if category == "iran_script_adapt" and medium_label in ("تلویزیون", "سینما", "وی‌او‌دی"):
+        if medium_label == "سینما" and format_label == "سینمایی":
+            return f"{badge} | سینمایی"
+        return f"{badge} | {medium_label} - {format_label}" if format_label else f"{badge} | {medium_label}"
+    return f"{badge} | {format_label}" if format_label else badge
+
+
 def build_messenger_text(
     news: NewsOutput,
     source_name: str,
@@ -644,9 +926,7 @@ def build_messenger_text(
     is_bale: bool,
     max_plain_len: int | None = None,
 ) -> tuple[str, int]:
-    badge = CATEGORY_META[category]["badge"]
-    format_label = news.format_type.strip()
-    header_line = f"{badge} | {format_label}" if format_label else badge
+    header_line = build_header_line(category, news)
     tags_text = " ".join(f"#{tag.strip().replace(' ', '_')}" for tag in news.tags)
     body_text = news.body.strip()
 
@@ -764,7 +1044,7 @@ def publish_to_wordpress(
         return False
 
     endpoint = f"{wp_url.rstrip('/')}/wp-json/wp/v2/posts"
-    header_line = f"{CATEGORY_META[category]['badge']} | {news.format_type.strip()}"
+    header_line = build_header_line(category, news)
     paragraphs = "".join(f"<p>{html.escape(p)}</p>" for p in news.body.split("\n") if p.strip())
     html_content = (
         f"<p><em>{html.escape(header_line)}</em></p>"
@@ -796,18 +1076,34 @@ def main() -> None:
         print(f"خارج از ساعت فعالیت ({tehran_now.strftime('%H:%M')} تهران). توقف تا ساعت {ACTIVE_START_HOUR}:00.")
         return
 
+    history = load_history()
+    daily_counts = history["daily_counts"]["counts"]
+    iran_mediums = history["daily_counts"]["iran_mediums"]
+    total_published_today = sum(daily_counts.values())
+    allowed_so_far = get_allowed_posts_so_far(tehran_now)
+
+    print(
+        f"زمان تهران: {tehran_now.strftime('%Y-%m-%d %H:%M')} | "
+        f"سهمیه امروز: {daily_counts} | تفکیک ایران: {iran_mediums} | "
+        f"سقف مجاز تا این ساعت: {allowed_so_far}"
+    )
+
+    # کنترل پخش یکنواخت در طول روز (جلوگیری از مصرف کل سهمیه در ساعات صبح)
+    if not force_run and total_published_today >= allowed_so_far:
+        print(
+            f"تعداد اخبار منتشرشده امروز ({total_published_today}) به سقف مجاز این ساعت ({allowed_so_far}) رسیده است؛ "
+            "انتشار بعدی در ساعت آینده انجام می‌شود."
+        )
+        return
+
     api_key = (os.getenv("GEMINI_API_KEY") or "").strip()
     if not api_key:
         raise RuntimeError("متغیر محیطی GEMINI_API_KEY تنظیم نشده است.")
 
     client = genai.Client(api_key=api_key)
-    history = load_history()
-    daily_counts = history["daily_counts"]["counts"]
     published_this_run = 0
     ai_calls_this_run = 0
     max_ai_calls_per_run = 10
-
-    print(f"زمان تهران: {tehran_now.strftime('%Y-%m-%d %H:%M')} | سهمیه امروز: {daily_counts}")
 
     ordered_categories = sorted(
         DAILY_QUOTAS.keys(),
@@ -820,8 +1116,9 @@ def main() -> None:
         if daily_counts.get(cat, 0) >= DAILY_QUOTAS[cat]:
             continue
 
-        cat_feeds = [f for f in RSS_FEEDS if f["category"] == cat]
-        random.shuffle(cat_feeds)
+        cat_feeds, preferred_medium = get_ordered_feeds(cat, iran_mediums)
+        if preferred_medium:
+            print(f"[iran_script_adapt] اولویت مدیوم این نوبت: {preferred_medium}")
 
         for feed_info in cat_feeds:
             if published_this_run >= MAX_POSTS_PER_RUN or ai_calls_this_run >= max_ai_calls_per_run:
@@ -834,9 +1131,13 @@ def main() -> None:
             if not raw_entries:
                 continue
 
+            # مرتب‌سازی: ابتدا اولویت مدیوم (برای ایران) و سپس جدیدترین تاریخ
             entries = sorted(
                 raw_entries,
-                key=lambda e: get_entry_datetime(e) or datetime.min.replace(tzinfo=timezone.utc),
+                key=lambda e: (
+                    entry_medium_priority_score(e, preferred_medium),
+                    get_entry_datetime(e) or datetime.min.replace(tzinfo=timezone.utc),
+                ),
                 reverse=True,
             )
 
@@ -892,18 +1193,24 @@ def main() -> None:
                 if sent_msg or sent_wp:
                     published_this_run += 1
                     daily_counts[cat] = daily_counts.get(cat, 0) + 1
+                    if cat == "iran_script_adapt":
+                        m_key = normalize_medium_key(rewritten.medium)
+                        iran_mediums[m_key] = iran_mediums.get(m_key, 0) + 1
                     history["published_hashes"].append(get_hash(url))
                     if real_url != url:
                         history["published_hashes"].append(get_hash(real_url))
                     history["recent_titles"].append(title)
                     save_history(history)
-                    print(f"[{cat} | {rewritten.format_type}] منتشر شد: {rewritten.headline}")
+                    print(f"[{cat} | {rewritten.medium} - {rewritten.format_type}] منتشر شد: {rewritten.headline}")
                 else:
                     print("هشدار: ارسال به مقصد ناموفق بود.")
 
                 time.sleep(SLEEP_BETWEEN_CALLS)
 
-    print(f"پایان اجرا. منتشرشده در این نوبت: {published_this_run} | وضعیت روزانه: {daily_counts}")
+    print(
+        f"پایان اجرا. منتشرشده در این نوبت: {published_this_run} | "
+        f"وضعیت روزانه: {daily_counts} | تفکیک ایران: {iran_mediums}"
+    )
 
 
 if __name__ == "__main__":
