@@ -60,6 +60,11 @@ MAX_AGE_HOURS = {
 ACTIVE_START_HOUR = 8
 ACTIVE_END_HOUR = 23
 
+# کنترل نرخ درخواست به گوگل‌نیوز برای جلوگیری از خطای 429
+GNEWS_MIN_INTERVAL = 3.5
+LAST_GNEWS_TS = 0.0
+GOOGLE_NEWS_BLOCKED = False
+
 CATEGORY_META = {
     "iran_script_adapt": {
         "badge": "✍️ فیلم‌نامه و اقتباس | ایران",
@@ -133,8 +138,37 @@ def google_news_rss(query: str, hl: str, gl: str, ceid: str, when: str = "7d") -
 RSS_FEEDS = [
     # ==========================================================
     # ۷۰ درصد: فیلم‌نامه و اقتباس در ایران
-    # اولویت ۱: تلویزیون (medium="tv")
+    # اولویت ۱: تلویزیون (medium="tv") — ابتدا منابع مستقیم، سپس ۲ کوئری متمرکز گوگل‌نیوز
     # ==========================================================
+    {
+        "name": "فرهیختگان آنلاین (فرهنگ و هنر)",
+        "url": "https://farhikhteganonline.ir/news-archive/22",
+        "type": "html_archive",
+        "link_pattern": r"/news/\d+(?:[/?#]|$)",
+        "fallback_domain": "farhikhteganonline.ir",
+        "fallback_query": 'site:farhikhteganonline.ir فیلمنامه OR فیلم‌نامه OR اقتباس OR سریال',
+        "fallback_when": "10d",
+        "category": "iran_script_adapt",
+        "medium": "tv",
+        "priority": 1,
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
+    {
+        "name": "خبرگزاری ایسنا (فرهنگ و هنر)",
+        "url": "https://www.isna.ir/rss/tp/20",
+        "category": "iran_script_adapt",
+        "medium": "tv",
+        "priority": 1,
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
+    {
+        "name": "خبرگزاری مهر (فرهنگ و هنر)",
+        "url": "https://www.mehrnews.com/rss/tp/1",
+        "category": "iran_script_adapt",
+        "medium": "tv",
+        "priority": 1,
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
     {
         "name": "اخبار سیمافیلم و سریال تلویزیونی (گوگل‌نیوز)",
         "url": google_news_rss(
@@ -147,64 +181,9 @@ RSS_FEEDS = [
         "require_keywords": FA_CINEMA_KEYWORDS,
     },
     {
-        "name": "اخبار فیلم‌نامه و اقتباس تلویزیون (گوگل‌نیوز)",
+        "name": "اخبار فیلم‌نامه تلویزیون، صبا و جام‌جم (گوگل‌نیوز)",
         "url": google_news_rss(
-            'تلویزیون OR صداوسیما فیلمنامه OR فیلم‌نامه OR اقتباس OR نگارش',
-            "fa", "IR", "IR:fa", when="10d",
-        ),
-        "category": "iran_script_adapt",
-        "medium": "tv",
-        "priority": 1,
-        "require_keywords": FA_CINEMA_KEYWORDS,
-    },
-    {
-        "name": "خبرگزاری ایسنا (فرهنگ و هنر)",
-        "url": "https://www.isna.ir/rss/tp/20",
-        "fallback_domain": "isna.ir",
-        "fallback_query": 'site:isna.ir فیلمنامه OR فیلم‌نامه OR اقتباس OR سیمافیلم',
-        "fallback_when": "10d",
-        "category": "iran_script_adapt",
-        "medium": "tv",
-        "priority": 1,
-        "require_keywords": FA_CINEMA_KEYWORDS,
-    },
-    {
-        "name": "خبرگزاری مهر (فرهنگ و هنر)",
-        "url": "https://www.mehrnews.com/rss/tp/1",
-        "fallback_domain": "mehrnews.com",
-        "fallback_query": 'site:mehrnews.com فیلمنامه OR فیلم‌نامه OR اقتباس OR سیمافیلم',
-        "fallback_when": "10d",
-        "category": "iran_script_adapt",
-        "medium": "tv",
-        "priority": 1,
-        "require_keywords": FA_CINEMA_KEYWORDS,
-    },
-    {
-        "name": "خبرگزاری صبا (تلویزیون و فیلم‌نامه)",
-        "url": google_news_rss(
-            'site:sabakhabar.ir فیلمنامه OR فیلم‌نامه OR اقتباس OR سیمافیلم OR سریال',
-            "fa", "IR", "IR:fa", when="10d",
-        ),
-        "category": "iran_script_adapt",
-        "medium": "tv",
-        "priority": 1,
-        "require_keywords": FA_CINEMA_KEYWORDS,
-    },
-    {
-        "name": "جام‌جم آنلاین (تلویزیون و سریال)",
-        "url": google_news_rss(
-            'site:jamejamonline.ir فیلمنامه OR فیلم‌نامه OR اقتباس OR سیمافیلم OR سریال',
-            "fa", "IR", "IR:fa", when="14d",
-        ),
-        "category": "iran_script_adapt",
-        "medium": "tv",
-        "priority": 1,
-        "require_keywords": FA_BOOK_ADAPT_KEYWORDS,
-    },
-    {
-        "name": "خبرگزاری تسنیم (تلویزیون و فیلم‌نامه)",
-        "url": google_news_rss(
-            'site:tasnimnews.com فیلمنامه OR فیلم‌نامه OR سیمافیلم OR اقتباس',
+            'تلویزیون OR صداوسیما OR سیما فیلمنامه OR فیلم‌نامه OR اقتباس OR نگارش',
             "fa", "IR", "IR:fa", when="10d",
         ),
         "category": "iran_script_adapt",
@@ -217,30 +196,8 @@ RSS_FEEDS = [
     # اولویت ۲: سینما و اقتباس ادبی (medium="cinema")
     # ==========================================================
     {
-        "name": "اخبار فیلم‌نامه ایران (گوگل‌نیوز)",
-        "url": google_news_rss(
-            'فیلمنامه OR فیلم‌نامه OR فیلمنامه‌نویس OR فیلم‌نامه‌نویس',
-            "fa", "IR", "IR:fa", when="7d",
-        ),
-        "category": "iran_script_adapt",
-        "medium": "cinema",
-        "priority": 2,
-    },
-    {
-        "name": "اخبار اقتباس سینمایی و ادبی ایران (گوگل‌نیوز)",
-        "url": google_news_rss(
-            '"اقتباس ادبی" OR "اقتباس سینمایی" OR "اقتباس تلویزیونی" OR "اقتباس از رمان"',
-            "fa", "IR", "IR:fa", when="10d",
-        ),
-        "category": "iran_script_adapt",
-        "medium": "cinema",
-        "priority": 2,
-    },
-    {
-        "name": "فیلم‌نیوز",
-        "url": "https://filmnews.ir/feed/",
-        "fallback_domain": "filmnews.ir",
-        "fallback_when": "10d",
+        "name": "ژورنال سینما (سینماروزان)",
+        "url": "https://cinemajournal.ir/feed/",
         "category": "iran_script_adapt",
         "medium": "cinema",
         "priority": 2,
@@ -249,28 +206,6 @@ RSS_FEEDS = [
     {
         "name": "فوژان نیوز",
         "url": "https://fozhannews.ir/feed/",
-        "fallback_domain": "fozhannews.ir",
-        "fallback_when": "10d",
-        "category": "iran_script_adapt",
-        "medium": "cinema",
-        "priority": 2,
-        "require_keywords": FA_CINEMA_KEYWORDS,
-    },
-    {
-        "name": "ژورنال سینما (سینماروزان)",
-        "url": "https://cinemajournal.ir/feed/",
-        "fallback_domain": "cinemajournal.ir",
-        "fallback_when": "10d",
-        "category": "iran_script_adapt",
-        "medium": "cinema",
-        "priority": 2,
-        "require_keywords": FA_CINEMA_KEYWORDS,
-    },
-    {
-        "name": "کافه‌سینما",
-        "url": "https://caffecinema.com/rss",
-        "fallback_domain": "caffecinema.com",
-        "fallback_when": "10d",
         "category": "iran_script_adapt",
         "medium": "cinema",
         "priority": 2,
@@ -279,18 +214,25 @@ RSS_FEEDS = [
     {
         "name": "خبرگزاری کتاب ایران (ایبنا)",
         "url": "https://www.ibna.ir/rss",
-        "fallback_domain": "ibna.ir",
-        "fallback_when": "10d",
-        "fallback_query": 'site:ibna.ir اقتباس OR فیلمنامه OR فیلم‌نامه OR سریال',
         "category": "iran_script_adapt",
         "medium": "cinema",
         "priority": 2,
         "require_keywords": FA_BOOK_ADAPT_KEYWORDS,
     },
     {
-        "name": "خانه کتاب و اعتماد آنلاین (گوگل‌نیوز)",
+        "name": "اخبار فیلم‌نامه و اقتباس ایران (گوگل‌نیوز)",
         "url": google_news_rss(
-            'site:ketab.ir OR site:etemadonline.com اقتباس OR فیلمنامه OR فیلم‌نامه',
+            'فیلمنامه OR فیلم‌نامه OR فیلمنامه‌نویس OR "اقتباس سینمایی" OR "اقتباس ادبی"',
+            "fa", "IR", "IR:fa", when="7d",
+        ),
+        "category": "iran_script_adapt",
+        "medium": "cinema",
+        "priority": 2,
+    },
+    {
+        "name": "خانه کتاب، اعتماد آنلاین و کافه‌سینما (گوگل‌نیوز)",
+        "url": google_news_rss(
+            'site:ketab.ir OR site:etemadonline.com OR site:caffecinema.com اقتباس OR فیلمنامه OR فیلم‌نامه',
             "fa", "IR", "IR:fa", when="14d",
         ),
         "category": "iran_script_adapt",
@@ -305,8 +247,6 @@ RSS_FEEDS = [
     {
         "name": "فیلم‌نت نیوز",
         "url": "https://filmnet.ir/news/category/news/feed/",
-        "fallback_domain": "filmnet.ir",
-        "fallback_when": "10d",
         "category": "iran_script_adapt",
         "medium": "vod",
         "priority": 3,
@@ -315,7 +255,7 @@ RSS_FEEDS = [
     {
         "name": "اخبار نمایش خانگی و پلتفرم‌ها (گوگل‌نیوز)",
         "url": google_news_rss(
-            '"نمایش خانگی" OR فیلیمو OR فیلم‌نت OR نماوا فیلمنامه OR فیلم‌نامه OR اقتباس OR نویسنده',
+            '"نمایش خانگی" OR فیلیمو OR فیلم‌نت OR نماوا فیلمنامه OR فیلم‌نامه OR اقتباس',
             "fa", "IR", "IR:fa", when="10d",
         ),
         "category": "iran_script_adapt",
@@ -325,7 +265,7 @@ RSS_FEEDS = [
     },
 
     # ==========================================================
-    # اولویت ۴: سایر (فیلم کوتاه، انیمیشن و سایت‌های تخصصی بدون فید مستقیم سالم)
+    # اولویت ۴: سایر (فیلم کوتاه، انیمیشن و سایت‌های تخصصی)
     # ==========================================================
     {
         "name": "اخبار فیلم کوتاه و انیمیشن ایران (گوگل‌نیوز)",
@@ -338,49 +278,11 @@ RSS_FEEDS = [
         "priority": 4,
         "require_keywords": FA_CINEMA_KEYWORDS,
     },
-    {
-        "name": "سایت‌های تخصصی فیلم‌نامه و فیلم کوتاه (گوگل‌نیوز)",
-        "url": google_news_rss(
-            'site:filmnegar.ir OR site:iycs.ir OR site:fidanfilm.ir OR site:iranfilmport.com OR site:filmnamenevisan.ir',
-            "fa", "IR", "IR:fa", when="30d",
-        ),
-        "category": "iran_script_adapt",
-        "medium": "other",
-        "priority": 4,
-        "require_keywords": FA_CINEMA_KEYWORDS,
-    },
 
     # ==========================================================
     # ۲۰ درصد: فیلم‌نامه و اقتباس در کشورهای اسلامی
     # اولویت ۱: آفریقا، سوریه، عراق، مصر، یمن، لبنان، افغانستان، تاجیکستان
     # ==========================================================
-    {
-        "name": "رسانه‌های مصر، سوریه و لبنان (عربی)",
-        "url": google_news_rss(
-            'سيناريو مسلسل OR "كاتب سيناريو" OR "مقتبس عن رواية" مصر OR سوريا OR لبنان',
-            "ar", "EG", "EG:ar", when="10d",
-        ),
-        "category": "islamic_script_adapt",
-        "priority": 1,
-    },
-    {
-        "name": "رسانه‌های عراق، یمن، سوریه و لبنان (عربی)",
-        "url": google_news_rss(
-            'سيناريو OR "كتابة السيناريو" OR اقتباس العراق OR اليمن OR سوريا OR لبنان',
-            "ar", "EG", "EG:ar", when="14d",
-        ),
-        "category": "islamic_script_adapt",
-        "priority": 1,
-    },
-    {
-        "name": "رسانه‌های آفریقای شمالی و عربی (مراکش، تونس، الجزایر، آفریقا)",
-        "url": google_news_rss(
-            'سيناريو OR "كاتب سيناريو" OR اقتباس المغرب OR تونس OR الجزائر OR أفريقيا',
-            "ar", "MA", "MA:ar", when="14d",
-        ),
-        "category": "islamic_script_adapt",
-        "priority": 1,
-    },
     {
         "name": "Screen Africa",
         "url": "https://www.screenafrica.com/feed/",
@@ -389,9 +291,18 @@ RSS_FEEDS = [
         "require_keywords": EN_SCRIPT_KEYWORDS,
     },
     {
+        "name": "رسانه‌های مصر، سوریه، عراق، لبنان و یمن (عربی)",
+        "url": google_news_rss(
+            'سيناريو مسلسل OR "كاتب سيناريو" OR "مقتبس عن رواية" مصر OR سوريا OR العراق OR لبنان OR اليمن',
+            "ar", "EG", "EG:ar", when="10d",
+        ),
+        "category": "islamic_script_adapt",
+        "priority": 1,
+    },
+    {
         "name": "اخبار فیلم‌نامه و اقتباس آفریقا (انگلیسی)",
         "url": google_news_rss(
-            'screenplay OR screenwriter OR adaptation Africa OR Egyptian OR Moroccan OR Nollywood film OR series',
+            'screenplay OR screenwriter OR adaptation Africa OR Egyptian OR Moroccan OR Tunisian OR Nollywood film OR series',
             "en", "US", "US:en", when="10d",
         ),
         "category": "islamic_script_adapt",
@@ -406,17 +317,15 @@ RSS_FEEDS = [
         "category": "islamic_script_adapt",
         "priority": 1,
     },
-    {
-        "name": "اخبار فیلم‌نامه منطقه (افغانستان، تاجیکستان، عراق، سوریه، لبنان، یمن - انگلیسی)",
-        "url": google_news_rss(
-            'screenplay OR script OR adaptation Afghanistan OR Tajikistan OR Iraq OR Syria OR Lebanon OR Yemen film OR series',
-            "en", "US", "US:en", when="14d",
-        ),
-        "category": "islamic_script_adapt",
-        "priority": 1,
-    },
 
     # --- اولویت ۲ کشورهای اسلامی (پشتیبان در صورت نبود خبر تازه در اولویت ۱) ---
+    {
+        "name": "BroadcastPro ME",
+        "url": "https://www.broadcastprome.com/feed/",
+        "category": "islamic_script_adapt",
+        "priority": 2,
+        "require_keywords": EN_SCRIPT_KEYWORDS,
+    },
     {
         "name": "رسانه‌های ترکیه (سریال و فیلم‌نامه)",
         "url": google_news_rss(
@@ -434,13 +343,6 @@ RSS_FEEDS = [
         ),
         "category": "islamic_script_adapt",
         "priority": 2,
-    },
-    {
-        "name": "BroadcastPro ME",
-        "url": "https://www.broadcastprome.com/feed/",
-        "category": "islamic_script_adapt",
-        "priority": 2,
-        "require_keywords": EN_SCRIPT_KEYWORDS,
     },
 
     # ==========================================================
@@ -512,8 +414,19 @@ class NewsOutput(BaseModel):
     tags: list[str]
 
 
-# --- درخواست HTTP مقاوم در برابر خطای SSL ---
+def is_google_news_url(url: str) -> bool:
+    return "news.google.com" in (url or "")
+
+
+# --- درخواست HTTP مقاوم در برابر خطای SSL و کنترل نرخ گوگل‌نیوز ---
 def safe_get(url: str, timeout: int = 20, extra_headers: dict | None = None) -> requests.Response:
+    global LAST_GNEWS_TS
+    if is_google_news_url(url):
+        elapsed = time.time() - LAST_GNEWS_TS
+        if elapsed < GNEWS_MIN_INTERVAL:
+            time.sleep(GNEWS_MIN_INTERVAL - elapsed)
+        LAST_GNEWS_TS = time.time()
+
     req_headers = dict(HEADERS)
     if extra_headers:
         req_headers.update(extra_headers)
@@ -525,7 +438,7 @@ def safe_get(url: str, timeout: int = 20, extra_headers: dict | None = None) -> 
 
 # --- رمزگشایی لینک واسط گوگل‌نیوز به لینک اصلی سایت خبری ---
 def resolve_article_url(url: str) -> str:
-    if "news.google.com" not in url:
+    if not is_google_news_url(url):
         return url
     if new_decoderv1 is None:
         return url
@@ -656,6 +569,15 @@ def passes_keyword_prefilter(title: str, summary: str, keywords: list[str] | Non
     return any(kw.lower() in haystack for kw in keywords)
 
 
+def sort_direct_first(group: list[dict]) -> list[dict]:
+    """قرار دادن فیدهای مستقیم و آرشیو HTML پیش از فیدهای گوگل‌نیوز برای کاهش فشار 429."""
+    direct = [f for f in group if not is_google_news_url(f["url"])]
+    gnews = [f for f in group if is_google_news_url(f["url"])]
+    random.shuffle(direct)
+    random.shuffle(gnews)
+    return direct + gnews
+
+
 def get_ordered_feeds(category: str, iran_mediums: dict) -> tuple[list[dict], str | None]:
     cat_feeds = [f for f in RSS_FEEDS if f["category"] == category]
 
@@ -671,15 +593,13 @@ def get_ordered_feeds(category: str, iran_mediums: dict) -> tuple[list[dict], st
         ordered: list[dict] = []
         for medium in ordered_mediums:
             group = [f for f in cat_feeds if f.get("medium") == medium]
-            random.shuffle(group)
-            ordered.extend(group)
+            ordered.extend(sort_direct_first(group))
         return ordered, preferred_medium
 
     ordered = []
     for prio in sorted({f.get("priority", 1) for f in cat_feeds}):
         group = [f for f in cat_feeds if f.get("priority", 1) == prio]
-        random.shuffle(group)
-        ordered.extend(group)
+        ordered.extend(sort_direct_first(group))
     return ordered, None
 
 
@@ -694,28 +614,93 @@ def entry_medium_priority_score(entry, preferred_medium: str | None) -> int:
     return 0
 
 
-# --- خواندن فید با پشتیبان خودکار گوگل‌نیوز و گزارش شفاف ---
+# --- استخراج مستقیم لیست خبرها از صفحات آرشیو HTML (برای سایت‌های بدون RSS) ---
+def extract_html_archive_entries(raw_html: str, base_url: str, link_pattern: str, source_name: str) -> list[dict]:
+    entries: list[dict] = []
+    seen_urls: set[str] = set()
+    anchor_re = re.compile(r'<a\b([^>]*?)href=["\']([^"\']+)["\']([^>]*)>(.*?)</a>', re.IGNORECASE | re.DOTALL)
+
+    for pre_attr, href, post_attr, inner in anchor_re.findall(raw_html):
+        full_url = urljoin(base_url, html.unescape(href.strip()))
+        if not re.search(link_pattern, full_url, re.IGNORECASE):
+            continue
+        if full_url in seen_urls:
+            continue
+
+        title = clean_html_text(inner)
+        if len(title) < 12:
+            attr_blob = f"{pre_attr} {post_attr} {inner}"
+            m_attr = re.search(r'(?:title|alt)=["\']([^"\']{12,})["\']', attr_blob, re.IGNORECASE)
+            if m_attr:
+                title = clean_html_text(m_attr.group(1))
+
+        if len(title) < 12:
+            continue
+
+        seen_urls.add(full_url)
+        entries.append({
+            "link": full_url,
+            "title": title[:220],
+            "summary": "",
+            "source": {"title": source_name},
+        })
+    return entries
+
+
+# --- خواندن فید (RSS یا صفحه آرشیو HTML) با مدار قطع‌کن 429 گوگل‌نیوز ---
 def fetch_feed_entries(feed_info: dict) -> list:
+    global GOOGLE_NEWS_BLOCKED
     source_name = feed_info["name"]
+    feed_type = feed_info.get("type", "rss")
+    url = feed_info["url"]
+
+    if is_google_news_url(url) and GOOGLE_NEWS_BLOCKED:
+        return []
+
     try:
-        resp = safe_get(feed_info["url"], timeout=18)
+        resp = safe_get(url, timeout=18)
+        if resp.status_code == 429 and is_google_news_url(url):
+            GOOGLE_NEWS_BLOCKED = True
+            print(f"گوگل‌نیوز محدودیت موقت (429) اعمال کرد ({source_name})؛ ادامه اجرا با منابع مستقیم...")
+            return []
         resp.raise_for_status()
-        feed = feedparser.parse(resp.content)
-        if feed.entries:
+
+        if feed_type == "html_archive":
+            if not resp.encoding or resp.encoding.lower() == "iso-8859-1":
+                resp.encoding = resp.apparent_encoding or "utf-8"
+            entries = extract_html_archive_entries(
+                resp.text,
+                resp.url or url,
+                feed_info.get("link_pattern", r"/news/\d+"),
+                source_name,
+            )
+            print(f"آرشیو {source_name}: {len(entries)} خبر استخراج شد.")
+            if entries:
+                return entries
+        else:
+            feed = feedparser.parse(resp.content)
             print(f"فید {source_name}: {len(feed.entries)} مورد دریافت شد.")
-            return feed.entries
-        print(f"فید {source_name}: ۰ مورد.")
+            if feed.entries:
+                return feed.entries
     except Exception as exc:
-        print(f"فید مستقیم {source_name} در دسترس نبود ({exc})")
+        if "429" in str(exc) and is_google_news_url(url):
+            GOOGLE_NEWS_BLOCKED = True
+            print(f"گوگل‌نیوز محدودیت موقت (429) اعمال کرد ({source_name})؛ ادامه اجرا با منابع مستقیم...")
+            return []
+        print(f"منبع مستقیم {source_name} در دسترس نبود ({exc})")
 
     fallback_domain = feed_info.get("fallback_domain")
-    if fallback_domain:
+    if fallback_domain and not GOOGLE_NEWS_BLOCKED:
         when = feed_info.get("fallback_when", "14d")
         query = feed_info.get("fallback_query") or f"site:{fallback_domain}"
         fallback_url = google_news_rss(query, "fa", "IR", "IR:fa", when=when)
         print(f"تلاش از مسیر جایگزین گوگل‌نیوز برای {source_name} ({fallback_domain})...")
         try:
             resp = safe_get(fallback_url, timeout=18)
+            if resp.status_code == 429:
+                GOOGLE_NEWS_BLOCKED = True
+                print("گوگل‌نیوز در مسیر جایگزین محدودیت (429) اعمال کرد؛ توقف درخواست‌های گوگل‌نیوز در این نوبت.")
+                return []
             resp.raise_for_status()
             feed = feedparser.parse(resp.content)
             print(f"مسیر جایگزین {source_name}: {len(feed.entries)} مورد.")
@@ -736,7 +721,7 @@ def fetch_article_data(url: str, fallback_summary: str) -> tuple[str, str, str]:
     clean_fallback = clean_html_text(fallback_summary)
     real_url = resolve_article_url(url)
 
-    if "news.google.com" in real_url:
+    if is_google_news_url(real_url):
         return clean_fallback, "", real_url
 
     try:
