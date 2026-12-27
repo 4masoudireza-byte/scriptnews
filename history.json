@@ -208,7 +208,8 @@
     "8390e3e6111f4f062db158aaf4177da45684b7df70ff710c4c94d946179a63ac",
     "33150594ee672ecf1668699a0e431c37051bcd06a8739a32838a9cbd37c43d2b",
     "448e0287b62b80f3ee32a26585e9d4d52abc2d84e77485d93c45cbd78007cd87",
-    "d67c3ddda2158f1fa1094b76191cb67c7f87601c640f98e73865c207abd5ddb2"
+    "d67c3ddda2158f1fa1094b76191cb67c7f87601c640f98e73865c207abd5ddb2",
+    "22bd192e876a2b3e99034095b1611c6170b4a4c23dc907f37caefc186e931525"
   ],
   "daily_counts": {
     "date": "2026-12-27",
@@ -216,6 +217,12 @@
       "iran_script_adapt": 1,
       "islamic_script_adapt": 3,
       "world_script_adapt": 1
+    },
+    "iran_mediums": {
+      "tv": 0,
+      "cinema": 0,
+      "vod": 0,
+      "other": 0
     }
   }
 }
