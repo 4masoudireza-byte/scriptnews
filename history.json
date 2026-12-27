@@ -54,7 +54,8 @@
     "7027792694d510ee98165f10ae7dd05ffb67795a49d71c17646ff58d3c979616",
     "fb5b5ccf0ae9fcae5d630eee275fdd7bd97713e34b50ff4d602c74212da92f93",
     "5a5404cfbd350d32e42c6f5f3865a41986c4e0597460a5c9d30b898a055c7964",
-    "4800e5c1ff1d96340ffdce1815e441cbdaf462cd7b95a9cedfcfb1b26d7e6b16"
+    "4800e5c1ff1d96340ffdce1815e441cbdaf462cd7b95a9cedfcfb1b26d7e6b16",
+    "566fabc17ba6061edaa50542dd5fa155712e93e58eceabc8ac63115cb4cbbf06"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -105,7 +106,8 @@
     "جزئیات رویداد «قاب قصه» تشریح شد؛ تجربه‌ای برای جهانی شدن انیمیشن‌ها",
     "«نگهبانان خورشید» در مسیر اکران روسیه",
     "اجرای ربایش هلی‌کوپتر و نجات آن در منطقه کوهستانی بسیار سخت بود",
-    "به تصویر کشیدن حال و روز مردم در روز‌های جنگ بدون اغراق دشوار است"
+    "به تصویر کشیدن حال و روز مردم در روز‌های جنگ بدون اغراق دشوار است",
+    "«گرداب»؛ قصه عشقی که قربانی یک سوءتفاهم قدیمی شد"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -246,19 +248,20 @@
     "e81ddf2a03e62fbea8ee5c9c8cdea1b851c36c9540a6638e6586f0056a0bf589",
     "862bc9bc8ee8a4f72d0e6be046b4414a19e439889ed118356a1a1195f07c44ce",
     "7ae308c4d463f38829a8749a7cd41af4e94bd63fe4fda83eaf9063b1eee5fb40",
-    "ebee04473f3faaaf69d3b459cb4141e08b1223c374a1a53c2e9ac36f7fb23b93"
+    "ebee04473f3faaaf69d3b459cb4141e08b1223c374a1a53c2e9ac36f7fb23b93",
+    "0f20614e9eeb0a2dbfebc812e743d4895c800b92a9c43f39b921685ec129f398"
   ],
   "daily_counts": {
     "date": "2026-12-27",
     "counts": {
-      "iran_script_adapt": 6,
+      "iran_script_adapt": 7,
       "islamic_script_adapt": 3,
       "world_script_adapt": 1
     },
     "iran_mediums": {
       "tv": 2,
       "cinema": 2,
-      "vod": 1,
+      "vod": 2,
       "other": 0
     }
   }
