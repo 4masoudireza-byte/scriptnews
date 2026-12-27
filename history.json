@@ -55,7 +55,8 @@
     "fb5b5ccf0ae9fcae5d630eee275fdd7bd97713e34b50ff4d602c74212da92f93",
     "5a5404cfbd350d32e42c6f5f3865a41986c4e0597460a5c9d30b898a055c7964",
     "4800e5c1ff1d96340ffdce1815e441cbdaf462cd7b95a9cedfcfb1b26d7e6b16",
-    "566fabc17ba6061edaa50542dd5fa155712e93e58eceabc8ac63115cb4cbbf06"
+    "566fabc17ba6061edaa50542dd5fa155712e93e58eceabc8ac63115cb4cbbf06",
+    "beaf88c23f8c69e9e3c5fe9a2503b830dc8488c4601797091deeed6ad20656d0"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -107,7 +108,8 @@
     "«نگهبانان خورشید» در مسیر اکران روسیه",
     "اجرای ربایش هلی‌کوپتر و نجات آن در منطقه کوهستانی بسیار سخت بود",
     "به تصویر کشیدن حال و روز مردم در روز‌های جنگ بدون اغراق دشوار است",
-    "«گرداب»؛ قصه عشقی که قربانی یک سوءتفاهم قدیمی شد"
+    "«گرداب»؛ قصه عشقی که قربانی یک سوءتفاهم قدیمی شد",
+    "«قصه شیرین»؛ سفر سینمایی از رودکی تا حافظ با همکاری ایران و تاجیکستان"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -249,18 +251,22 @@
     "862bc9bc8ee8a4f72d0e6be046b4414a19e439889ed118356a1a1195f07c44ce",
     "7ae308c4d463f38829a8749a7cd41af4e94bd63fe4fda83eaf9063b1eee5fb40",
     "ebee04473f3faaaf69d3b459cb4141e08b1223c374a1a53c2e9ac36f7fb23b93",
-    "0f20614e9eeb0a2dbfebc812e743d4895c800b92a9c43f39b921685ec129f398"
+    "0f20614e9eeb0a2dbfebc812e743d4895c800b92a9c43f39b921685ec129f398",
+    "3815c1a07e1589b35525b552adea36adb41dde632a153a55d950bf7f5e0f9c1c",
+    "b6382dcf5661c581aedd5fc878ea1393b44706a2c4cd4218aeac15342f7d0fac",
+    "d648902096c646ea6530cc7af7f239ec8b73a0a27182bad9bb30fe69b5d00c6e",
+    "792a0173b39f5f35a0798212078d6bc5b85244852b7ea4cf9d191a11fc0081d1"
   ],
   "daily_counts": {
     "date": "2026-12-27",
     "counts": {
-      "iran_script_adapt": 7,
+      "iran_script_adapt": 8,
       "islamic_script_adapt": 3,
       "world_script_adapt": 1
     },
     "iran_mediums": {
       "tv": 2,
-      "cinema": 2,
+      "cinema": 3,
       "vod": 2,
       "other": 0
     }
