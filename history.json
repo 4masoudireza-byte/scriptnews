@@ -50,7 +50,9 @@
     "1085ed4017817597125b81d293e3bd63f74bf89b53ccd9be7ddd92b4a83859dc",
     "7c27bf56e0c29fa2cbecdd66448ed7bf3ce935878ddd47d8cf4caa73fdaf2d60",
     "90fc34b37ab7578650ba8097101944380c8cdacf104795b26c4209dc10849152",
-    "215f901942d45ed4afb9c04d293d2f429c6dd883af36c6de984e58b7613de309"
+    "215f901942d45ed4afb9c04d293d2f429c6dd883af36c6de984e58b7613de309",
+    "7027792694d510ee98165f10ae7dd05ffb67795a49d71c17646ff58d3c979616",
+    "fb5b5ccf0ae9fcae5d630eee275fdd7bd97713e34b50ff4d602c74212da92f93"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -99,7 +101,8 @@
     "بیضایی حکم یک «آموزگار غایب» را برای تمام نسل‌ها دارد",
     "«گنگستر» روی نوستالژی اسکی می‌رود؛ خجالت خانواده‌ها از سریال خانگی!",
     "جزئیات رویداد «قاب قصه» تشریح شد؛ تجربه‌ای برای جهانی شدن انیمیشن‌ها",
-    "«نگهبانان خورشید» در مسیر اکران روسیه"
+    "«نگهبانان خورشید» در مسیر اکران روسیه",
+    "اجرای ربایش هلی‌کوپتر و نجات آن در منطقه کوهستانی بسیار سخت بود"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -229,17 +232,27 @@
     "f4c0bd81c97a61454e01a83f8916412a452017efcc6f6a31f2711e8680b17528",
     "1f92cdaf2d423daae491999fbc40105b56887b6ea7ea41b287007d088dd1298c",
     "dcca38d5a7af6d0c6f01363f9f06777896437bc7638a1dff093b198c1ba17cbb",
-    "405a6fce51993066ba015a16235c2055f2a901441d1a8659837fdfbc462b13cc"
+    "405a6fce51993066ba015a16235c2055f2a901441d1a8659837fdfbc462b13cc",
+    "dd2d3a199170cc99fc62a98c0169068969b13e37330938899788c0141d3629f5",
+    "6b54899cb1619979eb364de23fd4a896c8508308289b3913a07b5aa2bebd9036",
+    "5415bde7a2b09b085cd89c52460a5a12106e8984fe8f1828c2231fe7359ba902",
+    "b9dd8568d52f722e3ea9e2d670e8e91d67e790ada0185440e20e19dfe0b8f627",
+    "9adcd8794246565ee7c59d8bf55d21c8edd182223c296b93e189b1df2e51eeba",
+    "7c726fabb1e20de1a6883437ea4715e8840b3d0db92d2a9a0d09419b0418433e",
+    "30494ccd4d0e356852f94214c0892f6b74163551bc09364d6962cebb33b23a01",
+    "e81ddf2a03e62fbea8ee5c9c8cdea1b851c36c9540a6638e6586f0056a0bf589",
+    "862bc9bc8ee8a4f72d0e6be046b4414a19e439889ed118356a1a1195f07c44ce",
+    "7ae308c4d463f38829a8749a7cd41af4e94bd63fe4fda83eaf9063b1eee5fb40"
   ],
   "daily_counts": {
     "date": "2026-12-27",
     "counts": {
-      "iran_script_adapt": 4,
+      "iran_script_adapt": 5,
       "islamic_script_adapt": 3,
       "world_script_adapt": 1
     },
     "iran_mediums": {
-      "tv": 0,
+      "tv": 1,
       "cinema": 2,
       "vod": 1,
       "other": 0
