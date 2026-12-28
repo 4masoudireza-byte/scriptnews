@@ -64,7 +64,8 @@
     "d794d0e4e9c9e6c3959d1ffa7a9ed1640d188e43e63a0e416eecd49597b67c89",
     "ac5565041ea0f07be2bcfda7b80203ff1194e43a041e09cafeb321ed092949b2",
     "896d73451aed772777b3b81dc4ed8c5518c2df5beaf6f93a9066816b41836b1c",
-    "38364bd720a30e86ab45a63bb6d2bcc3ddc3d49825495df69616ed0e742a0478"
+    "38364bd720a30e86ab45a63bb6d2bcc3ddc3d49825495df69616ed0e742a0478",
+    "b49f7582664abda5dbe82e2741fdc15e1baf5b9668a05ea3252cbdbaa1f89c51"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -123,7 +124,8 @@
     "‘Hepta 2: The Last Debate’ arrives on MBC Shahid",
     "انیمیشن سینمایی سفینه نجات چگونه ساخته شد؟",
     "از ایده ۹ قلوها تا تولد دوباره یک کارخانه",
-    "«نرموک» از ایتالیا و ترکیه جایزه گرفت"
+    "«نرموک» از ایتالیا و ترکیه جایزه گرفت",
+    "مسلسل واحد ثاني في رمضان 2027.. قصة إبراهيم الحجاج والديون والأبطال والقناة - أقرأ 24"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -334,13 +336,27 @@
     "d32d06c03aa92589cadc436ba51d8fdbd903c323a11692a786bdc625fd1b6257",
     "08304389b5401712e4bbcc16a66572d77d65484aeffcad7f0c1701989c41a0b2",
     "4a249179ba8871af62e3f7aaac5d48a96b49575fd1e8aa182b93736953fb66bf",
-    "6a9f5b86f1e6711e8f73e2ad79161a13f557de3053559471692f1576bb2f0c03"
+    "6a9f5b86f1e6711e8f73e2ad79161a13f557de3053559471692f1576bb2f0c03",
+    "e9a0da65a446bd16dc477502fa5383229ca1491894c93debde8e35ca52629bc1",
+    "c008ecf28199bdf8402aaa48216c327c99fd161c69c8a3a8de919b020e982474",
+    "06a84c7a38ffb2fffdac8f6efd2a54c4d047165188fd01f100fae7c7c9df596b",
+    "0da09f60d9d72feb9778e6158e159f954579821dd999b9e1b0c679006421c8ce",
+    "7d8d211f616ee79bc63a5f3255c82b78ad950897fd211bbe275a1d86a61fcfc4",
+    "ab2ff3128e73dd8d2cf1812dd28f728042e5deb187796910f768dcf4ac398595",
+    "b0cea77321b4bab58c48ba80e5f41b7f22af91e1b986416d27455f6df0fc5c75",
+    "237e1cf01a5673a70964c23265cd4cb3ea78c13204938f9909cc62674ea4d0e8",
+    "f63b5edd0edcc5a3646fa8de4ab6cc27cc062bf4cbc63ec110d0d0b37867edae",
+    "d72a416dbbf28b243e3267d5b25773474d08ff0ff2c924112c1300a2779f8db2",
+    "80aa11010c694af62c1be13dd7ea57e94701461a3952c324a6e447124f5a8a35",
+    "57651854ba4990a2101c5b02aa350d2f5c0af6b98484af72ac58e9c7c9301860",
+    "af0644e47f1778afcfec831e6d7921a6cbf6651b1e9aea3c921591e749cbf4b2",
+    "95e221c73b4dd65feda204f629cf633a772d2ada0ae026d396f82ad0b27a850a"
   ],
   "daily_counts": {
     "date": "2026-12-28",
     "counts": {
       "iran_script_adapt": 4,
-      "islamic_script_adapt": 1,
+      "islamic_script_adapt": 2,
       "world_script_adapt": 1
     },
     "iran_mediums": {
