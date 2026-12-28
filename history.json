@@ -56,7 +56,8 @@
     "5a5404cfbd350d32e42c6f5f3865a41986c4e0597460a5c9d30b898a055c7964",
     "4800e5c1ff1d96340ffdce1815e441cbdaf462cd7b95a9cedfcfb1b26d7e6b16",
     "566fabc17ba6061edaa50542dd5fa155712e93e58eceabc8ac63115cb4cbbf06",
-    "beaf88c23f8c69e9e3c5fe9a2503b830dc8488c4601797091deeed6ad20656d0"
+    "beaf88c23f8c69e9e3c5fe9a2503b830dc8488c4601797091deeed6ad20656d0",
+    "a970e15e6e8b15c4d2e8b03b2d82b8e3d2c8b00ec0266625a4100342efae0fea"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -109,7 +110,8 @@
     "اجرای ربایش هلی‌کوپتر و نجات آن در منطقه کوهستانی بسیار سخت بود",
     "به تصویر کشیدن حال و روز مردم در روز‌های جنگ بدون اغراق دشوار است",
     "«گرداب»؛ قصه عشقی که قربانی یک سوءتفاهم قدیمی شد",
-    "«قصه شیرین»؛ سفر سینمایی از رودکی تا حافظ با همکاری ایران و تاجیکستان"
+    "«قصه شیرین»؛ سفر سینمایی از رودکی تا حافظ با همکاری ایران و تاجیکستان",
+    "When an '80s Horror Icon Celebrated a Bloody and Queer Christmas"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -288,19 +290,33 @@
     "6d1e5ee3cb8c91ab7e93be26e1ce5c2045ac6fc5026f8e96181d1bb2af064b07",
     "6044154dff42bbeeb979aa5222e48629cb6534a1738c607ec8c459fbcf2646af",
     "7dd7cdda201d39f38e3a2587b2c2e88ec3693f0683eaaa085c9e826df9bea552",
-    "ac29a139427275a0f6a58c244849ae3f9d77aa6957368a84386616fdf9e69b57"
+    "ac29a139427275a0f6a58c244849ae3f9d77aa6957368a84386616fdf9e69b57",
+    "e6a013a9f4fb5d57f31070014c820f93d35d76501c374acabcc8d848ff4c6972",
+    "9f99f567a8edc35183aea457d2e8acdcba5fa1be2bdb91945b5c0fbcbd117d91",
+    "0383b350b34e6f74615b0639eb8c0b9b585aab3fc69d4e330b0be985ec389e1e",
+    "931eb6a9c9d259c7dc6f19d5641a1de08f5a590e02239e822fa9b71fa5e33a15",
+    "2740e71e52c15da448a5c3aab8c01bfc699f05dc8fd167ac0c92db83c2b0a54e",
+    "46f483a9a97a97b4846409a409cb2d6542de71ca46f5e0dbd79d4ad007ee943b",
+    "cf82c33e7977b86cd0ad63865eb7c0a6d8e529e9e40465404221e4670d7f99af",
+    "31a45d0e46931de6ad77bfc59f9d1efba3f76e72fa24ef3621beedb89922985e",
+    "b5ba37d5ab95b4a09113569ee57b7045be4ba82cd156ec78cd5e1474379ec45b",
+    "9e7c1bd8782b0111ee2bd6af5290698d232525f82335482920e33060622f01df",
+    "fc10cf34c6441bc7c39698e2b4227d0151f5c8ad7e8baae5d2eaff3857f5e3b8",
+    "6dde3945fd5487896e0803ee3b3c294ee3a82cb7d88db11598f9d5d6604888b6",
+    "7b92ee85273a29ec280793c0aa8434d970733920e21ac2d4a54ad5f76c6e9b7d",
+    "88d3e1c5f876d8fef0edfe0ac1c186a411ae1aa713bcb832210dbec8669fc0ad"
   ],
   "daily_counts": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "counts": {
-      "iran_script_adapt": 8,
-      "islamic_script_adapt": 3,
+      "iran_script_adapt": 0,
+      "islamic_script_adapt": 0,
       "world_script_adapt": 1
     },
     "iran_mediums": {
-      "tv": 2,
-      "cinema": 3,
-      "vod": 2,
+      "tv": 0,
+      "cinema": 0,
+      "vod": 0,
       "other": 0
     }
   }
