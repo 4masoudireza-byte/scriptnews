@@ -59,7 +59,9 @@
     "beaf88c23f8c69e9e3c5fe9a2503b830dc8488c4601797091deeed6ad20656d0",
     "a970e15e6e8b15c4d2e8b03b2d82b8e3d2c8b00ec0266625a4100342efae0fea",
     "419ead323e10017622c459a51107f98481b93ea8de0d405d6f26baa204a3d9a2",
-    "bdd810c1e09138cab20a67f8ada86c15aa3edc9dc5f3caa8622f1a10f302acfa"
+    "bdd810c1e09138cab20a67f8ada86c15aa3edc9dc5f3caa8622f1a10f302acfa",
+    "278b48666a1962fc01a32bbda27c079e38cce92cf8c6efa50e5c7395d72f1290",
+    "d794d0e4e9c9e6c3959d1ffa7a9ed1640d188e43e63a0e416eecd49597b67c89"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -115,7 +117,8 @@
     "«قصه شیرین»؛ سفر سینمایی از رودکی تا حافظ با همکاری ایران و تاجیکستان",
     "When an '80s Horror Icon Celebrated a Bloody and Queer Christmas",
     "ساخت «نسخه آزمایشی» حین جنگ؛ مونا فرجاد از ربات شدنش گفت",
-    "‘Hepta 2: The Last Debate’ arrives on MBC Shahid"
+    "‘Hepta 2: The Last Debate’ arrives on MBC Shahid",
+    "انیمیشن سینمایی سفینه نجات چگونه ساخته شد؟"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -309,18 +312,25 @@
     "6dde3945fd5487896e0803ee3b3c294ee3a82cb7d88db11598f9d5d6604888b6",
     "7b92ee85273a29ec280793c0aa8434d970733920e21ac2d4a54ad5f76c6e9b7d",
     "88d3e1c5f876d8fef0edfe0ac1c186a411ae1aa713bcb832210dbec8669fc0ad",
-    "5a7cf9d0b982b0d85aa6795c90516354c2431b3b21e015b250cd1d2a9ab032f8"
+    "5a7cf9d0b982b0d85aa6795c90516354c2431b3b21e015b250cd1d2a9ab032f8",
+    "4a47cd79c0b5689ad2c19b35bc9345dd0ac452372c9d2b5af8ea196783a1d86c",
+    "e4175085fd3b8c8488deac258b284bdc5ca1dc475c026f5e8b1d5a84c4f5293a",
+    "fa8cc37a91c2ed6fad285f39ded484a3a56cc35dd5a5ee661437adbce7b4a905",
+    "0ea9f0e367514f757ded30ee5fb16f229ff0a58fa97c52cecb12ac7194d944b8",
+    "617a3abc2cd2b6e98e9d745f31bbffb37291cdb83ff56dcfc05aad3d6b3cdc5e",
+    "adef2dc16db8fbf124db2866099d7bee49515047dd4f754d151695a47d940564",
+    "a42d3f5e52fbb91b0bc1fa444b362604fce20e910bd82ddf63136abeb2b6b580"
   ],
   "daily_counts": {
     "date": "2026-12-28",
     "counts": {
-      "iran_script_adapt": 1,
+      "iran_script_adapt": 2,
       "islamic_script_adapt": 1,
       "world_script_adapt": 1
     },
     "iran_mediums": {
       "tv": 1,
-      "cinema": 0,
+      "cinema": 1,
       "vod": 0,
       "other": 0
     }
