@@ -62,7 +62,9 @@
     "bdd810c1e09138cab20a67f8ada86c15aa3edc9dc5f3caa8622f1a10f302acfa",
     "278b48666a1962fc01a32bbda27c079e38cce92cf8c6efa50e5c7395d72f1290",
     "d794d0e4e9c9e6c3959d1ffa7a9ed1640d188e43e63a0e416eecd49597b67c89",
-    "ac5565041ea0f07be2bcfda7b80203ff1194e43a041e09cafeb321ed092949b2"
+    "ac5565041ea0f07be2bcfda7b80203ff1194e43a041e09cafeb321ed092949b2",
+    "896d73451aed772777b3b81dc4ed8c5518c2df5beaf6f93a9066816b41836b1c",
+    "38364bd720a30e86ab45a63bb6d2bcc3ddc3d49825495df69616ed0e742a0478"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -120,7 +122,8 @@
     "ساخت «نسخه آزمایشی» حین جنگ؛ مونا فرجاد از ربات شدنش گفت",
     "‘Hepta 2: The Last Debate’ arrives on MBC Shahid",
     "انیمیشن سینمایی سفینه نجات چگونه ساخته شد؟",
-    "از ایده ۹ قلوها تا تولد دوباره یک کارخانه"
+    "از ایده ۹ قلوها تا تولد دوباره یک کارخانه",
+    "«نرموک» از ایتالیا و ترکیه جایزه گرفت"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -329,18 +332,20 @@
     "dea710fbf03ba0ba7c32ca6e62fac88977f0abc384ddde6ae4bed50772ded3f9",
     "06c7051d10a2eec88fa17c0b0cf4cd6b9c23ee46eff5ac5ecf11722641883e83",
     "d32d06c03aa92589cadc436ba51d8fdbd903c323a11692a786bdc625fd1b6257",
-    "08304389b5401712e4bbcc16a66572d77d65484aeffcad7f0c1701989c41a0b2"
+    "08304389b5401712e4bbcc16a66572d77d65484aeffcad7f0c1701989c41a0b2",
+    "4a249179ba8871af62e3f7aaac5d48a96b49575fd1e8aa182b93736953fb66bf",
+    "6a9f5b86f1e6711e8f73e2ad79161a13f557de3053559471692f1576bb2f0c03"
   ],
   "daily_counts": {
     "date": "2026-12-28",
     "counts": {
-      "iran_script_adapt": 3,
+      "iran_script_adapt": 4,
       "islamic_script_adapt": 1,
       "world_script_adapt": 1
     },
     "iran_mediums": {
       "tv": 2,
-      "cinema": 1,
+      "cinema": 2,
       "vod": 0,
       "other": 0
     }
