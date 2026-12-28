@@ -68,7 +68,8 @@
     "b49f7582664abda5dbe82e2741fdc15e1baf5b9668a05ea3252cbdbaa1f89c51",
     "069c12491b9313fea9d861299ffeb4d6745ccd5ccc058e92d8688ba1c4dd7767",
     "7b031a4fc3fb0b2b167d24a270db44f0dd5313230a4635bc95d20565388a385a",
-    "2a2a4f6338ec4db3c0a287f89a72114feeaf7b0267a86b03f87fae6fe3a4fe3e"
+    "2a2a4f6338ec4db3c0a287f89a72114feeaf7b0267a86b03f87fae6fe3a4fe3e",
+    "9afe3d3ec767bbaa6ba6f2a01d5bc15748320bf04751fc897169dd33831b8a98"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -130,7 +131,8 @@
     "«نرموک» از ایتالیا و ترکیه جایزه گرفت",
     "مسلسل واحد ثاني في رمضان 2027.. قصة إبراهيم الحجاج والديون والأبطال والقناة - أقرأ 24",
     "آغاز اردوی سینمایی «شهر تا شهر» از سه‌شنبه",
-    "«شهر تا شهر» از ۸ تا ۱۱ دی برگزار می‌شود"
+    "«شهر تا شهر» از ۸ تا ۱۱ دی برگزار می‌شود",
+    "هاني سلامة طبيب نفسي يقرر الهجرة بعد استحالة بقائه في مصر بمسلسل «تروما» والعرض رمضان 2027 - خبر ابيض"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -370,13 +372,17 @@
     "c4d7a293eea7e53a551364c79c151e0e61c46c6566019c6ae5012ecc4613f8ac",
     "59d6c5f5bc095971d25fbf0811c296595df3f57ab79f69a07d9b0c738b4791ee",
     "95e62869b31e296a26cfd7467d112f8e13c097257e93aef809276183edaf8e1a",
-    "004b9740b4cdef6b0a528ae1d335c4c29a7ba106de92e8df3c81c386b7b14ca6"
+    "004b9740b4cdef6b0a528ae1d335c4c29a7ba106de92e8df3c81c386b7b14ca6",
+    "e15e7b2ffc53b817febde306975caefc2f8244983494cf30fc3e51bc846aef01",
+    "2bba15d96f0b92ad5896101e4be38d03a7446d14a656ed90df781e76502e63b7",
+    "0ebc188b757d859dccd6b9a1d354d6a9c3b945011b6553709f871d1cfc3fc150",
+    "831f79f2f60ea6709ec1753049b840df556e0fc5480a238cf4b7eddf1bf3f61d"
   ],
   "daily_counts": {
     "date": "2026-12-28",
     "counts": {
       "iran_script_adapt": 6,
-      "islamic_script_adapt": 2,
+      "islamic_script_adapt": 3,
       "world_script_adapt": 1
     },
     "iran_mediums": {
