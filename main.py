@@ -142,8 +142,19 @@ def google_news_rss(query: str, hl: str, gl: str, ceid: str, when: str = "7d") -
 RSS_FEEDS = [
     # ==========================================================
     # ۷۰ درصد: فیلم‌نامه و اقتباس در ایران
-    # اولویت ۱: تلویزیون (medium="tv") — فیدهای مستقیم خبرگزاری‌ها + فرهیختگان
+    # اولویت ۱: تلویزیون (medium="tv") — فیدهای مستقیم خبرگزاری‌ها + رها پرس + فرهیختگان
     # ==========================================================
+    {
+        "name": "رها پرس",
+        "url": "https://rahapress.net/",
+        "type": "html_archive",
+        "try_wp_feed": True,
+        "link_pattern": r"rahapress\.net/(?!category/|tag/|author/|page/|about|contact|ads|wp-)[^/?#]{4,}",
+        "category": "iran_script_adapt",
+        "medium": "tv",
+        "priority": 1,
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
     {
         "name": "خبرگزاری ایسنا (فرهنگ و هنر)",
         "url": "https://www.isna.ir/rss/tp/20",
@@ -653,6 +664,18 @@ def entry_medium_priority_score(entry, preferred_medium: str | None) -> int:
 
 
 # --- استخراج مستقیم لیست خبرها از صفحات آرشیو HTML (با کشف خودکار RSS و عیب‌یاب) ---
+def discover_rss_url(raw_html: str, base_url: str) -> str | None:
+    patterns = [
+        r'<link[^>]+type=["\']application/rss\+xml["\'][^>]+href=["\']([^"\']+)["\']',
+        r'<link[^>]+href=["\']([^"\']+)["\'][^>]+type=["\']application/rss\+xml["\']',
+    ]
+    for pattern in patterns:
+        match = re.search(pattern, raw_html, re.IGNORECASE)
+        if match:
+            return urljoin(base_url, html.unescape(match.group(1).strip()))
+    return None
+
+
 def extract_html_archive_entries(raw_html: str, base_url: str, link_pattern: str, source_name: str) -> list[dict]:
     entries: list[dict] = []
     seen_urls: set[str] = set()
@@ -721,14 +744,17 @@ def fetch_feed_entries(feed_info: dict) -> list:
             if not resp.encoding or resp.encoding.lower() == "iso-8859-1":
                 resp.encoding = resp.apparent_encoding or "utf-8"
 
-            # اگر داخل صفحه لینک RSS رسمی بود، اولویت با آن است
-            rss_match = re.search(
-                r'<link[^>]+type=["\']application/rss\+xml["\'][^>]+href=["\']([^"\']+)["\']',
-                resp.text,
-                re.IGNORECASE,
-            )
-            if rss_match:
-                rss_url = urljoin(resp.url or url, html.unescape(rss_match.group(1).strip()))
+            # اگر داخل صفحه لینک RSS رسمی بود یا فید وردپرس داشت، اولویت با آن است
+            rss_candidates: list[str] = []
+            discovered = discover_rss_url(resp.text, resp.url or url)
+            if discovered:
+                rss_candidates.append(discovered)
+            if feed_info.get("try_wp_feed"):
+                wp_feed = urljoin(resp.url or url, "/feed/")
+                if wp_feed not in rss_candidates:
+                    rss_candidates.append(wp_feed)
+
+            for rss_url in rss_candidates:
                 try:
                     rss_resp = safe_get(rss_url, timeout=15)
                     if rss_resp.ok:
