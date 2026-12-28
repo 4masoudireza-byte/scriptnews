@@ -67,7 +67,8 @@
     "38364bd720a30e86ab45a63bb6d2bcc3ddc3d49825495df69616ed0e742a0478",
     "b49f7582664abda5dbe82e2741fdc15e1baf5b9668a05ea3252cbdbaa1f89c51",
     "069c12491b9313fea9d861299ffeb4d6745ccd5ccc058e92d8688ba1c4dd7767",
-    "7b031a4fc3fb0b2b167d24a270db44f0dd5313230a4635bc95d20565388a385a"
+    "7b031a4fc3fb0b2b167d24a270db44f0dd5313230a4635bc95d20565388a385a",
+    "2a2a4f6338ec4db3c0a287f89a72114feeaf7b0267a86b03f87fae6fe3a4fe3e"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -128,7 +129,8 @@
     "از ایده ۹ قلوها تا تولد دوباره یک کارخانه",
     "«نرموک» از ایتالیا و ترکیه جایزه گرفت",
     "مسلسل واحد ثاني في رمضان 2027.. قصة إبراهيم الحجاج والديون والأبطال والقناة - أقرأ 24",
-    "آغاز اردوی سینمایی «شهر تا شهر» از سه‌شنبه"
+    "آغاز اردوی سینمایی «شهر تا شهر» از سه‌شنبه",
+    "«شهر تا شهر» از ۸ تا ۱۱ دی برگزار می‌شود"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -353,18 +355,23 @@
     "80aa11010c694af62c1be13dd7ea57e94701461a3952c324a6e447124f5a8a35",
     "57651854ba4990a2101c5b02aa350d2f5c0af6b98484af72ac58e9c7c9301860",
     "af0644e47f1778afcfec831e6d7921a6cbf6651b1e9aea3c921591e749cbf4b2",
-    "95e221c73b4dd65feda204f629cf633a772d2ada0ae026d396f82ad0b27a850a"
+    "95e221c73b4dd65feda204f629cf633a772d2ada0ae026d396f82ad0b27a850a",
+    "331380f7f4c47f57cbac4ccac7b522e26b194720a12dd9262ca3b1142f49c747",
+    "d179941e11fa779031bcf8cd270f035aa4ab6fdae9bb80567d92e12be181d437",
+    "c545cd93cd5449554e6e623ab8e6c7039e38e6e67674be3e49e890778a0aad25",
+    "388b71996f507ee419472974fa1705396d6edbc4fae5bd0cca0bdaa89331b7b5",
+    "4162bba842c42fd141001b73e9bd754b9ce14277f6e7fcc97639e9a107b40645"
   ],
   "daily_counts": {
     "date": "2026-12-28",
     "counts": {
-      "iran_script_adapt": 5,
+      "iran_script_adapt": 6,
       "islamic_script_adapt": 2,
       "world_script_adapt": 1
     },
     "iran_mediums": {
       "tv": 2,
-      "cinema": 3,
+      "cinema": 4,
       "vod": 0,
       "other": 0
     }
