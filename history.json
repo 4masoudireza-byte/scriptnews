@@ -57,7 +57,8 @@
     "4800e5c1ff1d96340ffdce1815e441cbdaf462cd7b95a9cedfcfb1b26d7e6b16",
     "566fabc17ba6061edaa50542dd5fa155712e93e58eceabc8ac63115cb4cbbf06",
     "beaf88c23f8c69e9e3c5fe9a2503b830dc8488c4601797091deeed6ad20656d0",
-    "a970e15e6e8b15c4d2e8b03b2d82b8e3d2c8b00ec0266625a4100342efae0fea"
+    "a970e15e6e8b15c4d2e8b03b2d82b8e3d2c8b00ec0266625a4100342efae0fea",
+    "419ead323e10017622c459a51107f98481b93ea8de0d405d6f26baa204a3d9a2"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -111,7 +112,8 @@
     "به تصویر کشیدن حال و روز مردم در روز‌های جنگ بدون اغراق دشوار است",
     "«گرداب»؛ قصه عشقی که قربانی یک سوءتفاهم قدیمی شد",
     "«قصه شیرین»؛ سفر سینمایی از رودکی تا حافظ با همکاری ایران و تاجیکستان",
-    "When an '80s Horror Icon Celebrated a Bloody and Queer Christmas"
+    "When an '80s Horror Icon Celebrated a Bloody and Queer Christmas",
+    "ساخت «نسخه آزمایشی» حین جنگ؛ مونا فرجاد از ربات شدنش گفت"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -309,12 +311,12 @@
   "daily_counts": {
     "date": "2026-12-28",
     "counts": {
-      "iran_script_adapt": 0,
+      "iran_script_adapt": 1,
       "islamic_script_adapt": 0,
       "world_script_adapt": 1
     },
     "iran_mediums": {
-      "tv": 0,
+      "tv": 1,
       "cinema": 0,
       "vod": 0,
       "other": 0
