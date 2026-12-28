@@ -7,7 +7,7 @@ import os
 import random
 import re
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from io import BytesIO
 from pathlib import Path
 from urllib.parse import quote, urljoin, urlparse
@@ -49,12 +49,8 @@ IRAN_MEDIUM_TARGETS = {
 }
 IRAN_MEDIUM_PRIORITY = ["tv", "cinema", "vod", "other"]
 
-# حداکثر سن مجاز خبر برای هر دسته (به ساعت)
-MAX_AGE_HOURS = {
-    "iran_script_adapt": 240,     # حداکثر ۱۰ روز
-    "islamic_script_adapt": 240,  # حداکثر ۱۰ روز
-    "world_script_adapt": 168,    # حداکثر ۷ روز
-}
+# قفل سخت‌گیرانه انتشار: فقط اخبار همان روز (به تقویم تهران)
+STRICT_TODAY_ONLY = True
 
 # بازه ساعات مجاز انتشار به وقت تهران (۸ صبح تا ۲۳ شب = ۱۵ ساعت برای پخش یکنواخت ۱۵ خبر)
 ACTIVE_START_HOUR = 8
@@ -92,7 +88,7 @@ CATEGORY_META = {
     },
 }
 
-# کلیدواژه‌های پیش‌فیلتر موضوعی (گسترش‌یافته برای شکار اخبار تلویزیون، فیلم‌نامه و اقتباس)
+# کلیدواژه‌های پیش‌فیلتر موضوعی
 FA_CINEMA_KEYWORDS = [
     "فیلمنامه", "فیلم‌نامه", "فیلمنامه‌نویس", "فیلم‌نامه‌نویس",
     "اقتباس", "مقتبس", "برگرفته از", "نگارش", "نویسنده", "نویسندگان",
@@ -133,8 +129,28 @@ IRAN_MEDIUM_KEYWORDS = {
     ],
 }
 
+# کلمات پرتکرار غیرتمایزبخش برای تشخیص دقیق هم‌موضوعی دو خبر از دو منبع مختلف
+DEDUP_STOPWORDS = {
+    "در", "به", "از", "با", "برای", "که", "را", "این", "آن", "یک", "شد", "شود",
+    "می", "های", "هایش", "است", "بود", "کرد", "کند", "گفت", "تازه", "جدید",
+    "خبر", "گزارش", "فیلم", "سریال", "سینما", "سینمایی", "تلویزیون", "تلویزیونی",
+    "فیلمنامه", "اقتباس", "ایران", "ایرانی", "اثر", "آثار", "ساخت", "پخش", "آغاز",
+    "برگزاری", "برگزار", "معرفی", "تولید", "نگارش", "نویسنده", "کارگردان",
+    "the", "and", "for", "with", "from", "that", "this", "new", "film", "movie",
+    "series", "script", "screenplay", "adaptation", "news",
+}
 
-def google_news_rss(query: str, hl: str, gl: str, ceid: str, when: str = "7d") -> str:
+JALALI_MONTHS = {
+    "فروردین": 1, "اردیبهشت": 2, "خرداد": 3, "تیر": 4, "مرداد": 5, "شهریور": 6,
+    "مهر": 7, "آبان": 8, "آذر": 9, "دی": 10, "بهمن": 11, "اسفند": 12,
+}
+JALALI_MONTH_NAMES = [
+    "", "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
+    "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند",
+]
+
+
+def google_news_rss(query: str, hl: str, gl: str, ceid: str, when: str = "1d") -> str:
     full_query = f"{query} when:{when}" if when else query
     return f"https://news.google.com/rss/search?q={quote(full_query)}&hl={hl}&gl={gl}&ceid={ceid}"
 
@@ -142,8 +158,30 @@ def google_news_rss(query: str, hl: str, gl: str, ceid: str, when: str = "7d") -
 RSS_FEEDS = [
     # ==========================================================
     # ۷۰ درصد: فیلم‌نامه و اقتباس در ایران
-    # اولویت ۱: تلویزیون (medium="tv") — فیدهای مستقیم خبرگزاری‌ها + رها پرس + فرهیختگان
+    # اولویت ۱: تلویزیون (medium="tv")
     # ==========================================================
+    {
+        "name": "کانال صداوسیما آنلاین (@iribonline)",
+        "type": "messenger_channel",
+        "handle": "iribonline",
+        "platforms": ["telegram", "eitaa"],
+        "url": "https://t.me/s/iribonline",
+        "category": "iran_script_adapt",
+        "medium": "tv",
+        "priority": 1,
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
+    {
+        "name": "کانال رها پرس (@RahaPressIr)",
+        "type": "messenger_channel",
+        "handle": "RahaPressIr",
+        "platforms": ["telegram", "eitaa"],
+        "url": "https://t.me/s/RahaPressIr",
+        "category": "iran_script_adapt",
+        "medium": "tv",
+        "priority": 1,
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
     {
         "name": "رها پرس",
         "url": "https://rahapress.net/",
@@ -217,7 +255,7 @@ RSS_FEEDS = [
         "name": "اخبار سیمافیلم و سریال تلویزیونی (گوگل‌نیوز)",
         "url": google_news_rss(
             'سیمافیلم OR "سریال تلویزیونی" OR "مرکز فیلمنامه" OR تله‌فیلم',
-            "fa", "IR", "IR:fa", when="10d",
+            "fa", "IR", "IR:fa", when="1d",
         ),
         "category": "iran_script_adapt",
         "medium": "tv",
@@ -228,7 +266,7 @@ RSS_FEEDS = [
         "name": "اخبار فیلم‌نامه تلویزیون و صداوسیما (گوگل‌نیوز)",
         "url": google_news_rss(
             'تلویزیون OR صداوسیما OR سیما فیلمنامه OR فیلم‌نامه OR اقتباس OR نگارش',
-            "fa", "IR", "IR:fa", when="10d",
+            "fa", "IR", "IR:fa", when="1d",
         ),
         "category": "iran_script_adapt",
         "medium": "tv",
@@ -239,6 +277,28 @@ RSS_FEEDS = [
     # ==========================================================
     # اولویت ۲: سینما و اقتباس ادبی (medium="cinema")
     # ==========================================================
+    {
+        "name": "کانال چارسوی فرهنگ (@charsoofarhang)",
+        "type": "messenger_channel",
+        "handle": "charsoofarhang",
+        "platforms": ["telegram", "eitaa"],
+        "url": "https://t.me/s/charsoofarhang",
+        "category": "iran_script_adapt",
+        "medium": "cinema",
+        "priority": 2,
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
+    {
+        "name": "کانال شیرازه (@shirazeh_ir)",
+        "type": "messenger_channel",
+        "handle": "shirazeh_ir",
+        "platforms": ["telegram", "eitaa"],
+        "url": "https://t.me/s/shirazeh_ir",
+        "category": "iran_script_adapt",
+        "medium": "cinema",
+        "priority": 2,
+        "require_keywords": FA_BOOK_ADAPT_KEYWORDS,
+    },
     {
         "name": "خبرآنلاین (فرهنگ و هنر)",
         "url": "https://www.khabaronline.ir/rss/tp/11",
@@ -283,7 +343,7 @@ RSS_FEEDS = [
         "name": "اخبار فیلم‌نامه و اقتباس ایران (گوگل‌نیوز)",
         "url": google_news_rss(
             'فیلمنامه OR فیلم‌نامه OR فیلمنامه‌نویس OR "اقتباس سینمایی" OR "اقتباس ادبی"',
-            "fa", "IR", "IR:fa", when="7d",
+            "fa", "IR", "IR:fa", when="1d",
         ),
         "category": "iran_script_adapt",
         "medium": "cinema",
@@ -305,7 +365,7 @@ RSS_FEEDS = [
         "name": "اخبار نمایش خانگی و پلتفرم‌ها (گوگل‌نیوز)",
         "url": google_news_rss(
             '"نمایش خانگی" OR فیلیمو OR فیلم‌نت OR نماوا فیلمنامه OR فیلم‌نامه OR اقتباس',
-            "fa", "IR", "IR:fa", when="10d",
+            "fa", "IR", "IR:fa", when="1d",
         ),
         "category": "iran_script_adapt",
         "medium": "vod",
@@ -320,7 +380,7 @@ RSS_FEEDS = [
         "name": "اخبار فیلم کوتاه و انیمیشن ایران (گوگل‌نیوز)",
         "url": google_news_rss(
             '"فیلم کوتاه" OR انیمیشن OR پویانمایی فیلمنامه OR فیلم‌نامه OR اقتباس',
-            "fa", "IR", "IR:fa", when="14d",
+            "fa", "IR", "IR:fa", when="1d",
         ),
         "category": "iran_script_adapt",
         "medium": "other",
@@ -343,7 +403,7 @@ RSS_FEEDS = [
         "name": "رسانه‌های مصر، سوریه، عراق، لبنان و یمن (عربی)",
         "url": google_news_rss(
             'سيناريو مسلسل OR "كاتب سيناريو" OR "مقتبس عن رواية" مصر OR سوريا OR العراق OR لبنان OR اليمن',
-            "ar", "EG", "EG:ar", when="10d",
+            "ar", "EG", "EG:ar", when="1d",
         ),
         "category": "islamic_script_adapt",
         "priority": 1,
@@ -352,7 +412,7 @@ RSS_FEEDS = [
         "name": "اخبار فیلم‌نامه و اقتباس آفریقا (انگلیسی)",
         "url": google_news_rss(
             'screenplay OR screenwriter OR adaptation Africa OR Egyptian OR Moroccan OR Tunisian OR Nollywood film OR series',
-            "en", "US", "US:en", when="10d",
+            "en", "US", "US:en", when="1d",
         ),
         "category": "islamic_script_adapt",
         "priority": 1,
@@ -361,7 +421,7 @@ RSS_FEEDS = [
         "name": "اخبار سینمای افغانستان و تاجیکستان (فارسی)",
         "url": google_news_rss(
             'فیلمنامه OR فیلم‌نامه OR اقتباس OR سریال افغانستان OR تاجیکستان',
-            "fa", "IR", "IR:fa", when="14d",
+            "fa", "IR", "IR:fa", when="1d",
         ),
         "category": "islamic_script_adapt",
         "priority": 1,
@@ -379,7 +439,7 @@ RSS_FEEDS = [
         "name": "رسانه‌های ترکیه (سریال و فیلم‌نامه)",
         "url": google_news_rss(
             'senarist OR "romandan uyarlama" OR "senaryosunu" dizi',
-            "tr", "TR", "TR:tr", when="7d",
+            "tr", "TR", "TR:tr", when="1d",
         ),
         "category": "islamic_script_adapt",
         "priority": 2,
@@ -388,7 +448,7 @@ RSS_FEEDS = [
         "name": "رسانه‌های خلیج فارس",
         "url": google_news_rss(
             'سيناريو السعودية OR الإمارات OR قطر OR "البحر الأحمر السينمائي"',
-            "ar", "AE", "AE:ar", when="10d",
+            "ar", "AE", "AE:ar", when="1d",
         ),
         "category": "islamic_script_adapt",
         "priority": 2,
@@ -432,7 +492,7 @@ RSS_FEEDS = [
         "name": "اخبار اقتباس و فیلم‌نامه جهان (گوگل‌نیوز)",
         "url": google_news_rss(
             '"film adaptation" OR "TV adaptation" OR "spec script" novel OR book',
-            "en", "US", "US:en", when="5d",
+            "en", "US", "US:en", when="1d",
         ),
         "category": "world_script_adapt",
         "priority": 1,
@@ -441,7 +501,7 @@ RSS_FEEDS = [
 
 HISTORY_FILE = Path("history.json")
 MAX_POSTS_PER_RUN = 1
-SIMILARITY_THRESHOLD = 0.65
+SIMILARITY_THRESHOLD = 0.55
 SLEEP_BETWEEN_CALLS = 6
 MODEL_NAME = "gemini-3.5-flash-lite"
 TEHRAN_TZ = timezone(timedelta(hours=3, minutes=30))
@@ -455,8 +515,9 @@ HEADERS = {
 # --- ساختار خروجی هوش مصنوعی ---
 class NewsOutput(BaseModel):
     is_relevant: bool
-    medium: str       # یکی از: تلویزیون، سینما، وی‌او‌دی، سایر
-    format_type: str  # یکی از: سریال، سینمایی، تله‌فیلم، فیلم کوتاه، انیمیشن، مستند اقتباسی، فیلم‌نامه
+    is_duplicate_story: bool  # اگر رویداد/خبر قبلاً از منبع دیگری منتشر شده باشد True
+    medium: str               # یکی از: تلویزیون، سینما، وی‌او‌دی، سایر
+    format_type: str          # یکی از: سریال، سینمایی، تله‌فیلم، فیلم کوتاه، انیمیشن، مستند اقتباسی، فیلم‌نامه
     headline: str
     lead: str
     body: str
@@ -465,6 +526,63 @@ class NewsOutput(BaseModel):
 
 def is_google_news_url(url: str) -> bool:
     return "news.google.com" in (url or "")
+
+
+# --- تبدیل تاریخ میلادی به شمسی برای راستی‌آزمایی اخبار روز ---
+def gregorian_to_jalali(gy: int, gm: int, gd: int) -> tuple[int, int, int]:
+    g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334]
+    if gy > 1600:
+        jy = 979
+        gy -= 1600
+    else:
+        jy = 0
+        gy -= 621
+    gy2 = gy + 1 if gm > 2 else gy
+    days = (
+        (365 * gy)
+        + ((gy2 + 3) // 4)
+        - ((gy2 + 99) // 100)
+        + ((gy2 + 399) // 400)
+        - 80
+        + gd
+        + g_d_m[gm - 1]
+    )
+    jy += 33 * (days // 12053)
+    days %= 12053
+    jy += 4 * (days // 1461)
+    days %= 1461
+    if days > 365:
+        jy += (days - 1) // 365
+        days = (days - 1) % 365
+    if days < 186:
+        jm = 1 + (days // 31)
+        jd = 1 + (days % 31)
+    else:
+        jm = 7 + ((days - 186) // 30)
+        jd = 1 + ((days - 186) % 30)
+    return jy, jm, jd
+
+
+def normalize_digits(text: str) -> str:
+    trans = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
+    return (text or "").translate(trans)
+
+
+def normalize_text_for_dedup(text: str) -> str:
+    s = normalize_digits(text or "").lower()
+    s = s.replace("ي", "ی").replace("ك", "ک").replace("ة", "ه").replace("أ", "ا").replace("إ", "ا").replace("آ", "ا")
+    s = s.replace("\u200c", " ")
+    s = re.sub(r"[^\w\s\u0600-\u06FF]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def extract_significant_tokens(text: str) -> set[str]:
+    norm = normalize_text_for_dedup(text)
+    tokens = set()
+    for tok in norm.split():
+        if len(tok) >= 3 and tok not in DEDUP_STOPWORDS and not tok.isdigit():
+            tokens.add(tok)
+    return tokens
 
 
 # --- درخواست HTTP مقاوم در برابر خطای SSL و کنترل نرخ گوگل‌نیوز ---
@@ -531,6 +649,7 @@ def load_history() -> dict:
             "published_hashes": [],
             "rejected_hashes": [],
             "recent_titles": [],
+            "recent_stories": [],
             "daily_counts": default_daily,
         }
 
@@ -540,6 +659,7 @@ def load_history() -> dict:
     data.setdefault("published_hashes", [])
     data.setdefault("rejected_hashes", [])
     data.setdefault("recent_titles", [])
+    data.setdefault("recent_stories", [])
 
     daily = data.get("daily_counts") or {}
     if daily.get("date") != today:
@@ -558,8 +678,9 @@ def load_history() -> dict:
 
 def save_history(history: dict) -> None:
     history["published_hashes"] = history["published_hashes"][-1000:]
-    history["rejected_hashes"] = history["rejected_hashes"][-1500:]
-    history["recent_titles"] = history["recent_titles"][-200:]
+    history["rejected_hashes"] = history["rejected_hashes"][-2000:]
+    history["recent_titles"] = history["recent_titles"][-250:]
+    history["recent_stories"] = history["recent_stories"][-80:]
     with HISTORY_FILE.open("w", encoding="utf-8") as f:
         json.dump(history, f, ensure_ascii=False, indent=2)
 
@@ -568,17 +689,50 @@ def get_hash(value: str) -> str:
     return hashlib.sha256(value.strip().encode("utf-8")).hexdigest()
 
 
-def is_duplicate(url: str, title: str, category: str, history: dict) -> bool:
+def is_similar_to_recent_stories(candidate_title: str, candidate_text: str, history: dict) -> bool:
+    """بررسی شباهت متنی و هم‌پوشانی کلیدواژه‌ها با خبرهای منتشرشده اخیر (حتی از منابع متفاوت)."""
+    norm_title = normalize_text_for_dedup(candidate_title)
+    cand_tokens = extract_significant_tokens(f"{candidate_title} {candidate_text[:300]}")
+
+    for prev_title in history.get("recent_titles", []):
+        norm_prev = normalize_text_for_dedup(prev_title)
+        if not norm_prev:
+            continue
+        if difflib.SequenceMatcher(None, norm_title, norm_prev).ratio() >= SIMILARITY_THRESHOLD:
+            return True
+        prev_tokens = extract_significant_tokens(prev_title)
+        if len(cand_tokens) >= 3 and len(prev_tokens) >= 3:
+            shared = cand_tokens & prev_tokens
+            overlap = len(shared) / min(len(cand_tokens), len(prev_tokens))
+            if len(shared) >= 3 and overlap >= 0.55:
+                return True
+
+    for story in history.get("recent_stories", []):
+        prev_headline = story.get("headline", "")
+        prev_lead = story.get("lead", "")
+        prev_raw = story.get("raw_title", "")
+
+        for ref_title in (prev_headline, prev_raw):
+            norm_ref = normalize_text_for_dedup(ref_title)
+            if norm_ref and difflib.SequenceMatcher(None, norm_title, norm_ref).ratio() >= SIMILARITY_THRESHOLD:
+                return True
+
+        story_tokens = extract_significant_tokens(f"{prev_headline} {prev_lead} {prev_raw}")
+        if len(cand_tokens) >= 3 and len(story_tokens) >= 3:
+            shared = cand_tokens & story_tokens
+            overlap = len(shared) / min(len(cand_tokens), len(story_tokens))
+            if len(shared) >= 4 or (len(shared) >= 3 and overlap >= 0.50):
+                return True
+
+    return False
+
+
+def is_duplicate(url: str, title: str, summary: str, category: str, history: dict) -> bool:
     if get_hash(url) in history["published_hashes"]:
         return True
     if get_hash(f"{category}:{url}") in history["rejected_hashes"]:
         return True
-
-    clean_title = title.strip()
-    for prev_title in history["recent_titles"]:
-        if difflib.SequenceMatcher(None, clean_title, prev_title).ratio() >= SIMILARITY_THRESHOLD:
-            return True
-    return False
+    return is_similar_to_recent_stories(title, clean_html_text(summary), history)
 
 
 def normalize_medium_key(medium_text: str) -> str:
@@ -592,8 +746,9 @@ def normalize_medium_key(medium_text: str) -> str:
     return "other"
 
 
-# --- بررسی تاریخ، تازگی، پیش‌فیلتر و اولویت‌بندی منابع ---
+# --- بررسی سخت‌گیرانه تاریخ انتشار (فقط اخبار همان روز به تقویم تهران) ---
 def get_entry_datetime(entry) -> datetime | None:
+    # اولویت با published_parsed تا صرف ویرایش یک خبر قدیمی باعث تازه به نظر رسیدنش نشود
     parsed = entry.get("published_parsed") or entry.get("updated_parsed")
     if not parsed:
         return None
@@ -603,12 +758,98 @@ def get_entry_datetime(entry) -> datetime | None:
         return None
 
 
-def is_fresh_entry(entry, category: str) -> bool:
-    entry_dt = get_entry_datetime(entry)
-    if not entry_dt:
-        return True
-    age_hours = (datetime.now(timezone.utc) - entry_dt).total_seconds() / 3600
-    return age_hours <= MAX_AGE_HOURS[category]
+def is_published_today_tehran(dt_utc: datetime, tehran_now: datetime) -> bool:
+    dt_tehran = dt_utc.astimezone(TEHRAN_TZ)
+    if STRICT_TODAY_ONLY:
+        return dt_tehran.date() == tehran_now.date()
+    return (tehran_now - dt_tehran).total_seconds() <= 24 * 3600
+
+
+def parse_iso_datetime(raw_val: str) -> datetime | None:
+    val = normalize_digits((raw_val or "").strip())
+    if not val:
+        return None
+    # استخراج الگوی YYYY-MM-DD با یا بدون ساعت
+    m = re.search(
+        r"(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[T\s](\d{1,2}):(\d{2})(?::(\d{2}))?(Z|[+-]\d{2}:?\d{2})?)?",
+        val,
+    )
+    if not m:
+        return None
+    try:
+        year, month, day = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if year < 2000 or year > 2100:
+            return None
+        hour = int(m.group(4)) if m.group(4) else 12
+        minute = int(m.group(5)) if m.group(5) else 0
+        second = int(m.group(6)) if m.group(6) else 0
+        tz_str = m.group(7)
+        if tz_str == "Z":
+            tzinfo = timezone.utc
+        elif tz_str:
+            tz_clean = tz_str.replace(":", "")
+            sign = 1 if tz_clean[0] == "+" else -1
+            tz_h = int(tz_clean[1:3])
+            tz_m = int(tz_clean[3:5]) if len(tz_clean) >= 5 else 0
+            tzinfo = timezone(timedelta(hours=sign * tz_h, minutes=sign * tz_m))
+        else:
+            tzinfo = TEHRAN_TZ
+        return datetime(year, month, day, hour, minute, second, tzinfo=tzinfo).astimezone(timezone.utc)
+    except Exception:
+        return None
+
+
+def extract_html_publish_status(raw_html: str, tehran_now: datetime) -> bool | None:
+    """
+    بررسی تاریخ واقعی انتشار داخل HTML صفحه خبر.
+    خروجی:
+      True  -> قطعاً متعلق به امروز است
+      False -> قطعاً متعلق به روز/هفته‌های قبل است
+      None  -> تاریخ مشخصی در HTML یافت نشد
+    """
+    if not raw_html:
+        return None
+
+    meta_patterns = [
+        r'<meta[^>]+property=["\']article:published_time["\'][^>]+content=["\']([^"\']+)["\']',
+        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']article:published_time["\']',
+        r'<meta[^>]+name=["\'](?:pubdate|publish_date|publish-date|DC\.date\.issued)["\'][^>]+content=["\']([^"\']+)["\']',
+        r'<meta[^>]+itemprop=["\']datePublished["\'][^>]+content=["\']([^"\']+)["\']',
+        r'"datePublished"\s*:\s*"([^"]+)"',
+        r'<time\b[^>]*datetime=["\']([^"\']+)["\']',
+    ]
+    for pattern in meta_patterns:
+        match = re.search(pattern, raw_html, re.IGNORECASE)
+        if match:
+            dt_utc = parse_iso_datetime(html.unescape(match.group(1)))
+            if dt_utc:
+                return is_published_today_tehran(dt_utc, tehran_now)
+
+    # پشتیبان تاریخ شمسی درون تگ‌های تاریخ صفحه (برای سایت‌های فارسی بدون متاتگ میلادی)
+    jy_now, jm_now, jd_now = gregorian_to_jalali(tehran_now.year, tehran_now.month, tehran_now.day)
+    date_snippets = re.findall(
+        r'<(?:time|span|div|p)\b[^>]*(?:date|time|publish|meta)[^>]*>(.*?)</(?:time|span|div|p)>',
+        raw_html,
+        re.IGNORECASE | re.DOTALL,
+    )
+    for snippet in date_snippets[:10]:
+        clean = normalize_digits(clean_html_text(snippet))
+        # حالت عددی: 1405/10/07 یا 1405-10-7
+        m_num = re.search(r"(14\d{2})[/\-](\d{1,2})[/\-](\d{1,2})", clean)
+        if m_num:
+            return (int(m_num.group(1)), int(m_num.group(2)), int(m_num.group(3))) == (jy_now, jm_now, jd_now)
+        # حالت حروفی: 7 دی 1405
+        m_txt = re.search(
+            r"(\d{1,2})\s+(فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان|آذر|دی|بهمن|اسفند)\s+(14\d{2})",
+            clean,
+        )
+        if m_txt:
+            d_val = int(m_txt.group(1))
+            m_val = JALALI_MONTHS[m_txt.group(2)]
+            y_val = int(m_txt.group(3))
+            return (y_val, m_val, d_val) == (jy_now, jm_now, jd_now)
+
+    return None
 
 
 def passes_keyword_prefilter(title: str, summary: str, keywords: list[str] | None) -> bool:
@@ -619,9 +860,9 @@ def passes_keyword_prefilter(title: str, summary: str, keywords: list[str] | Non
 
 
 def sort_direct_first(group: list[dict]) -> list[dict]:
-    """قرار دادن فیدهای مستقیم و آرشیو HTML پیش از فیدهای گوگل‌نیوز برای کاهش فشار 429."""
-    direct = [f for f in group if not is_google_news_url(f["url"])]
-    gnews = [f for f in group if is_google_news_url(f["url"])]
+    """قرار دادن کانال‌ها، فیدهای مستقیم و آرشیوها پیش از فیدهای گوگل‌نیوز برای کاهش فشار 429."""
+    direct = [f for f in group if not is_google_news_url(f.get("url", ""))]
+    gnews = [f for f in group if is_google_news_url(f.get("url", ""))]
     random.shuffle(direct)
     random.shuffle(gnews)
     return direct + gnews
@@ -661,6 +902,127 @@ def entry_medium_priority_score(entry, preferred_medium: str | None) -> int:
     if any(kw in haystack for kw in IRAN_MEDIUM_KEYWORDS["tv"]):
         return 1
     return 0
+
+
+# --- استخراج پست‌های کانال عمومی تلگرام (t.me/s) و ایتا (eitaa.com) ---
+def extract_balanced_div(html_chunk: str, class_keyword: str) -> str:
+    m = re.search(
+        rf'<div\b[^>]*class=["\'][^"\']*{re.escape(class_keyword)}[^"\']*["\'][^>]*>',
+        html_chunk,
+        re.IGNORECASE,
+    )
+    if not m:
+        return ""
+    start = m.end()
+    depth = 1
+    for tag_m in re.finditer(r"<(/?)div\b[^>]*>", html_chunk[start:], re.IGNORECASE):
+        if tag_m.group(1) == "/":
+            depth -= 1
+            if depth == 0:
+                return html_chunk[start : start + tag_m.start()]
+        else:
+            depth += 1
+    return ""
+
+
+def parse_channel_messages(raw_html: str, base_url: str, source_name: str, platform: str) -> list[dict]:
+    entries: list[dict] = []
+    matches = list(re.finditer(r'data-post=["\']([^"\']+/\d+)["\']', raw_html, re.IGNORECASE))
+    if not matches:
+        return entries
+
+    for idx, match in enumerate(matches):
+        post_id = match.group(1).strip()
+        block_start = match.start()
+        block_end = matches[idx + 1].start() if idx + 1 < len(matches) else len(raw_html)
+        block = raw_html[block_start:block_end]
+
+        text_html = extract_balanced_div(block, "widget_message_text")
+        if not text_html:
+            continue
+
+        text_with_nl = re.sub(r"<br\s*/?>|</p>", "\n", text_html, flags=re.IGNORECASE)
+        text_with_nl = re.sub(r"<[^>]+>", " ", text_with_nl)
+        text_with_nl = html.unescape(text_with_nl)
+        lines = [re.sub(r"\s+", " ", ln).strip() for ln in text_with_nl.splitlines()]
+        lines = [ln for ln in lines if ln]
+        full_text = "\n".join(lines).strip()
+        if len(full_text) < 50:
+            continue
+
+        title_candidates = [ln for ln in lines if not ln.startswith(("#", "@", "http"))]
+        title = (title_candidates[0] if title_candidates else lines[0])[:160]
+
+        post_url = f"https://t.me/{post_id}" if platform == "telegram" else f"https://eitaa.com/{post_id}"
+
+        published_parsed = None
+        dt_match = re.search(r'<time\b[^>]*datetime=["\']([^"\']+)["\']', block, re.IGNORECASE)
+        if dt_match:
+            try:
+                dt_obj = datetime.fromisoformat(dt_match.group(1).strip().replace("Z", "+00:00"))
+                if dt_obj.tzinfo is None:
+                    dt_obj = dt_obj.replace(tzinfo=timezone.utc)
+                published_parsed = dt_obj.astimezone(timezone.utc).utctimetuple()
+            except Exception:
+                published_parsed = None
+
+        media_content: list[dict] = []
+        photo_match = re.search(
+            r'widget_message_photo_wrap[^>]*style=["\'][^"\']*background-image\s*:\s*url\((["\']?)([^)"\']+)\1\)',
+            block,
+            re.IGNORECASE,
+        )
+        if photo_match:
+            img_url = urljoin(base_url, html.unescape(photo_match.group(2).strip()))
+            if is_valid_image_url(img_url):
+                media_content.append({"url": img_url})
+        else:
+            for img_m in re.finditer(r'<img\b([^>]*?)src=["\']([^"\']+)["\']([^>]*)>', block, re.IGNORECASE):
+                tag_attrs = f"{img_m.group(1)} {img_m.group(3)}".lower()
+                if any(skip in tag_attrs for skip in ("emoji", "sticker", "avatar", "user_photo")):
+                    continue
+                img_url = urljoin(base_url, html.unescape(img_m.group(2).strip()))
+                if is_valid_image_url(img_url):
+                    media_content.append({"url": img_url})
+                    break
+
+        entry_obj = {
+            "link": post_url,
+            "title": title,
+            "summary": full_text[:3500],
+            "source": {"title": source_name},
+            "media_content": media_content,
+        }
+        if published_parsed:
+            entry_obj["published_parsed"] = published_parsed
+        entries.append(entry_obj)
+
+    entries.reverse()
+    return entries
+
+
+def fetch_channel_entries(feed_info: dict) -> list:
+    source_name = feed_info["name"]
+    handle = feed_info["handle"].lstrip("@").strip()
+    platforms = feed_info.get("platforms") or ["telegram", "eitaa"]
+
+    for platform in platforms:
+        url = f"https://t.me/s/{handle}" if platform == "telegram" else f"https://eitaa.com/{handle}"
+        try:
+            resp = safe_get(url, timeout=18)
+            if not resp.ok:
+                print(f"کانال {source_name} روی {platform} در دسترس نبود (کد {resp.status_code}).")
+                continue
+            if not resp.encoding or resp.encoding.lower() == "iso-8859-1":
+                resp.encoding = resp.apparent_encoding or "utf-8"
+            entries = parse_channel_messages(resp.text, resp.url or url, source_name, platform)
+            print(f"کانال {source_name} ({platform}): {len(entries)} پست دریافت شد.")
+            if entries:
+                return entries
+        except Exception as exc:
+            print(f"خطا در خواندن کانال {source_name} روی {platform}: {exc}")
+
+    return []
 
 
 # --- استخراج مستقیم لیست خبرها از صفحات آرشیو HTML (با کشف خودکار RSS و عیب‌یاب) ---
@@ -722,13 +1084,16 @@ def extract_html_archive_entries(raw_html: str, base_url: str, link_pattern: str
     return entries
 
 
-# --- خواندن فید (RSS یا صفحه آرشیو HTML) با مدار قطع‌کن 429 گوگل‌نیوز ---
+# --- خواندن فید (RSS، کانال پیام‌رسان یا آرشیو HTML) با مدار قطع‌کن 429 گوگل‌نیوز ---
 def fetch_feed_entries(feed_info: dict) -> list:
     global GOOGLE_NEWS_BLOCKED
     source_name = feed_info["name"]
     feed_type = feed_info.get("type", "rss")
-    url = feed_info["url"]
 
+    if feed_type == "messenger_channel":
+        return fetch_channel_entries(feed_info)
+
+    url = feed_info.get("url", "")
     if is_google_news_url(url) and GOOGLE_NEWS_BLOCKED:
         return []
 
@@ -744,7 +1109,6 @@ def fetch_feed_entries(feed_info: dict) -> list:
             if not resp.encoding or resp.encoding.lower() == "iso-8859-1":
                 resp.encoding = resp.apparent_encoding or "utf-8"
 
-            # اگر داخل صفحه لینک RSS رسمی بود یا فید وردپرس داشت، اولویت با آن است
             rss_candidates: list[str] = []
             discovered = discover_rss_url(resp.text, resp.url or url)
             if discovered:
@@ -788,7 +1152,7 @@ def fetch_feed_entries(feed_info: dict) -> list:
 
     fallback_domain = feed_info.get("fallback_domain")
     if fallback_domain and not GOOGLE_NEWS_BLOCKED:
-        when = feed_info.get("fallback_when", "14d")
+        when = feed_info.get("fallback_when", "1d")
         query = feed_info.get("fallback_query") or f"site:{fallback_domain}"
         fallback_url = google_news_rss(query, "fa", "IR", "IR:fa", when=when)
         print(f"تلاش از مسیر جایگزین گوگل‌نیوز برای {source_name} ({fallback_domain})...")
@@ -818,8 +1182,9 @@ def fetch_article_data(url: str, fallback_summary: str) -> tuple[str, str, str]:
     clean_fallback = clean_html_text(fallback_summary)
     real_url = resolve_article_url(url)
 
-    if is_google_news_url(real_url):
-        return clean_fallback, "", real_url
+    # پست‌های کانال‌های تلگرام/ایتا متن کاملشان قبلاً استخراج شده است
+    if is_google_news_url(real_url) or any(host in real_url for host in ("t.me/", "eitaa.com/")):
+        return clean_fallback[:3500], "", real_url
 
     try:
         resp = safe_get(real_url, timeout=15)
@@ -932,22 +1297,58 @@ def download_image(image_url: str, article_url: str) -> tuple[bytes, str] | None
         return None
 
 
-# --- فیلتر سخت‌گیرانه، ترجمه و بازنویسی با Gemini API ---
+# --- فیلتر سخت‌گیرانه، ضدتکرار معنایی بین منابع و بازنویسی با Gemini API ---
+def format_recent_stories_for_prompt(history: dict) -> str:
+    stories = history.get("recent_stories", [])[-35:]
+    if not stories:
+        # پشتیبان برای تاریخچه‌های قدیمی که هنوز recent_stories ندارند
+        titles = history.get("recent_titles", [])[-25:]
+        if not titles:
+            return "هنوز خبری منتشر نشده است."
+        return "\n".join(f"- {t}" for t in titles)
+
+    lines = []
+    for st in stories:
+        headline = st.get("headline") or st.get("raw_title") or ""
+        lead = st.get("lead") or ""
+        if headline:
+            lines.append(f"- {headline} ({lead[:110]})" if lead else f"- {headline}")
+    return "\n".join(lines) if lines else "هنوز خبری منتشر نشده است."
+
+
 def rewrite_with_gemini(
-    client: genai.Client, title: str, content: str, source_name: str, category: str
+    client: genai.Client,
+    title: str,
+    content: str,
+    source_name: str,
+    category: str,
+    tehran_now: datetime,
+    history: dict,
 ) -> NewsOutput | None:
     geo_rule = CATEGORY_META[category]["geo_rule"]
+    jy, jm, jd = gregorian_to_jalali(tehran_now.year, tehran_now.month, tehran_now.day)
+    today_label = f"{jd} {JALALI_MONTH_NAMES[jm]} {jy} (معادل {tehran_now.strftime('%Y-%m-%d')})"
+    recent_block = format_recent_stories_for_prompt(history)
+
     prompt = f"""
 شما سردبیر یک رسانه کاملاً تخصصی فارسی‌زبان با محوریت انحصاری «فیلم‌نامه و اقتباس» هستید.
+تاریخ امروز: {today_label}
+
 مطلب زیر را از منبع «{source_name}» با دقت بسیار بالا ارزیابی کنید.
 
 شروط الزامی پذیرش (اگر حتی یک شرط برقرار نبود، حتماً is_relevant را false بگذارید):
-1. محوریت موضوع: مطلب باید مستقیماً درباره «فیلم‌نامه» (نگارش، بازنویسی، ساختار دراماتیک، اتاق نویسندگان، فروش یا فراخوان فیلم‌نامه، جایزه فیلم‌نامه، گفت‌وگوی تخصصی فیلم‌نامه‌نویس) یا «اقتباس» (تبدیل کتاب، رمان، داستان کوتاه، نمایشنامه، کمیک/وب‌تون یا روایت واقعی/مستند به اثر نمایشی) باشد.
+1. ضدتکرار معنایی میان منابع مختلف (بسیار مهم):
+   فهرست خبرهایی که اخیراً در کانال منتشر شده این است:
+{recent_block}
+   - اگر مطلب فعلی (حتی از یک رسانه یا زبان کاملاً متفاوت و با تیتر متفاوت) درباره همان رویداد، همان دوره یا کارگاه فیلم‌نامه‌نویسی، همان فراخوان، همان سریال/فیلم یا همان مصاحبه‌ای است که در فهرست بالا آمده، حتماً `is_duplicate_story` را `true` و `is_relevant` را `false` بگذار.
+2. به‌روز بودن خبر (فقط خبر امروز):
+   - اگر در متن خبر مشخص است که این خبر، فراخوان، مهلت ثبت‌نام یا دوره آموزشی مربوط به روزها یا هفته‌های گذشته است و امروز اتفاق نیفتاده، حتماً `is_relevant` را `false` بگذار.
+3. محوریت موضوع: مطلب باید مستقیماً درباره «فیلم‌نامه» (نگارش، بازنویسی، ساختار دراماتیک، اتاق نویسندگان، فروش یا فراخوان فیلم‌نامه، جایزه فیلم‌نامه، گفت‌وگوی تخصصی فیلم‌نامه‌نویس) یا «اقتباس» (تبدیل کتاب، رمان، داستان کوتاه، نمایشنامه، کمیک/وب‌تون یا روایت واقعی/مستند به اثر نمایشی) باشد.
    - اخبار عمومی سینما یا کتاب (صرفاً رونمایی کتاب بدون بحث اقتباس، انتخاب بازیگر، اکران، فروش گیشه، تیزر، حواشی شخصی، جایزه غیرمرتبط با فیلم‌نامه، تجهیزات دوربین/نور، تبلیغات و رپورتاژ) را قطعاً رد کن و هرگز به اجبار یک خبر غیرمرتبط را در تیتر به فیلم‌نامه ربط نده.
-2. قالب‌های مجاز (فقط آثار داستانی):
+4. قالب‌های مجاز (فقط آثار داستانی):
    - سریال، تله‌فیلم، فیلم سینمایی، فیلم کوتاه و انیمیشن (پویانمایی).
-   - قانون مستند: اخبار معمولی فیلم مستند را رد کن! خبر مربوط به «مستند» فقط و فقط زمانی مجاز است که مستقیماً به حوزه «اقتباس» مرتبط باشد (مثل اقتباس یک اثر داستانی از مستند، یا تبدیل کتاب/داستان به مستند اقتباسی).
-3. مرز جغرافیایی این دسته:
+   - قانون مستند: اخبار معمولی فیلم مستند را رد کن! خبر مربوط به «مستند» فقط و فقط زمانی مجاز است که مستقیماً به حوزه «اقتباس» مرتبط باشد.
+5. مرز جغرافیایی این دسته:
    - {geo_rule}
 
 قوانین نگارش فارسی (مناسب برای کپشن عکس کانال):
@@ -972,7 +1373,7 @@ def rewrite_with_gemini(
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
                     response_schema=NewsOutput,
-                    temperature=0.3,
+                    temperature=0.25,
                 ),
             )
             return NewsOutput.model_validate_json(response.text)
@@ -1163,9 +1564,10 @@ def main() -> None:
     iran_mediums = history["daily_counts"]["iran_mediums"]
     total_published_today = sum(daily_counts.values())
     allowed_so_far = get_allowed_posts_so_far(tehran_now)
+    jy, jm, jd = gregorian_to_jalali(tehran_now.year, tehran_now.month, tehran_now.day)
 
     print(
-        f"زمان تهران: {tehran_now.strftime('%Y-%m-%d %H:%M')} | "
+        f"زمان تهران: {tehran_now.strftime('%Y-%m-%d %H:%M')} ({jy}/{jm:02d}/{jd:02d}) | "
         f"سهمیه امروز: {daily_counts} | تفکیک ایران: {iran_mediums} | "
         f"سقف مجاز تا این ساعت: {allowed_so_far}"
     )
@@ -1221,7 +1623,7 @@ def main() -> None:
                 reverse=True,
             )
 
-            scan_limit = 40 if feed_info.get("require_keywords") else 12
+            scan_limit = 40 if feed_info.get("require_keywords") else 15
             skipped_old = 0
             skipped_kw = 0
             skipped_dup = 0
@@ -1233,10 +1635,6 @@ def main() -> None:
                 if daily_counts.get(cat, 0) >= DAILY_QUOTAS[cat]:
                     break
 
-                if not is_fresh_entry(entry, cat):
-                    skipped_old += 1
-                    continue
-
                 url = entry.get("link", "").strip()
                 title = entry.get("title", "").strip()
                 summary = entry.get("summary", "").strip()
@@ -1245,28 +1643,78 @@ def main() -> None:
                 if not url or not title:
                     continue
 
+                # لایه ۱ بررسی تاریخ: اگر فید تاریخ دارد، حتماً باید متعلق به امروز (تهران) باشد
+                feed_dt = get_entry_datetime(entry)
+                if feed_dt is not None and not is_published_today_tehran(feed_dt, tehran_now):
+                    skipped_old += 1
+                    continue
+
                 if not passes_keyword_prefilter(title, summary, feed_info.get("require_keywords")):
                     skipped_kw += 1
                     continue
 
-                if is_duplicate(url, title, cat, history):
+                if is_duplicate(url, title, summary, cat, history):
                     skipped_dup += 1
+                    continue
+
+                # دریافت صفحه خبر و راستی‌آزمایی تاریخ واقعی انتشار داخل HTML
+                full_text, raw_html, real_url = fetch_article_data(url, summary)
+                if real_url != url and is_duplicate(real_url, title, full_text, cat, history):
+                    skipped_dup += 1
+                    continue
+
+                html_today_status = extract_html_publish_status(raw_html, tehran_now)
+                if html_today_status is False:
+                    print(f"[{cat}] رد شد (تاریخ واقعی صفحه خبر مربوط به امروز نیست): {title}")
+                    history["rejected_hashes"].append(get_hash(f"{cat}:{url}"))
+                    save_history(history)
+                    skipped_old += 1
+                    continue
+
+                # اگر نه فید تاریخ داشته و نه داخل HTML تاریخ امروز پیدا شده، خبر را رد کن
+                if feed_dt is None and html_today_status is not True:
+                    print(f"[{cat}] رد شد (تاریخ انتشار امروز قابل احراز نیست): {title}")
+                    skipped_old += 1
                     continue
 
                 checked_ai += 1
                 print(f"[{cat}] در حال بررسی تخصصی: {title} ({entry_source})")
-                full_text, raw_html, real_url = fetch_article_data(url, summary)
                 ai_calls_this_run += 1
-                rewritten = rewrite_with_gemini(client, title, full_text, entry_source, cat)
+                rewritten = rewrite_with_gemini(
+                    client, title, full_text, entry_source, cat, tehran_now, history
+                )
 
                 if not rewritten:
                     time.sleep(SLEEP_BETWEEN_CALLS)
                     continue
 
-                if not rewritten.is_relevant:
-                    print(f"[{cat}] رد شد (خارج از معیار فیلم‌نامه/اقتباس یا قالب مجاز): {title}")
+                if rewritten.is_duplicate_story:
+                    print(f"[{cat}] رد شد (خبر تکراری از منبع دیگر): {title}")
                     history["rejected_hashes"].append(get_hash(f"{cat}:{url}"))
+                    if real_url != url:
+                        history["rejected_hashes"].append(get_hash(f"{cat}:{real_url}"))
                     save_history(history)
+                    skipped_dup += 1
+                    time.sleep(SLEEP_BETWEEN_CALLS)
+                    continue
+
+                if not rewritten.is_relevant:
+                    print(f"[{cat}] رد شد (خارج از معیار فیلم‌نامه/اقتباس یا خبر قدیمی): {title}")
+                    history["rejected_hashes"].append(get_hash(f"{cat}:{url}"))
+                    if real_url != url:
+                        history["rejected_hashes"].append(get_hash(f"{cat}:{real_url}"))
+                    save_history(history)
+                    time.sleep(SLEEP_BETWEEN_CALLS)
+                    continue
+
+                # لایه ۳ ضدتکرار: بررسی تیتر و لید بازنویسی‌شده با تاریخچه پیش از انتشار
+                if is_similar_to_recent_stories(rewritten.headline, rewritten.lead, history):
+                    print(f"[{cat}] رد شد (شباهت بالای خروجی بازنویسی‌شده با خبر اخیر): {rewritten.headline}")
+                    history["rejected_hashes"].append(get_hash(f"{cat}:{url}"))
+                    if real_url != url:
+                        history["rejected_hashes"].append(get_hash(f"{cat}:{real_url}"))
+                    save_history(history)
+                    skipped_dup += 1
                     time.sleep(SLEEP_BETWEEN_CALLS)
                     continue
 
@@ -1288,6 +1736,12 @@ def main() -> None:
                     if real_url != url:
                         history["published_hashes"].append(get_hash(real_url))
                     history["recent_titles"].append(title)
+                    history["recent_stories"].append({
+                        "date": tehran_now.strftime("%Y-%m-%d"),
+                        "headline": rewritten.headline,
+                        "lead": rewritten.lead,
+                        "raw_title": title,
+                    })
                     save_history(history)
                     print(f"[{cat} | {rewritten.medium} - {rewritten.format_type}] منتشر شد: {rewritten.headline}")
                 else:
@@ -1298,7 +1752,7 @@ def main() -> None:
             if checked_ai == 0:
                 print(
                     f"  └─ نتیجه {source_name}: رد پیش‌فیلتر={skipped_kw} | "
-                    f"تکراری/قبلاً بررسی‌شده={skipped_dup} | قدیمی={skipped_old}"
+                    f"تکراری/قبلاً بررسی‌شده={skipped_dup} | قدیمی/بی‌تاریخ={skipped_old}"
                 )
 
     print(
