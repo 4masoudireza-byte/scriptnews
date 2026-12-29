@@ -73,7 +73,8 @@
     "18d34ce1114b49f0585ccc6891d2bd28d4d66349a91f892d8e6fe335683a9cdc",
     "daf8e151852b1c5c81ad0bc682f8e96d56c7b1b4789026d7381a68ef3057bd1d",
     "185b0fab587fad3ed049475224cef051618d4462e0f0a713c04eb37943afcd5e",
-    "9afff6138b1efb64a78489b6cac56b1afc44c9a6c89ca4d2a3c342c758dc0cdc"
+    "9afff6138b1efb64a78489b6cac56b1afc44c9a6c89ca4d2a3c342c758dc0cdc",
+    "0cc788e7096b43a3fbde782b4c851eab34cf84d1f5758edc90d00f7b90653890"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -140,7 +141,8 @@
     "نگاهی به سریال «تاکسی»",
     "2026 Award Season Screenplays — 1 New Script, 44 Total",
     "اقتباس از ونگوگ در سینما؛ دختری که می‌خواهد گل آفتابگردانش را نجات دهد",
-    "Hamal dizisi gerçek hikaye mi, nerede çekiliyor? Harputlu Kemal kim, senaryosunu kim yazıyor? - Sporx.com"
+    "Hamal dizisi gerçek hikaye mi, nerede çekiliyor? Harputlu Kemal kim, senaryosunu kim yazıyor? - Sporx.com",
+    "سعید آقاخانی با «اسباب زحمت۲» به بندرانزلی رسید"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -438,17 +440,18 @@
     "d6dda1da92de6dd596039e30375449f04102c9990483db10a1bad5f4b4258e6f",
     "af6198ce974cd819461f12af41262e18aa0cc2837b540962688bf70203279825",
     "b93f8236c27e82a693f66ad31f8080d345cdd24c802f58de25465b561ab08d2d",
-    "5a72f93975fd2df4dec1349b3b35b12e504dde32af7d2fc8ce030f407798eb23"
+    "5a72f93975fd2df4dec1349b3b35b12e504dde32af7d2fc8ce030f407798eb23",
+    "fe58ec896717ac071365f1f8d8aea2ce6a6351c9b318653017e810d7bdef8e7c"
   ],
   "daily_counts": {
     "date": "2026-12-29",
     "counts": {
-      "iran_script_adapt": 1,
+      "iran_script_adapt": 2,
       "islamic_script_adapt": 1,
       "world_script_adapt": 1
     },
     "iran_mediums": {
-      "tv": 0,
+      "tv": 1,
       "cinema": 1,
       "vod": 0,
       "other": 0
@@ -478,6 +481,12 @@
       "headline": "بررسی ساختار دراماتیک و نویسندگان سریال ترکی «حمال»",
       "lead": "سریال جدید «حمال» (Hamal) با اقتباس از رویدادهای واقعی و با تمرکز بر شخصیت هارپوتلو کمال در حال توسعه است.",
       "raw_title": "Hamal dizisi gerçek hikaye mi, nerede çekiliyor? Harputlu Kemal kim, senaryosunu kim yazıyor? - Sporx.com"
+    },
+    {
+      "date": "2026-12-29",
+      "headline": "آغاز تولید فصل دوم «اسباب زحمت»",
+      "lead": "تصویربرداری فصل دوم مجموعه تلویزیونی طنز «اسباب زحمت» به کارگردانی سعید آقاخانی در بندرانزلی دنبال می‌شود.",
+      "raw_title": "سعید آقاخانی با «اسباب زحمت۲» به بندرانزلی رسید"
     }
   ]
 }
