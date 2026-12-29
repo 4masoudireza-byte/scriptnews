@@ -74,7 +74,8 @@
     "daf8e151852b1c5c81ad0bc682f8e96d56c7b1b4789026d7381a68ef3057bd1d",
     "185b0fab587fad3ed049475224cef051618d4462e0f0a713c04eb37943afcd5e",
     "9afff6138b1efb64a78489b6cac56b1afc44c9a6c89ca4d2a3c342c758dc0cdc",
-    "0cc788e7096b43a3fbde782b4c851eab34cf84d1f5758edc90d00f7b90653890"
+    "0cc788e7096b43a3fbde782b4c851eab34cf84d1f5758edc90d00f7b90653890",
+    "ac96cfa977ca92f359a892f34b5ded4dd4c57c9a02539b5373988ebc41eb8fe4"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -142,7 +143,8 @@
     "2026 Award Season Screenplays — 1 New Script, 44 Total",
     "اقتباس از ونگوگ در سینما؛ دختری که می‌خواهد گل آفتابگردانش را نجات دهد",
     "Hamal dizisi gerçek hikaye mi, nerede çekiliyor? Harputlu Kemal kim, senaryosunu kim yazıyor? - Sporx.com",
-    "سعید آقاخانی با «اسباب زحمت۲» به بندرانزلی رسید"
+    "سعید آقاخانی با «اسباب زحمت۲» به بندرانزلی رسید",
+    "عباس محبوب با نقش «میراب» به سریال «داش‌آکل» پیوست"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -441,17 +443,24 @@
     "af6198ce974cd819461f12af41262e18aa0cc2837b540962688bf70203279825",
     "b93f8236c27e82a693f66ad31f8080d345cdd24c802f58de25465b561ab08d2d",
     "5a72f93975fd2df4dec1349b3b35b12e504dde32af7d2fc8ce030f407798eb23",
-    "fe58ec896717ac071365f1f8d8aea2ce6a6351c9b318653017e810d7bdef8e7c"
+    "fe58ec896717ac071365f1f8d8aea2ce6a6351c9b318653017e810d7bdef8e7c",
+    "305ad123c7e54f59c00efc110be0cea8d71f18f10de043c08cffaec3ae248e69",
+    "b7f75965dab6ef049bb47739752b350eeeee05bf87df75ba39a468d4cd9a0a19",
+    "3540f871efc90d0ba5dfd054c04be1d84b765d5b81f4550d25e0d49ff5ecb4dc",
+    "01b208f8feac116051e4ae206b6fda75877f7da8e3103583b141665d6d8ccf1f",
+    "0e38fa03e7bcbe00ec08040c354644a2603839dcbf1d092364dfc26e0a43cce4",
+    "5bf0124adcefa248c890ad8b97a6e5b1bc43baea1f84c7a224cddafa05025d9b",
+    "89945c21ed9241b078334da909cb37f311f8b0db55a0f28866fc61c74461dc05"
   ],
   "daily_counts": {
     "date": "2026-12-29",
     "counts": {
-      "iran_script_adapt": 2,
+      "iran_script_adapt": 3,
       "islamic_script_adapt": 1,
       "world_script_adapt": 1
     },
     "iran_mediums": {
-      "tv": 1,
+      "tv": 2,
       "cinema": 1,
       "vod": 0,
       "other": 0
@@ -487,6 +496,12 @@
       "headline": "آغاز تولید فصل دوم «اسباب زحمت»",
       "lead": "تصویربرداری فصل دوم مجموعه تلویزیونی طنز «اسباب زحمت» به کارگردانی سعید آقاخانی در بندرانزلی دنبال می‌شود.",
       "raw_title": "سعید آقاخانی با «اسباب زحمت۲» به بندرانزلی رسید"
+    },
+    {
+      "date": "2026-12-29",
+      "headline": "پیوستن عباس محبوب به سریال «داش‌آکل»",
+      "lead": "عباس محبوب با ایفای نقش «میراب» در سریال اقتباسی «داش‌آکل» به کارگردانی حمید نعمت‌الله حضور یافت.",
+      "raw_title": "عباس محبوب با نقش «میراب» به سریال «داش‌آکل» پیوست"
     }
   ]
 }
