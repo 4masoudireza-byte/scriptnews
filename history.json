@@ -85,7 +85,8 @@
     "d64caad5b1477b11b457474ea45a00eec7cd3f5219868081dc7a3ddee6f1b53f",
     "b3c96c4935d8df6e5a621d858cfbfe1105fa97df1101400816ad7ea1e577f637",
     "d135b76065058cd9cf31975c4c5acc0915cbb01da4a7da54c11b61f28d8266bc",
-    "9a69301c59f60c85b9fc9aecc8fcf49b57c34b0e574a36cbcd96e11acf4324a0"
+    "9a69301c59f60c85b9fc9aecc8fcf49b57c34b0e574a36cbcd96e11acf4324a0",
+    "9150088d4d8da28890d5cf4d6747483e4b08f35d3678f20e1b82c850d9de10bd"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -161,7 +162,8 @@
     "رضا عطاران در فیلم “جام جم” چه میکند؟",
     "«ژولیت و شاه» یک جایزه بین‌المللی دیگر بُرد",
     "آغاز پخش سریال «دو وجب و نیم» از ۱۰ دی",
-    "ادای احترام «بهترین بازیکن» به یکی از شهدای میناب"
+    "ادای احترام «بهترین بازیکن» به یکی از شهدای میناب",
+    "Desmond Elliot announces new comedy film as legislative tenure winds down - The Guardian Nigeria News"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -515,7 +517,7 @@
     "date": "2026-12-29",
     "counts": {
       "iran_script_adapt": 9,
-      "islamic_script_adapt": 2,
+      "islamic_script_adapt": 3,
       "world_script_adapt": 1
     },
     "iran_mediums": {
@@ -603,6 +605,12 @@
       "headline": "پایان فیلم‌برداری فیلم کوتاه «بهترین بازیکن»",
       "lead": "فیلم کوتاه «بهترین بازیکن» به کارگردانی پیام حنفی پس از ادای احترام به شهدای دانش‌آموز میناب وارد مرحله تدوین شد.",
       "raw_title": "ادای احترام «بهترین بازیکن» به یکی از شهدای میناب"
+    },
+    {
+      "date": "2026-12-29",
+      "headline": "اثر کمدی جدید دزموند الیوت در سینمای نیجریه",
+      "lead": "دزموند الیوت، فیلم‌ساز و سیاست‌مدار نیجریه‌ای، هم‌زمان با پایان دوران قانون‌گذاری خود از تولید یک فیلم کمدی جدید خبر داد.",
+      "raw_title": "Desmond Elliot announces new comedy film as legislative tenure winds down - The Guardian Nigeria News"
     }
   ]
 }
