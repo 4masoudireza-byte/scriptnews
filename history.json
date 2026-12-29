@@ -70,7 +70,8 @@
     "7b031a4fc3fb0b2b167d24a270db44f0dd5313230a4635bc95d20565388a385a",
     "2a2a4f6338ec4db3c0a287f89a72114feeaf7b0267a86b03f87fae6fe3a4fe3e",
     "9afe3d3ec767bbaa6ba6f2a01d5bc15748320bf04751fc897169dd33831b8a98",
-    "18d34ce1114b49f0585ccc6891d2bd28d4d66349a91f892d8e6fe335683a9cdc"
+    "18d34ce1114b49f0585ccc6891d2bd28d4d66349a91f892d8e6fe335683a9cdc",
+    "daf8e151852b1c5c81ad0bc682f8e96d56c7b1b4789026d7381a68ef3057bd1d"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -134,7 +135,8 @@
     "آغاز اردوی سینمایی «شهر تا شهر» از سه‌شنبه",
     "«شهر تا شهر» از ۸ تا ۱۱ دی برگزار می‌شود",
     "هاني سلامة طبيب نفسي يقرر الهجرة بعد استحالة بقائه في مصر بمسلسل «تروما» والعرض رمضان 2027 - خبر ابيض",
-    "نگاهی به سریال «تاکسی»"
+    "نگاهی به سریال «تاکسی»",
+    "2026 Award Season Screenplays — 1 New Script, 44 Total"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -415,19 +417,27 @@
     "80b476cd5261c9f80717e07ac27a079172f1108a1336dd5dc53196041cba5e94",
     "62128c8f16c5b75f1755ca3dab20f734d42a8a4dec8e154eedab0be7add5b56c",
     "96e92a28dfd7c8910b4ae027834dde050f431eb0dd86f751aab83646f8f8b821",
-    "799b7c46965687e47f7546e8ce03704c1ed6b277d1153d039899071dcd5cc668"
+    "799b7c46965687e47f7546e8ce03704c1ed6b277d1153d039899071dcd5cc668",
+    "6335d79724ee881cbe1e9be79eca185350b7e0c2891bcc34d26d61f69c310c61",
+    "f355b4fb3419f377c1a4f4464dbf199c05ee509fc5f1678176eebe8c44e43449",
+    "85357dcb445ec8a6e89bc4d1d4d36c2933ec790e77ffdaa5bfa9b451a2c52d2e",
+    "48959a9aa6b437329acc50340f8b4755e92e552fd322242fe98d66bccc04e282",
+    "520038ee972309800ad713d436138dbeb24140af43f5ed80fce20509face60ab",
+    "035cb3100b8f9500729768966b6cab850ed555bee2f321aec727ee875efd60d3",
+    "d5aac74e5463e598d0804a3a00a3a5cac13359e6ffaeaedef04b689d701b0a8e",
+    "4e934f355c86af59d9f85f759cd6c837612f6cc5e3d38fafba8d91a6af5de6e4"
   ],
   "daily_counts": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "counts": {
-      "iran_script_adapt": 7,
-      "islamic_script_adapt": 3,
+      "iran_script_adapt": 0,
+      "islamic_script_adapt": 0,
       "world_script_adapt": 1
     },
     "iran_mediums": {
-      "tv": 2,
-      "cinema": 4,
-      "vod": 1,
+      "tv": 0,
+      "cinema": 0,
+      "vod": 0,
       "other": 0
     }
   },
@@ -437,6 +447,12 @@
       "headline": "جامعه‌شناسی مسائل پنهان در سریال «تاکسی»",
       "lead": "سریال «تاکسی» با عبور از بحران‌های کلان سیاسی، به واکاوی چالش‌های فردی و روابط انسانی پرداخته است.",
       "raw_title": "نگاهی به سریال «تاکسی»"
+    },
+    {
+      "date": "2026-12-29",
+      "headline": "انتشار ۴۴ فیلم‌نامه فصل جوایز ۲۰۲۶",
+      "lead": "استودیوهای فیلم‌سازی و شرکت‌های تولید، نسخه‌های PDF فیلم‌نامه‌های شاخص سینمایی فصل جوایز ۲۰۲۶ را برای مطالعه علاقه‌مندان منتشر کردند.",
+      "raw_title": "2026 Award Season Screenplays — 1 New Script, 44 Total"
     }
   ]
 }
