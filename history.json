@@ -77,7 +77,8 @@
     "0cc788e7096b43a3fbde782b4c851eab34cf84d1f5758edc90d00f7b90653890",
     "ac96cfa977ca92f359a892f34b5ded4dd4c57c9a02539b5373988ebc41eb8fe4",
     "c9b80de3a4a26002786b7aa06fa81fc3a11f783bdffff7f2348ff614aa1740e2",
-    "69c3c89178ca8f331c64ddbbf7a860cdac6a898c4cf049ab501d4f94efd4f3ed"
+    "69c3c89178ca8f331c64ddbbf7a860cdac6a898c4cf049ab501d4f94efd4f3ed",
+    "e67d6d63790cbb7d108d4ed8f320172418af30ba9057a0636bcafdc9ade35909"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -147,7 +148,8 @@
     "Hamal dizisi gerçek hikaye mi, nerede çekiliyor? Harputlu Kemal kim, senaryosunu kim yazıyor? - Sporx.com",
     "سعید آقاخانی با «اسباب زحمت۲» به بندرانزلی رسید",
     "عباس محبوب با نقش «میراب» به سریال «داش‌آکل» پیوست",
-    "فیلم کوتاه «به نام هدا»؛ چالشی میان عشق، مسئولیت و فداکاری/ نامزدی در ۶ رشته یک جشنواره‌ی آمریکایی"
+    "فیلم کوتاه «به نام هدا»؛ چالشی میان عشق، مسئولیت و فداکاری/ نامزدی در ۶ رشته یک جشنواره‌ی آمریکایی",
+    "Daniel Etim-Effiong’s The Herd dominates 2026 BON Awards with five wins - QED.NG"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -459,7 +461,7 @@
     "date": "2026-12-29",
     "counts": {
       "iran_script_adapt": 4,
-      "islamic_script_adapt": 1,
+      "islamic_script_adapt": 2,
       "world_script_adapt": 1
     },
     "iran_mediums": {
@@ -511,6 +513,12 @@
       "headline": "نامزدی فیلم کوتاه «به نام هدا» در شش رشته در جشنواره آمریکایی",
       "lead": "فیلم کوتاه «به نام هدا» به نویسندگی و کارگردانی امیر دهقانی در شش رشته از جشنواره بین‌المللی Hang On to the Dream آمریکا نامزد شد.",
       "raw_title": "فیلم کوتاه «به نام هدا»؛ چالشی میان عشق، مسئولیت و فداکاری/ نامزدی در ۶ رشته یک جشنواره‌ی آمریکایی"
+    },
+    {
+      "date": "2026-12-29",
+      "headline": "درخشش فیلم «گله» در جوایز سینمایی بن",
+      "lead": "فیلم سینمایی «گله» به کارگردانی دانیل اتیم-افیونگ با کسب پنج جایزه در جوایز بن ۲۰۲۶ رکوردشکنی کرد.",
+      "raw_title": "Daniel Etim-Effiong’s The Herd dominates 2026 BON Awards with five wins - QED.NG"
     }
   ]
 }
