@@ -78,7 +78,9 @@
     "ac96cfa977ca92f359a892f34b5ded4dd4c57c9a02539b5373988ebc41eb8fe4",
     "c9b80de3a4a26002786b7aa06fa81fc3a11f783bdffff7f2348ff614aa1740e2",
     "69c3c89178ca8f331c64ddbbf7a860cdac6a898c4cf049ab501d4f94efd4f3ed",
-    "e67d6d63790cbb7d108d4ed8f320172418af30ba9057a0636bcafdc9ade35909"
+    "e67d6d63790cbb7d108d4ed8f320172418af30ba9057a0636bcafdc9ade35909",
+    "0c82f12756deb121bb1753673d5520badc9bb4a895f90baa2244e4c55f8241cb",
+    "879308070a07d5685b6120fdfe4812e50a51bee1da3b5b1f5b7368cb98af774e"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -149,7 +151,8 @@
     "سعید آقاخانی با «اسباب زحمت۲» به بندرانزلی رسید",
     "عباس محبوب با نقش «میراب» به سریال «داش‌آکل» پیوست",
     "فیلم کوتاه «به نام هدا»؛ چالشی میان عشق، مسئولیت و فداکاری/ نامزدی در ۶ رشته یک جشنواره‌ی آمریکایی",
-    "Daniel Etim-Effiong’s The Herd dominates 2026 BON Awards with five wins - QED.NG"
+    "Daniel Etim-Effiong’s The Herd dominates 2026 BON Awards with five wins - QED.NG",
+    "سریال “یل” رفع توقیف شد"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -455,19 +458,23 @@
     "01b208f8feac116051e4ae206b6fda75877f7da8e3103583b141665d6d8ccf1f",
     "0e38fa03e7bcbe00ec08040c354644a2603839dcbf1d092364dfc26e0a43cce4",
     "5bf0124adcefa248c890ad8b97a6e5b1bc43baea1f84c7a224cddafa05025d9b",
-    "89945c21ed9241b078334da909cb37f311f8b0db55a0f28866fc61c74461dc05"
+    "89945c21ed9241b078334da909cb37f311f8b0db55a0f28866fc61c74461dc05",
+    "37b87f971a543b059e8d3d18aa8ad7da24ff91732295f291d839b883d0fb88ef",
+    "e743b49577172087e645df20640e362eed4286399acb92c211aa78458ae89aa4",
+    "5305bbc1d4187d5df26865ac459b08227a9bb8527ef8d4c38dc6027bc51fed4f",
+    "8c687bc955e9e6de60b63c62e9e9c256fcb877042a41a0a5469d792a7b13094a"
   ],
   "daily_counts": {
     "date": "2026-12-29",
     "counts": {
-      "iran_script_adapt": 4,
+      "iran_script_adapt": 5,
       "islamic_script_adapt": 2,
       "world_script_adapt": 1
     },
     "iran_mediums": {
       "tv": 2,
       "cinema": 1,
-      "vod": 0,
+      "vod": 1,
       "other": 1
     }
   },
@@ -519,6 +526,12 @@
       "headline": "درخشش فیلم «گله» در جوایز سینمایی بن",
       "lead": "فیلم سینمایی «گله» به کارگردانی دانیل اتیم-افیونگ با کسب پنج جایزه در جوایز بن ۲۰۲۶ رکوردشکنی کرد.",
       "raw_title": "Daniel Etim-Effiong’s The Herd dominates 2026 BON Awards with five wins - QED.NG"
+    },
+    {
+      "date": "2026-12-29",
+      "headline": "رفع توقیف و بازگشت سریال «یل» به نمایش خانگی",
+      "lead": "پلتفرم فیلمنت با انتشار اطلاعیه‌ای رسمی از رفع توقیف و ادامه پخش سریال «یل» خبر داد.",
+      "raw_title": "سریال “یل” رفع توقیف شد"
     }
   ]
 }
