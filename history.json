@@ -72,7 +72,8 @@
     "9afe3d3ec767bbaa6ba6f2a01d5bc15748320bf04751fc897169dd33831b8a98",
     "18d34ce1114b49f0585ccc6891d2bd28d4d66349a91f892d8e6fe335683a9cdc",
     "daf8e151852b1c5c81ad0bc682f8e96d56c7b1b4789026d7381a68ef3057bd1d",
-    "185b0fab587fad3ed049475224cef051618d4462e0f0a713c04eb37943afcd5e"
+    "185b0fab587fad3ed049475224cef051618d4462e0f0a713c04eb37943afcd5e",
+    "9afff6138b1efb64a78489b6cac56b1afc44c9a6c89ca4d2a3c342c758dc0cdc"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -138,7 +139,8 @@
     "هاني سلامة طبيب نفسي يقرر الهجرة بعد استحالة بقائه في مصر بمسلسل «تروما» والعرض رمضان 2027 - خبر ابيض",
     "نگاهی به سریال «تاکسی»",
     "2026 Award Season Screenplays — 1 New Script, 44 Total",
-    "اقتباس از ونگوگ در سینما؛ دختری که می‌خواهد گل آفتابگردانش را نجات دهد"
+    "اقتباس از ونگوگ در سینما؛ دختری که می‌خواهد گل آفتابگردانش را نجات دهد",
+    "Hamal dizisi gerçek hikaye mi, nerede çekiliyor? Harputlu Kemal kim, senaryosunu kim yazıyor? - Sporx.com"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -427,13 +429,22 @@
     "520038ee972309800ad713d436138dbeb24140af43f5ed80fce20509face60ab",
     "035cb3100b8f9500729768966b6cab850ed555bee2f321aec727ee875efd60d3",
     "d5aac74e5463e598d0804a3a00a3a5cac13359e6ffaeaedef04b689d701b0a8e",
-    "4e934f355c86af59d9f85f759cd6c837612f6cc5e3d38fafba8d91a6af5de6e4"
+    "4e934f355c86af59d9f85f759cd6c837612f6cc5e3d38fafba8d91a6af5de6e4",
+    "2fe5236d72f6deb2aa2c4822f90916ceb1c73f7351522d399c48ed909c48b80e",
+    "c2ef39b676404c6271031039c176cdb74af2f3838330837cd2f8821fa91415cc",
+    "37614c7521c8d1814aeda2cc1e183d50e51c0f3e6561d4b4c9e0fd440d9676b7",
+    "9c441e81d59e919a2cb1f6fffece054b6f17a9e0361c44f31f00567cd252aa5b",
+    "ff3c43a44b1d76ae82bd7c9243d141862070681b5d5eea6e9d232260dd8f8fa5",
+    "d6dda1da92de6dd596039e30375449f04102c9990483db10a1bad5f4b4258e6f",
+    "af6198ce974cd819461f12af41262e18aa0cc2837b540962688bf70203279825",
+    "b93f8236c27e82a693f66ad31f8080d345cdd24c802f58de25465b561ab08d2d",
+    "5a72f93975fd2df4dec1349b3b35b12e504dde32af7d2fc8ce030f407798eb23"
   ],
   "daily_counts": {
     "date": "2026-12-29",
     "counts": {
       "iran_script_adapt": 1,
-      "islamic_script_adapt": 0,
+      "islamic_script_adapt": 1,
       "world_script_adapt": 1
     },
     "iran_mediums": {
@@ -461,6 +472,12 @@
       "headline": "اقتباس بصری از جهان ونگوگ در فیلم کوتاه ایرانی",
       "lead": "سیدعباس حسینی در فیلم کوتاه «آخرین روز جهان اتفاق افتاد» (The Last Day of the World Happened) با بهره‌گیری از نقاشی‌های ونسان ونگوگ، دست به یک اقتباس بصری و فرمی منحصربه‌فرد زده است.",
       "raw_title": "اقتباس از ونگوگ در سینما؛ دختری که می‌خواهد گل آفتابگردانش را نجات دهد"
+    },
+    {
+      "date": "2026-12-29",
+      "headline": "بررسی ساختار دراماتیک و نویسندگان سریال ترکی «حمال»",
+      "lead": "سریال جدید «حمال» (Hamal) با اقتباس از رویدادهای واقعی و با تمرکز بر شخصیت هارپوتلو کمال در حال توسعه است.",
+      "raw_title": "Hamal dizisi gerçek hikaye mi, nerede çekiliyor? Harputlu Kemal kim, senaryosunu kim yazıyor? - Sporx.com"
     }
   ]
 }
