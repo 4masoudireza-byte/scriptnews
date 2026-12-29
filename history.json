@@ -82,7 +82,8 @@
     "0c82f12756deb121bb1753673d5520badc9bb4a895f90baa2244e4c55f8241cb",
     "879308070a07d5685b6120fdfe4812e50a51bee1da3b5b1f5b7368cb98af774e",
     "eed634d295501b68c9e047814c990ab8acb05559dca421d2211a09a7fd30f0e3",
-    "d64caad5b1477b11b457474ea45a00eec7cd3f5219868081dc7a3ddee6f1b53f"
+    "d64caad5b1477b11b457474ea45a00eec7cd3f5219868081dc7a3ddee6f1b53f",
+    "b3c96c4935d8df6e5a621d858cfbfe1105fa97df1101400816ad7ea1e577f637"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -155,7 +156,8 @@
     "فیلم کوتاه «به نام هدا»؛ چالشی میان عشق، مسئولیت و فداکاری/ نامزدی در ۶ رشته یک جشنواره‌ی آمریکایی",
     "Daniel Etim-Effiong’s The Herd dominates 2026 BON Awards with five wins - QED.NG",
     "سریال “یل” رفع توقیف شد",
-    "رضا عطاران در فیلم “جام جم” چه میکند؟"
+    "رضا عطاران در فیلم “جام جم” چه میکند؟",
+    "«ژولیت و شاه» یک جایزه بین‌المللی دیگر بُرد"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -469,18 +471,36 @@
     "d65b9e1fb4d1868ab585bd9a9352bd1fa17f219fdd90e74e7725aa241012c99d",
     "fabece07706a4e2400f4cf54eb85100e05286a6fa814458f3cab93396cf87c80",
     "b6caa8f4679a2090724d09f261e31f62484fe957d3392758627590693217c8a2",
-    "9bec58563cee06f23f43ff756f5f23423bddc923baa0441b454b6c7cdae5322a"
+    "9bec58563cee06f23f43ff756f5f23423bddc923baa0441b454b6c7cdae5322a",
+    "5eb49c508a02e3111aeb2b2e89fefa7b0a9a169dd8bf33022c79e964161d8ee9",
+    "387ee22b92067d7cdf6e339f4680ebecf1e70e88d2ba66953623c42e4adb5ab7",
+    "f811b7c96ee7633c7fb75cc3a5c894ee46c0c44d4b463e904da061c8728ffcec",
+    "f0ebcc05c70780ca4f7055f9f2509e7c7c8fca70676bcce91b5ccef916959fe6",
+    "aed483c78a026e16aed4d1167a6469844b770e49808ee9f19af2701727b56af3",
+    "e3bf742c984cff60e9a54dc5d23ae2130b5bd1c421d617c48511954449ecffd6",
+    "676fa522c06c7229eb3366a401b818783f348dd82531edc652de274e17f3c2a6",
+    "5f5d8b4b3741db225e5b522e73e9207ad5a541118826c3255418b0fae3139d81",
+    "7e03776c53fca2ce6d77f99ccc5f26dcc8475756c3d56858b43c48d46a16ab14",
+    "9335274f5c765f88ba95bf5040b9f9e7e345dc3e3aaac0922f07765738578485",
+    "9d6f260845a7f691766fc8c3cb05d8489720555018a74aa0887e76305af818d0",
+    "dbf3a76ea1303087720a85e9a3f59329506934fe1aa225e0c576dc56e3dc729a",
+    "df80c63f8623a2b764e86ebd1b07d1131784f60119c94dc5c77c50f652bfa0f4",
+    "427a280abb566b048b7f61307042cad74e92e1cec54c5cf59e6d8f6d738dd5ba",
+    "05bb1b5dc978ea913975620521f3a3f8ac31a32070ac8a7fe9ac2c1c54fa7ed1",
+    "677868147e428db98f0f111c8a3b53e6532c3ef89d6c4a5fd9234e29733e5b77",
+    "f3867cea55fc1a8a8d3a983cad301cd8efdde8695afef94914350919895a6362",
+    "39d4ccb8982e93bfd667363aa7a442a3e164b51915b625eb21b0bfc9d44bc925"
   ],
   "daily_counts": {
     "date": "2026-12-29",
     "counts": {
-      "iran_script_adapt": 6,
+      "iran_script_adapt": 7,
       "islamic_script_adapt": 2,
       "world_script_adapt": 1
     },
     "iran_mediums": {
       "tv": 2,
-      "cinema": 2,
+      "cinema": 3,
       "vod": 1,
       "other": 1
     }
@@ -545,6 +565,12 @@
       "headline": "آغاز نگارش و تولید فیلم کمدی «جام جم» با قلم حمزه صالحی",
       "lead": "فیلمبرداری فیلم سینمایی «جام جم» به کارگردانی سید ابراهیم عامریان و بر اساس فیلم‌نامه‌ای از حمزه صالحی کلید خورد.",
       "raw_title": "رضا عطاران در فیلم “جام جم” چه میکند؟"
+    },
+    {
+      "date": "2026-12-29",
+      "headline": "درخشش انیمیشن «ژولیت و شاه» در مقدونیه شمالی",
+      "lead": "انیمیشن بلند سینمایی «ژولیت و شاه» موفق شد هفتمین جایزه بین‌المللی خود را از جشنواره‌ای در مقدونیه شمالی کسب کند.",
+      "raw_title": "«ژولیت و شاه» یک جایزه بین‌المللی دیگر بُرد"
     }
   ]
 }
