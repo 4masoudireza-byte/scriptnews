@@ -7,7 +7,7 @@ import os
 import random
 import re
 import time
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from io import BytesIO
 from pathlib import Path
 from urllib.parse import quote, urljoin, urlparse
@@ -512,15 +512,17 @@ HEADERS = {
 }
 
 
-# --- ساختار خروجی هوش مصنوعی ---
+# --- ساختار خروجی هوش مصنوعی (مجهز به کشور اثر و شرح جهان و خط داستان) ---
 class NewsOutput(BaseModel):
     is_relevant: bool
     is_duplicate_story: bool  # اگر رویداد/خبر قبلاً از منبع دیگری منتشر شده باشد True
+    country: str              # نام دقیق کشور مرتبط با تولید اثر یا رویداد به فارسی (مثلاً: آمریکا، مصر، ترکیه، ایران)
     medium: str               # یکی از: تلویزیون، سینما، وی‌او‌دی، سایر
     format_type: str          # یکی از: سریال، سینمایی، تله‌فیلم، فیلم کوتاه، انیمیشن، مستند اقتباسی، فیلم‌نامه
     headline: str
     lead: str
     body: str
+    story_world: str          # شرح روشن و ملموس جهان داستان و خط اصلی قصه در ۱ تا ۲ جمله (برای اخبار بدون اثر مشخص: رشته خالی)
     tags: list[str]
 
 
@@ -748,7 +750,6 @@ def normalize_medium_key(medium_text: str) -> str:
 
 # --- بررسی سخت‌گیرانه تاریخ انتشار (فقط اخبار همان روز به تقویم تهران) ---
 def get_entry_datetime(entry) -> datetime | None:
-    # اولویت با published_parsed تا صرف ویرایش یک خبر قدیمی باعث تازه به نظر رسیدنش نشود
     parsed = entry.get("published_parsed") or entry.get("updated_parsed")
     if not parsed:
         return None
@@ -769,7 +770,6 @@ def parse_iso_datetime(raw_val: str) -> datetime | None:
     val = normalize_digits((raw_val or "").strip())
     if not val:
         return None
-    # استخراج الگوی YYYY-MM-DD با یا بدون ساعت
     m = re.search(
         r"(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[T\s](\d{1,2}):(\d{2})(?::(\d{2}))?(Z|[+-]\d{2}:?\d{2})?)?",
         val,
@@ -825,7 +825,6 @@ def extract_html_publish_status(raw_html: str, tehran_now: datetime) -> bool | N
             if dt_utc:
                 return is_published_today_tehran(dt_utc, tehran_now)
 
-    # پشتیبان تاریخ شمسی درون تگ‌های تاریخ صفحه (برای سایت‌های فارسی بدون متاتگ میلادی)
     jy_now, jm_now, jd_now = gregorian_to_jalali(tehran_now.year, tehran_now.month, tehran_now.day)
     date_snippets = re.findall(
         r'<(?:time|span|div|p)\b[^>]*(?:date|time|publish|meta)[^>]*>(.*?)</(?:time|span|div|p)>',
@@ -834,11 +833,9 @@ def extract_html_publish_status(raw_html: str, tehran_now: datetime) -> bool | N
     )
     for snippet in date_snippets[:10]:
         clean = normalize_digits(clean_html_text(snippet))
-        # حالت عددی: 1405/10/07 یا 1405-10-7
         m_num = re.search(r"(14\d{2})[/\-](\d{1,2})[/\-](\d{1,2})", clean)
         if m_num:
             return (int(m_num.group(1)), int(m_num.group(2)), int(m_num.group(3))) == (jy_now, jm_now, jd_now)
-        # حالت حروفی: 7 دی 1405
         m_txt = re.search(
             r"(\d{1,2})\s+(فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان|آذر|دی|بهمن|اسفند)\s+(14\d{2})",
             clean,
@@ -1182,7 +1179,6 @@ def fetch_article_data(url: str, fallback_summary: str) -> tuple[str, str, str]:
     clean_fallback = clean_html_text(fallback_summary)
     real_url = resolve_article_url(url)
 
-    # پست‌های کانال‌های تلگرام/ایتا متن کاملشان قبلاً استخراج شده است
     if is_google_news_url(real_url) or any(host in real_url for host in ("t.me/", "eitaa.com/")):
         return clean_fallback[:3500], "", real_url
 
@@ -1301,7 +1297,6 @@ def download_image(image_url: str, article_url: str) -> tuple[bytes, str] | None
 def format_recent_stories_for_prompt(history: dict) -> str:
     stories = history.get("recent_stories", [])[-35:]
     if not stories:
-        # پشتیبان برای تاریخچه‌های قدیمی که هنوز recent_stories ندارند
         titles = history.get("recent_titles", [])[-25:]
         if not titles:
             return "هنوز خبری منتشر نشده است."
@@ -1351,14 +1346,18 @@ def rewrite_with_gemini(
 5. مرز جغرافیایی این دسته:
    - {geo_rule}
 
-قوانین نگارش فارسی (مناسب برای کپشن عکس کانال):
-1. اگر متن منبع انگلیسی، عربی یا ترکی استانبولی بود، به فارسی روان، دقیق و تخصصی ترجمه و بازنویسی کن.
-2. از هیچ حرف روسی/سیریلیک یا کاراکتر ترکی در کلمات فارسی استفاده نکن؛ نام اشخاص را کاملاً با الفبای فارسی بنویس.
-3. اگر متن منبع فارسی بود، بدون کپی‌برداری عینی جملات، حرفه‌ای و منسجم بازنویسی کن.
-4. از اصطلاحات حرفه‌ای فیلم‌نامه‌نویسی و اقتباس (پیرنگ، قوس شخصیتی، اقتباس وفادارانه/آزاد، اتاق نویسندگان، شورانر و...) استفاده کن و نام آثار خارجی را در پرانتز به زبان اصلی/انگلیسی بیاور.
-5. فیلد medium را دقیقاً یکی از این ۴ مقدار بگذار: «تلویزیون»، «سینما»، «وی‌او‌دی» یا «سایر».
-6. فیلد format_type را دقیقاً یکی از این مقادیر بگذار: «سریال»، «سینمایی»، «تله‌فیلم»، «فیلم کوتاه»، «انیمیشن»، «مستند اقتباسی» یا «فیلم‌نامه».
-7. تیتر (headline) کوتاه و تخصصی، لید (lead) خلاصه جذاب در ۱ جمله، و بدنه (body) در ۱ تا ۲ پاراگراف کوتاه (حداکثر ۴۲۰ کاراکتر) و بدون هیچ اطلاعات جعلی باشد.
+قوانین نگارش فارسی و فیلدهای الزامی (مناسب برای کپشن عکس کانال):
+1. فیلد `country` (الزامی): نام دقیق کشور اصلی تولیدکننده اثر یا محل وقوع رویداد را به فارسی بنویس (مثلاً «آمریکا»، «بریتانیا»، «مصر»، «ترکیه»، «کره جنوبی»، «ایران»، یا در تولید مشترک مثلاً «آمریکا و کانادا»). دقت کن: معیار، کشورِ خودِ اثر/رویداد است نه کشورِ سایت بازنشرکننده (مثلاً برای فیلم «تل‌ماسه» حتی اگر منبع روزنامه Dawn پاکستان باشد، کشور اثر «آمریکا» است).
+2. فیلد `story_world` (جهان و خط داستان — بسیار مهم):
+   - اگر خبر درباره یک فیلم، سریال، انیمیشن، فیلم کوتاه یا کتابِ در حال اقتباس است، در ۱ تا ۲ جمله کوتاه، دقیق و تصویری (حداکثر ۲۲۰ کاراکتر) توضیح بده: «قصه دقیقاً درباره چیست، شخصیت یا کشمکش اصلی کیست و جهانِ داستان (زمان، مکان و اتمسفر/ژانر) چگونه است؟»
+   - برای آثار یا رمان‌های شناخته‌شده (مانند تل‌ماسه، هری پاتر، رمان‌های کلاسیک و...) حتی اگر در متن کوتاه خبر خلاصه داستان نیامده بود، حتماً از دانش قطعی و معتبر درباره هسته داستان و جهان همان اثر استفاده کن تا مخاطب بداند ماجرا درباره چیست.
+   - برای آثار جدیدی که در متن خبر توضیحی درباره قصه‌شان آمده، دقیقاً همان خط داستان را روشن و ملموس بنویس و هرگز به جملات مبهم و کلیشه‌ای مثل «پیرنگ پیچیده» یا «داستان جذاب» اکتفا نکن.
+   - فقط اگر خبر درباره یک اثر داستانی مشخص نیست (مثلاً صرفاً خبر فراخوان، کارگاه فیلم‌نامه‌نویسی یا مصاحبه تئوریک عمومی است)، این فیلد را کاملاً خالی (`""`) بگذار.
+3. اگر متن منبع انگلیسی، عربی یا ترکی استانبولی بود، به فارسی روان، دقیق و تخصصی ترجمه و بازنویسی کن و از هیچ حرف روسی/سیریلیک یا کاراکتر ترکی در کلمات فارسی استفاده نکن.
+4. اگر متن منبع فارسی بود، بدون کپی‌برداری عینی جملات، حرفه‌ای و منسجم بازنویسی کن. نام آثار خارجی را در پرانتز به زبان اصلی/انگلیسی بیاور.
+5. فیلد `medium` را دقیقاً یکی از این ۴ مقدار بگذار: «تلویزیون»، «سینما»، «وی‌او‌دی» یا «سایر».
+6. فیلد `format_type` را دقیقاً یکی از این مقادیر بگذار: «سریال»، «سینمایی»، «تله‌فیلم»، «فیلم کوتاه»، «انیمیشن»، «مستند اقتباسی» یا «فیلم‌نامه».
+7. تیتر (`headline`) کوتاه و تخصصی، لید (`lead`) خلاصه جذاب در ۱ جمله، و بدنه خبر (`body`) در ۱ پاراگراف کوتاه و متمرکز بر اصل خبر (حداکثر ۳۱۰ کاراکتر) باشد و تکرارِ `story_world` نباشد.
 8. دقیقاً ۳ تا ۴ برچسب فارسی مرتبط (بدون علامت #) پیشنهاد بده.
 
 عنوان اصلی: {title}
@@ -1388,17 +1387,36 @@ def rewrite_with_gemini(
     return None
 
 
-# --- ساخت هدر و متن پیام با رعایت سقف ۱۰۰۰ کاراکتر برای کپشن عکس ---
+# --- ساخت هدر (با نام دقیق کشور) و متن پیام با رعایت سقف ۱۰۰۰ کاراکتر برای کپشن عکس ---
+def clean_country_label(country: str) -> str:
+    val = (country or "").strip()
+    if not val or val in ("نامشخص", "ندارد", "جهان", "کشورهای اسلامی", "-", "none", "unknown"):
+        return ""
+    return val[:40]
+
+
+def clean_story_world(story_world: str) -> str:
+    val = re.sub(r"\s+", " ", (story_world or "")).strip()
+    if len(val) < 15 or val in ("ندارد", "نامشخص", "-", "none"):
+        return ""
+    return val
+
+
 def build_header_line(category: str, news: NewsOutput) -> str:
     badge = CATEGORY_META[category]["badge"]
+    country_label = clean_country_label(news.country)
     medium_label = news.medium.strip()
     format_label = news.format_type.strip()
 
-    if category == "iran_script_adapt" and medium_label in ("تلویزیون", "سینما", "وی‌او‌دی"):
-        if medium_label == "سینما" and format_label == "سینمایی":
-            return f"{badge} | سینمایی"
-        return f"{badge} | {medium_label} - {format_label}" if format_label else f"{badge} | {medium_label}"
-    return f"{badge} | {format_label}" if format_label else badge
+    if category == "iran_script_adapt":
+        if medium_label in ("تلویزیون", "سینما", "وی‌او‌دی"):
+            if medium_label == "سینما" and format_label == "سینمایی":
+                return f"{badge} | سینمایی"
+            return f"{badge} | {medium_label} - {format_label}" if format_label else f"{badge} | {medium_label}"
+        return f"{badge} | {format_label}" if format_label else badge
+
+    geo_badge = f"{badge} ({country_label})" if country_label else badge
+    return f"{geo_badge} | {format_label}" if format_label else geo_badge
 
 
 def build_messenger_text(
@@ -1412,36 +1430,49 @@ def build_messenger_text(
     header_line = build_header_line(category, news)
     tags_text = " ".join(f"#{tag.strip().replace(' ', '_')}" for tag in news.tags)
     body_text = news.body.strip()
+    story_text = clean_story_world(news.story_world)
 
-    def render(body_val: str) -> tuple[str, int]:
+    def render(body_val: str, story_val: str) -> tuple[str, int]:
         if is_bale:
+            story_block = f"\n\n🎬 جهان و خط داستان: {story_val}" if story_val else ""
             link_line = f"🔗 {source_url}\n" if len(source_url) <= 120 else ""
             msg = (
                 f"{header_line}\n\n"
                 f"📰 {news.headline}\n\n"
                 f"{news.lead}\n\n"
-                f"{body_val}\n\n"
+                f"{body_val}"
+                f"{story_block}\n\n"
                 f"📌 منبع: {source_name}\n"
                 f"{link_line}\n"
                 f"{tags_text}"
             )
             return msg, len(msg)
+
+        story_block = (
+            f"\n\n<b>🎬 جهان و خط داستان:</b> {html.escape(story_val)}"
+            if story_val
+            else ""
+        )
         msg = (
             f"<b>{html.escape(header_line)}</b>\n\n"
             f"<b>{html.escape(news.headline)}</b>\n\n"
             f"<i>{html.escape(news.lead)}</i>\n\n"
-            f"{html.escape(body_val)}\n\n"
+            f"{html.escape(body_val)}"
+            f"{story_block}\n\n"
             f"📌 منبع: <a href=\"{html.escape(source_url)}\">{html.escape(source_name)}</a>\n\n"
             f"{html.escape(tags_text)}"
         )
         return msg, len(re.sub(r"<[^>]+>", "", msg))
 
-    msg, plain_len = render(body_text)
+    msg, plain_len = render(body_text, story_text)
     if max_plain_len and plain_len > max_plain_len:
         excess = plain_len - max_plain_len + 4
-        if len(body_text) > excess + 40:
-            trimmed = body_text[:-excess].rsplit(" ", 1)[0].rstrip("،؛:. ") + "..."
-            msg, plain_len = render(trimmed)
+        if len(body_text) > excess + 60:
+            trimmed_body = body_text[:-excess].rsplit(" ", 1)[0].rstrip("،؛:. ") + "..."
+            msg, plain_len = render(trimmed_body, story_text)
+        elif story_text and len(story_text) > excess + 60:
+            trimmed_story = story_text[:-excess].rsplit(" ", 1)[0].rstrip("،؛:. ") + "..."
+            msg, plain_len = render(body_text, trimmed_story)
     return msg, plain_len
 
 
@@ -1529,10 +1560,13 @@ def publish_to_wordpress(
     endpoint = f"{wp_url.rstrip('/')}/wp-json/wp/v2/posts"
     header_line = build_header_line(category, news)
     paragraphs = "".join(f"<p>{html.escape(p)}</p>" for p in news.body.split("\n") if p.strip())
+    story_text = clean_story_world(news.story_world)
+    story_html = f"<p><strong>جهان و خط داستان:</strong> {html.escape(story_text)}</p>" if story_text else ""
     html_content = (
         f"<p><em>{html.escape(header_line)}</em></p>"
         f"<p><strong>{html.escape(news.lead)}</strong></p>"
         f"{paragraphs}"
+        f"{story_html}"
         f"<p>منبع: <a href=\"{html.escape(source_url)}\" target=\"_blank\" rel=\"noopener noreferrer\">"
         f"{html.escape(source_name)}</a></p>"
     )
@@ -1643,7 +1677,6 @@ def main() -> None:
                 if not url or not title:
                     continue
 
-                # لایه ۱ بررسی تاریخ: اگر فید تاریخ دارد، حتماً باید متعلق به امروز (تهران) باشد
                 feed_dt = get_entry_datetime(entry)
                 if feed_dt is not None and not is_published_today_tehran(feed_dt, tehran_now):
                     skipped_old += 1
@@ -1657,7 +1690,6 @@ def main() -> None:
                     skipped_dup += 1
                     continue
 
-                # دریافت صفحه خبر و راستی‌آزمایی تاریخ واقعی انتشار داخل HTML
                 full_text, raw_html, real_url = fetch_article_data(url, summary)
                 if real_url != url and is_duplicate(real_url, title, full_text, cat, history):
                     skipped_dup += 1
@@ -1671,7 +1703,6 @@ def main() -> None:
                     skipped_old += 1
                     continue
 
-                # اگر نه فید تاریخ داشته و نه داخل HTML تاریخ امروز پیدا شده، خبر را رد کن
                 if feed_dt is None and html_today_status is not True:
                     print(f"[{cat}] رد شد (تاریخ انتشار امروز قابل احراز نیست): {title}")
                     skipped_old += 1
@@ -1707,7 +1738,6 @@ def main() -> None:
                     time.sleep(SLEEP_BETWEEN_CALLS)
                     continue
 
-                # لایه ۳ ضدتکرار: بررسی تیتر و لید بازنویسی‌شده با تاریخچه پیش از انتشار
                 if is_similar_to_recent_stories(rewritten.headline, rewritten.lead, history):
                     print(f"[{cat}] رد شد (شباهت بالای خروجی بازنویسی‌شده با خبر اخیر): {rewritten.headline}")
                     history["rejected_hashes"].append(get_hash(f"{cat}:{url}"))
@@ -1743,7 +1773,10 @@ def main() -> None:
                         "raw_title": title,
                     })
                     save_history(history)
-                    print(f"[{cat} | {rewritten.medium} - {rewritten.format_type}] منتشر شد: {rewritten.headline}")
+                    print(
+                        f"[{cat} | {rewritten.country} | {rewritten.medium} - {rewritten.format_type}] "
+                        f"منتشر شد: {rewritten.headline}"
+                    )
                 else:
                     print("هشدار: ارسال به مقصد ناموفق بود.")
 
