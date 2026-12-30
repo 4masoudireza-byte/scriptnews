@@ -91,7 +91,8 @@
     "6be45db3683ffc292c4fb158b427214da2ff11a7aa56dcf01f1321c2a91915e0",
     "b7fce4755e9007addca70b8f3dda2df35a8c1ab4433ecef8b31523141cbbc936",
     "5c8b592e66d2a5d81cf60b1a40b46d58c8fdaf87aaedee75bdcf6216c2152f65",
-    "90b360624076836a84bf5b864ab676ec99648cbf420a660a6cc8aa9a744a8f7d"
+    "90b360624076836a84bf5b864ab676ec99648cbf420a660a6cc8aa9a744a8f7d",
+    "145c670f6b3ba323488148350ce16db27f3eaaaa952dd3f0cdfc1c8e545ca562"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -172,7 +173,8 @@
     "مسلسلات رمضان 2027.. التفاصيل الكاملة لمسلسل 180 لـ عمرو يوسف - مجلة سيدتي",
     "Review: After two good Dune films, Denis Villeneuve caps off the franchise with an 'epic conclusion' - Dawn",
     "«محفل» در مرحله ضبط است؛ برنامه‌ای که سریال هم دارد",
-    "نیک یوسفی در حال انتخاب بازیگران سریال جنایی‌اش"
+    "نیک یوسفی در حال انتخاب بازیگران سریال جنایی‌اش",
+    "🎬 «زیرخاکی ۵» به نیمه راه رسید؛ فریبرز در مسیر نوروز ۱۴۰۶"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -573,17 +575,28 @@
     "f0d50c34051588165f8dcde122e9bf0e8ab38c375004876078a3e8700de8ae5b",
     "4b816759af28c4eb676c815ec42eb92e83595890743f0ec2f50326031358e6f7",
     "9b40a13fffda952f3956dc3e6c4169bace973eb87f6f0ecac53ee1a174470f97",
-    "90ee8e76e52e86e21faf6fe50ce5093d318fe900dd991cd5f33c3fd7765fad01"
+    "90ee8e76e52e86e21faf6fe50ce5093d318fe900dd991cd5f33c3fd7765fad01",
+    "02a678bdf9ab768e0a411b58991db531a7ece36d3b62d2e8bb7a32f45dcbddf8",
+    "dd002d00e7aab36092c85ea1fe6c770cb7940e0c1f25abc6fc447aa86253c9f6",
+    "a9cd97923a1b7da8c000146dfaac4a946dec1abe81a8a8882e72525ff7c410b0",
+    "c7acc9c816f4e1cc00824df1ee8f4ebc8a2dd372c44a1ff16bd092461648d337",
+    "4620d7ab89c342336981ce0f34d3388bf7ef054fed873ba2b3f4c5524735f063",
+    "5cfe6d704123c623834083ca71f9f845749a91ccc43a4eeed4e5a5610057c2fa",
+    "a350e0290b5ec910db4c0e4ffea9ef841a4893df4e6ee73c8c42d65687fd43be",
+    "716165e5851645be315a08a537e38013a95814543a0d19413aba3836d9faefa6",
+    "10f445e8248b4465d2824175d5c16aab1dedc14eaae72b21b22f2f59632be5db",
+    "27ce492da0263a897e332420c46cd7d1eed963bd65b99ffa1aa3e6d23694e47a",
+    "042342dced907d793dd856265e2fe82b05c7d0e981bc9dfa64683a655c66fccb"
   ],
   "daily_counts": {
     "date": "2026-12-30",
     "counts": {
-      "iran_script_adapt": 2,
+      "iran_script_adapt": 3,
       "islamic_script_adapt": 1,
       "world_script_adapt": 1
     },
     "iran_mediums": {
-      "tv": 1,
+      "tv": 2,
       "cinema": 0,
       "vod": 1,
       "other": 0
@@ -697,6 +710,12 @@
       "headline": "آغاز پیش‌تولید سریال جنایی «میژو» به نویسندگی بهار کاتوزی",
       "lead": "نیک یوسفی پیش‌تولید سریال پربازیگر «میژو» را با تمرکز بر پرونده‌های جنایی معاصر آغاز کرد.",
       "raw_title": "نیک یوسفی در حال انتخاب بازیگران سریال جنایی‌اش"
+    },
+    {
+      "date": "2026-12-30",
+      "headline": "فیلم‌برداری «زیرخاکی ۵» از نیمه گذشت",
+      "lead": "فصل پنجم سریال کمدی «زیرخاکی» به کارگردانی جلیل سامان برای پخش در نوروز ۱۴۰۶ مراحل تولید را سپری می‌کند.",
+      "raw_title": "🎬 «زیرخاکی ۵» به نیمه راه رسید؛ فریبرز در مسیر نوروز ۱۴۰۶"
     }
   ]
 }
