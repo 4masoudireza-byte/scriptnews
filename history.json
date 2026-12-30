@@ -87,7 +87,8 @@
     "d135b76065058cd9cf31975c4c5acc0915cbb01da4a7da54c11b61f28d8266bc",
     "9a69301c59f60c85b9fc9aecc8fcf49b57c34b0e574a36cbcd96e11acf4324a0",
     "9150088d4d8da28890d5cf4d6747483e4b08f35d3678f20e1b82c850d9de10bd",
-    "f706b5994dd456ab33a345e362fb627d2382fd8c712240bae2b6cce222480776"
+    "f706b5994dd456ab33a345e362fb627d2382fd8c712240bae2b6cce222480776",
+    "6be45db3683ffc292c4fb158b427214da2ff11a7aa56dcf01f1321c2a91915e0"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -165,7 +166,8 @@
     "آغاز پخش سریال «دو وجب و نیم» از ۱۰ دی",
     "ادای احترام «بهترین بازیکن» به یکی از شهدای میناب",
     "Desmond Elliot announces new comedy film as legislative tenure winds down - The Guardian Nigeria News",
-    "مسلسلات رمضان 2027.. التفاصيل الكاملة لمسلسل 180 لـ عمرو يوسف - مجلة سيدتي"
+    "مسلسلات رمضان 2027.. التفاصيل الكاملة لمسلسل 180 لـ عمرو يوسف - مجلة سيدتي",
+    "Review: After two good Dune films, Denis Villeneuve caps off the franchise with an 'epic conclusion' - Dawn"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -550,14 +552,20 @@
     "09a5d0f22fb275b5fb98d47e7e6dcc92e1e47e4edb2179b02cba467061a8cc31",
     "bd1de40a2f58c76e06780a321bdf21f212a5316fd35ba4bcee3d26116c859f5a",
     "ab893c06324cc75dc02d92a02f180a6ad3c90634d4523e057d63d147774e796a",
-    "83678ceca9797b03cbf4255497c6bff557e6ce02cd4cbee034f5d3c2a392b161"
+    "83678ceca9797b03cbf4255497c6bff557e6ce02cd4cbee034f5d3c2a392b161",
+    "6f51a3640b3fabd0b0cb1af423cd83822478b54b6eca4a756909f22e42a43127",
+    "271eb0a4141bd3dfe78292645f882f9835170d0842b9e942561088f8c54c1f77",
+    "cc7a37665602deccc2658f68180e2f1dc464ec155de409efe253db62bbb6bc8b",
+    "f78e5fc3e3e54457c9444f4406430a5d9243cd6753024f4c61a6eaa2f8344913",
+    "73688e471cbc46509203291d44b18497f05e55d5748bdd126d9594cec7b0bf48",
+    "4b93b7ff19bf15854a466897e944102c6c7bffd0780cc21e54de4178385f25ea"
   ],
   "daily_counts": {
     "date": "2026-12-30",
     "counts": {
       "iran_script_adapt": 0,
       "islamic_script_adapt": 1,
-      "world_script_adapt": 0
+      "world_script_adapt": 1
     },
     "iran_mediums": {
       "tv": 0,
@@ -656,6 +664,12 @@
       "headline": "آغاز توسعه سریال رمضانی «۱۸۰» با نقش‌آفرینی عمرو یوسف",
       "lead": "جزئیات تازه از تولید سریال تلویزیونی «۱۸۰» (180) برای پخش در فصل مسلسلات رمضان ۲۰۲۷ منتشر شد.",
       "raw_title": "مسلسلات رمضان 2027.. التفاصيل الكاملة لمسلسل 180 لـ عمرو يوسف - مجلة سيدتي"
+    },
+    {
+      "date": "2026-12-30",
+      "headline": "پایان حماسی سه‌گانه «تل‌ماسه» با اقتباس دنی ویلنوو",
+      "lead": "دنی ویلنوو با ساخت فیلم سوم «تل‌ماسه»، اقتباس سینمایی خود از رمان‌های حماسی فرانک هربرت را به فرجامی شکوهمند می‌رساند.",
+      "raw_title": "Review: After two good Dune films, Denis Villeneuve caps off the franchise with an 'epic conclusion' - Dawn"
     }
   ]
 }
