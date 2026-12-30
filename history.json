@@ -88,7 +88,8 @@
     "9a69301c59f60c85b9fc9aecc8fcf49b57c34b0e574a36cbcd96e11acf4324a0",
     "9150088d4d8da28890d5cf4d6747483e4b08f35d3678f20e1b82c850d9de10bd",
     "f706b5994dd456ab33a345e362fb627d2382fd8c712240bae2b6cce222480776",
-    "6be45db3683ffc292c4fb158b427214da2ff11a7aa56dcf01f1321c2a91915e0"
+    "6be45db3683ffc292c4fb158b427214da2ff11a7aa56dcf01f1321c2a91915e0",
+    "b7fce4755e9007addca70b8f3dda2df35a8c1ab4433ecef8b31523141cbbc936"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -167,7 +168,8 @@
     "ادای احترام «بهترین بازیکن» به یکی از شهدای میناب",
     "Desmond Elliot announces new comedy film as legislative tenure winds down - The Guardian Nigeria News",
     "مسلسلات رمضان 2027.. التفاصيل الكاملة لمسلسل 180 لـ عمرو يوسف - مجلة سيدتي",
-    "Review: After two good Dune films, Denis Villeneuve caps off the franchise with an 'epic conclusion' - Dawn"
+    "Review: After two good Dune films, Denis Villeneuve caps off the franchise with an 'epic conclusion' - Dawn",
+    "«محفل» در مرحله ضبط است؛ برنامه‌ای که سریال هم دارد"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -558,17 +560,21 @@
     "cc7a37665602deccc2658f68180e2f1dc464ec155de409efe253db62bbb6bc8b",
     "f78e5fc3e3e54457c9444f4406430a5d9243cd6753024f4c61a6eaa2f8344913",
     "73688e471cbc46509203291d44b18497f05e55d5748bdd126d9594cec7b0bf48",
-    "4b93b7ff19bf15854a466897e944102c6c7bffd0780cc21e54de4178385f25ea"
+    "4b93b7ff19bf15854a466897e944102c6c7bffd0780cc21e54de4178385f25ea",
+    "f43b553fad634aff505e61e0fc6ab6bd4b830a76821cfbcc9f25e9be21ca929a",
+    "2547fd9451ec0c5c72feb4006ea1e6baafdf1d0d2e62daa18dadd96d0387562c",
+    "999b1176d85504f965fdf2144a57bbc7e42f237202def7c7db287e450f408638",
+    "8cf6913f294a55cdec8712f2086d2df512f948574affdbbe028f92b024dd0156"
   ],
   "daily_counts": {
     "date": "2026-12-30",
     "counts": {
-      "iran_script_adapt": 0,
+      "iran_script_adapt": 1,
       "islamic_script_adapt": 1,
       "world_script_adapt": 1
     },
     "iran_mediums": {
-      "tv": 0,
+      "tv": 1,
       "cinema": 0,
       "vod": 0,
       "other": 0
@@ -670,6 +676,12 @@
       "headline": "پایان حماسی سه‌گانه «تل‌ماسه» با اقتباس دنی ویلنوو",
       "lead": "دنی ویلنوو با ساخت فیلم سوم «تل‌ماسه»، اقتباس سینمایی خود از رمان‌های حماسی فرانک هربرت را به فرجامی شکوهمند می‌رساند.",
       "raw_title": "Review: After two good Dune films, Denis Villeneuve caps off the franchise with an 'epic conclusion' - Dawn"
+    },
+    {
+      "date": "2026-12-30",
+      "headline": "کلیدخوردن سریال نمایشی «محفل» برای گروه کودک و نوجوان",
+      "lead": "سریال نمایشی «محفل» با رویکردی تازه در ساختار دراماتیک و با تمرکز بر مخاطب کودک و نوجوان وارد مرحله تولید شد.",
+      "raw_title": "«محفل» در مرحله ضبط است؛ برنامه‌ای که سریال هم دارد"
     }
   ]
 }
