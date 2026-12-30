@@ -89,7 +89,9 @@
     "9150088d4d8da28890d5cf4d6747483e4b08f35d3678f20e1b82c850d9de10bd",
     "f706b5994dd456ab33a345e362fb627d2382fd8c712240bae2b6cce222480776",
     "6be45db3683ffc292c4fb158b427214da2ff11a7aa56dcf01f1321c2a91915e0",
-    "b7fce4755e9007addca70b8f3dda2df35a8c1ab4433ecef8b31523141cbbc936"
+    "b7fce4755e9007addca70b8f3dda2df35a8c1ab4433ecef8b31523141cbbc936",
+    "5c8b592e66d2a5d81cf60b1a40b46d58c8fdaf87aaedee75bdcf6216c2152f65",
+    "90b360624076836a84bf5b864ab676ec99648cbf420a660a6cc8aa9a744a8f7d"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -169,7 +171,8 @@
     "Desmond Elliot announces new comedy film as legislative tenure winds down - The Guardian Nigeria News",
     "مسلسلات رمضان 2027.. التفاصيل الكاملة لمسلسل 180 لـ عمرو يوسف - مجلة سيدتي",
     "Review: After two good Dune films, Denis Villeneuve caps off the franchise with an 'epic conclusion' - Dawn",
-    "«محفل» در مرحله ضبط است؛ برنامه‌ای که سریال هم دارد"
+    "«محفل» در مرحله ضبط است؛ برنامه‌ای که سریال هم دارد",
+    "نیک یوسفی در حال انتخاب بازیگران سریال جنایی‌اش"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -564,19 +567,25 @@
     "f43b553fad634aff505e61e0fc6ab6bd4b830a76821cfbcc9f25e9be21ca929a",
     "2547fd9451ec0c5c72feb4006ea1e6baafdf1d0d2e62daa18dadd96d0387562c",
     "999b1176d85504f965fdf2144a57bbc7e42f237202def7c7db287e450f408638",
-    "8cf6913f294a55cdec8712f2086d2df512f948574affdbbe028f92b024dd0156"
+    "8cf6913f294a55cdec8712f2086d2df512f948574affdbbe028f92b024dd0156",
+    "b6c8a2fec477dea0a36f32bc4780ad2fbb1ce37c832ce1c41d8459bc8cd6dead",
+    "4034e4f9862db1a380b239774f4477f696cb9ec6c3b05f841af800aedded90cf",
+    "f0d50c34051588165f8dcde122e9bf0e8ab38c375004876078a3e8700de8ae5b",
+    "4b816759af28c4eb676c815ec42eb92e83595890743f0ec2f50326031358e6f7",
+    "9b40a13fffda952f3956dc3e6c4169bace973eb87f6f0ecac53ee1a174470f97",
+    "90ee8e76e52e86e21faf6fe50ce5093d318fe900dd991cd5f33c3fd7765fad01"
   ],
   "daily_counts": {
     "date": "2026-12-30",
     "counts": {
-      "iran_script_adapt": 1,
+      "iran_script_adapt": 2,
       "islamic_script_adapt": 1,
       "world_script_adapt": 1
     },
     "iran_mediums": {
       "tv": 1,
       "cinema": 0,
-      "vod": 0,
+      "vod": 1,
       "other": 0
     }
   },
@@ -682,6 +691,12 @@
       "headline": "کلیدخوردن سریال نمایشی «محفل» برای گروه کودک و نوجوان",
       "lead": "سریال نمایشی «محفل» با رویکردی تازه در ساختار دراماتیک و با تمرکز بر مخاطب کودک و نوجوان وارد مرحله تولید شد.",
       "raw_title": "«محفل» در مرحله ضبط است؛ برنامه‌ای که سریال هم دارد"
+    },
+    {
+      "date": "2026-12-30",
+      "headline": "آغاز پیش‌تولید سریال جنایی «میژو» به نویسندگی بهار کاتوزی",
+      "lead": "نیک یوسفی پیش‌تولید سریال پربازیگر «میژو» را با تمرکز بر پرونده‌های جنایی معاصر آغاز کرد.",
+      "raw_title": "نیک یوسفی در حال انتخاب بازیگران سریال جنایی‌اش"
     }
   ]
 }
