@@ -7,7 +7,7 @@ import os
 import random
 import re
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from io import BytesIO
 from pathlib import Path
 from urllib.parse import quote, urljoin, urlparse
@@ -160,6 +160,28 @@ RSS_FEEDS = [
     # ۷۰ درصد: فیلم‌نامه و اقتباس در ایران
     # اولویت ۱: تلویزیون (medium="tv")
     # ==========================================================
+    {
+        "name": "پایگاه خبری هفت راه",
+        "url": "https://haftrah.ir/",
+        "type": "html_archive",
+        "try_wp_feed": True,
+        "link_pattern": r"haftrah\.ir/(?!category/|tag/|author/|page/|about|contact|wp-)[^/?#]{4,}",
+        "category": "iran_script_adapt",
+        "medium": "tv",
+        "priority": 1,
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
+    {
+        "name": "کانال بله رویا نیوز (@rooya_news)",
+        "type": "messenger_channel",
+        "handle": "rooya_news",
+        "platforms": ["bale"],
+        "url": "https://ble.ir/rooya_news",
+        "category": "iran_script_adapt",
+        "medium": "tv",
+        "priority": 1,
+        "require_keywords": FA_CINEMA_KEYWORDS,
+    },
     {
         "name": "کانال صداوسیما آنلاین (@iribonline)",
         "type": "messenger_channel",
@@ -799,6 +821,18 @@ def parse_iso_datetime(raw_val: str) -> datetime | None:
         return None
 
 
+def parse_unix_timestamp(raw_val) -> datetime | None:
+    try:
+        ts = float(raw_val)
+    except (TypeError, ValueError):
+        return None
+    if ts > 1e12:
+        ts /= 1000.0
+    if 1_577_836_800 <= ts <= 2_524_608_000:
+        return datetime.fromtimestamp(ts, tz=timezone.utc)
+    return None
+
+
 def extract_html_publish_status(raw_html: str, tehran_now: datetime) -> bool | None:
     """
     بررسی تاریخ واقعی انتشار داخل HTML صفحه خبر.
@@ -901,7 +935,7 @@ def entry_medium_priority_score(entry, preferred_medium: str | None) -> int:
     return 0
 
 
-# --- استخراج پست‌های کانال عمومی تلگرام (t.me/s) و ایتا (eitaa.com) ---
+# --- استخراج پست‌های کانال عمومی تلگرام (t.me/s)، ایتا (eitaa.com) و بله (ble.ir) ---
 def extract_balanced_div(html_chunk: str, class_keyword: str) -> str:
     m = re.search(
         rf'<div\b[^>]*class=["\'][^"\']*{re.escape(class_keyword)}[^"\']*["\'][^>]*>',
@@ -950,7 +984,12 @@ def parse_channel_messages(raw_html: str, base_url: str, source_name: str, platf
         title_candidates = [ln for ln in lines if not ln.startswith(("#", "@", "http"))]
         title = (title_candidates[0] if title_candidates else lines[0])[:160]
 
-        post_url = f"https://t.me/{post_id}" if platform == "telegram" else f"https://eitaa.com/{post_id}"
+        if platform == "telegram":
+            post_url = f"https://t.me/{post_id}"
+        elif platform == "eitaa":
+            post_url = f"https://eitaa.com/{post_id}"
+        else:
+            post_url = f"https://ble.ir/{post_id}"
 
         published_parsed = None
         dt_match = re.search(r'<time\b[^>]*datetime=["\']([^"\']+)["\']', block, re.IGNORECASE)
@@ -998,13 +1037,117 @@ def parse_channel_messages(raw_html: str, base_url: str, source_name: str, platf
     return entries
 
 
+def extract_bale_json_messages(node, handle: str, source_name: str, found: list[dict], seen_ids: set[str]) -> None:
+    """جستجوی بازگشتی برای استخراج پیام‌های کانال از داده‌های JSON جاسازی‌شده در صفحه ble.ir."""
+    if isinstance(node, list):
+        for item in node:
+            extract_bale_json_messages(item, handle, source_name, found, seen_ids)
+        return
+    if not isinstance(node, dict):
+        return
+
+    text_val = ""
+    for key in ("text", "caption", "message", "body", "content"):
+        val = node.get(key)
+        if isinstance(val, str) and len(val.strip()) >= 50:
+            text_val = val.strip()
+            break
+        if isinstance(val, dict):
+            nested = val.get("text") or val.get("caption")
+            if isinstance(nested, str) and len(nested.strip()) >= 50:
+                text_val = nested.strip()
+                break
+
+    if text_val:
+        raw_id = node.get("id") or node.get("message_id") or node.get("rid") or node.get("randomId") or ""
+        id_str = str(raw_id).strip()
+        dedup_key = id_str or get_hash(text_val[:120])
+        if dedup_key not in seen_ids:
+            seen_ids.add(dedup_key)
+            lines = [re.sub(r"\s+", " ", ln).strip() for ln in text_val.splitlines()]
+            lines = [ln for ln in lines if ln]
+            if lines:
+                title_candidates = [ln for ln in lines if not ln.startswith(("#", "@", "http"))]
+                title = (title_candidates[0] if title_candidates else lines[0])[:160]
+                post_url = f"https://ble.ir/{handle}/{id_str}" if id_str.isdigit() else f"https://ble.ir/{handle}#{dedup_key[:12]}"
+
+                dt_utc = None
+                for dkey in ("date", "created_at", "createdAt", "timestamp", "time", "sent_at"):
+                    dval = node.get(dkey)
+                    if dval is None:
+                        continue
+                    dt_utc = parse_unix_timestamp(dval) or (parse_iso_datetime(dval) if isinstance(dval, str) else None)
+                    if dt_utc:
+                        break
+
+                media_content: list[dict] = []
+                for mkey in ("image", "photo", "thumbnail", "fileUrl", "url"):
+                    mval = node.get(mkey)
+                    if isinstance(mval, str) and mval.startswith("http") and is_valid_image_url(mval):
+                        media_content.append({"url": mval})
+                        break
+
+                entry_obj = {
+                    "link": post_url,
+                    "title": title,
+                    "summary": "\n".join(lines)[:3500],
+                    "source": {"title": source_name},
+                    "media_content": media_content,
+                }
+                if dt_utc:
+                    entry_obj["published_parsed"] = dt_utc.utctimetuple()
+                found.append(entry_obj)
+
+    for v in node.values():
+        if isinstance(v, (dict, list)):
+            extract_bale_json_messages(v, handle, source_name, found, seen_ids)
+
+
+def parse_bale_messages(raw_html: str, base_url: str, handle: str, source_name: str) -> list[dict]:
+    # روش ۱: اگر ساختار مشابه ویجت‌های data-post باشد
+    entries = parse_channel_messages(raw_html, base_url, source_name, "bale")
+    if entries:
+        return entries
+
+    # روش ۲: استخراج از __NEXT_DATA__ یا JSONهای جاسازی‌شده در صفحه ble.ir
+    seen_ids: set[str] = set()
+    next_match = re.search(
+        r'<script[^>]+id=["\']__NEXT_DATA__["\'][^>]*>(.*?)</script>',
+        raw_html,
+        re.IGNORECASE | re.DOTALL,
+    )
+    if next_match:
+        try:
+            payload = json.loads(html.unescape(next_match.group(1).strip()))
+            extract_bale_json_messages(payload, handle, source_name, entries, seen_ids)
+        except Exception as exc:
+            print(f"خطا در پردازش __NEXT_DATA__ کانال بله ({handle}): {exc}")
+
+    if not entries:
+        has_next = bool(next_match)
+        has_app_root = bool(re.search(r'id=["\'](?:root|__next|app)["\']', raw_html, re.IGNORECASE))
+        print(
+            f"عیب‌یابی کانال بله {source_name}: طول HTML={len(raw_html)} | "
+            f"NEXT_DATA={has_next} | SPA={has_app_root} (ممکن است صفحه بله برای نمایش پست‌ها نیازمند رندر جاوااسکریپت/Playwright باشد)"
+        )
+    return entries
+
+
 def fetch_channel_entries(feed_info: dict) -> list:
     source_name = feed_info["name"]
     handle = feed_info["handle"].lstrip("@").strip()
     platforms = feed_info.get("platforms") or ["telegram", "eitaa"]
 
     for platform in platforms:
-        url = f"https://t.me/s/{handle}" if platform == "telegram" else f"https://eitaa.com/{handle}"
+        if platform == "telegram":
+            url = f"https://t.me/s/{handle}"
+        elif platform == "eitaa":
+            url = f"https://eitaa.com/{handle}"
+        elif platform == "bale":
+            url = f"https://ble.ir/{handle}"
+        else:
+            continue
+
         try:
             resp = safe_get(url, timeout=18)
             if not resp.ok:
@@ -1012,7 +1155,12 @@ def fetch_channel_entries(feed_info: dict) -> list:
                 continue
             if not resp.encoding or resp.encoding.lower() == "iso-8859-1":
                 resp.encoding = resp.apparent_encoding or "utf-8"
-            entries = parse_channel_messages(resp.text, resp.url or url, source_name, platform)
+
+            if platform == "bale":
+                entries = parse_bale_messages(resp.text, resp.url or url, handle, source_name)
+            else:
+                entries = parse_channel_messages(resp.text, resp.url or url, source_name, platform)
+
             print(f"کانال {source_name} ({platform}): {len(entries)} پست دریافت شد.")
             if entries:
                 return entries
@@ -1179,7 +1327,7 @@ def fetch_article_data(url: str, fallback_summary: str) -> tuple[str, str, str]:
     clean_fallback = clean_html_text(fallback_summary)
     real_url = resolve_article_url(url)
 
-    if is_google_news_url(real_url) or any(host in real_url for host in ("t.me/", "eitaa.com/")):
+    if is_google_news_url(real_url) or any(host in real_url for host in ("t.me/", "eitaa.com/", "ble.ir/")):
         return clean_fallback[:3500], "", real_url
 
     try:
