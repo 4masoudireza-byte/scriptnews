@@ -101,7 +101,8 @@
     "8adb74e6832ec6d32eedd442d021174e936d32c5a9ee4b645c4d455c18dc6236",
     "2e2f412abbbf2b59486c906faf848430b7a0acdd6e262f21c8142ec019c8ff95",
     "6858c3abe571e3d85acf38628065dc56eab454c1c83c83f6654b1cdfd9479f03",
-    "a3d932570272ff9106839c48b284b0272e4304c8f753bb124001da00b4121ed2"
+    "a3d932570272ff9106839c48b284b0272e4304c8f753bb124001da00b4121ed2",
+    "93528fa21d171657cb77dd2fd8aedf45a770df65ff39d349d2063b9dc4a7481e"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -190,7 +191,8 @@
     "به احترام آیدا پناهنده کلاه از سر برمی‌دارم/ ایستادگی برای حفظ محتوای «سرخ و سیاه»",
     "سینما فرایندی زنده است مانند زندگی / «نویسنده»؛ روایتی متفاوت از نسبت هنر، جامعه و واقعیت در سینمای ایران",
     "مسلسل «صيف جاف» الحلقة 5.. عودة عثمان تقلب موازين الصراع وتضع بهار أمام قرارات مصيرية - صدى البلد",
-    "Could 'La Bola Negra' Earn Netflix Its First Best Picture Win?"
+    "Could 'La Bola Negra' Earn Netflix Its First Best Picture Win?",
+    "Paramount Lights Up National Theatre For ‘Children Of Blood And Bone’ - LEADERSHIP Newspapers"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -682,13 +684,25 @@
     "b56a896feb35bfa08159fc008a7a9a12c4e974b350be36b2f590cb65dcf393d6",
     "e7d412620ada92fa9abe6f3b34e1a1f70cb02672599917db48e7a415ab0f88b0",
     "befd04cb7f931c91d16e56b57f9b822efab5920077bbb129961297610e9b9b01",
-    "b3b36bd5631f496e444745ab1c17b03c5a2b5d8b0b494bb7ed676df530b9525b"
+    "b3b36bd5631f496e444745ab1c17b03c5a2b5d8b0b494bb7ed676df530b9525b",
+    "a13e225e765df75b383638adb928d1eb601fefb34c066b1b36d85447f6be18b9",
+    "bb38f9053df7c1ae83a17bdc7448b83f5707d3b46fb206261e61fe13ae6cbf3b",
+    "78961e6189eecec9b4b2ff3f971fc0936d6b07704e45f822003a7afd20ec7830",
+    "fa3074dbdf6165ef4ad4bb60df390adcd49f8e24cfc0046aaf6c0a9dc796aa9d",
+    "ee2293e3e3ba162faf2b5724e74898db6711bad3b08a4493061d619af86494b9",
+    "979e1db48edbef5f1a64501362f25a1b997ce4b0721cda0fb5776ff723a7e2ba",
+    "d06c9572d2b862506c78abf9d1be69a65055c4650f17b572287a7af54515152f",
+    "16933eb5cd77675ea6d25777ae2b11bba796709f9577e4148e5171c20bde4883",
+    "cc4f24867dcf408a5ea9138aa07f0c00dcc55c7fdd9616c676e88750414760f8",
+    "aa127173cedf7e61bd59a40872d703bb612228099ec1616b96f57a02329064c8",
+    "9bae7f0df583727845f7beedaeb6b1a95c0e2788da57709c88fde63080b7bde9",
+    "28a150a3e1a19f6935dbc360b138cb11c860fa56d42812f7dbd8d408d583db4d"
   ],
   "daily_counts": {
     "date": "2026-12-31",
     "counts": {
       "iran_script_adapt": 0,
-      "islamic_script_adapt": 0,
+      "islamic_script_adapt": 1,
       "world_script_adapt": 1
     },
     "iran_mediums": {
@@ -854,6 +868,12 @@
       "headline": "خیزش فیلم «توپ سیاه» برای پایان دادن به طلسم اسکار نتفلیکس",
       "lead": "فیلم حماسی و تاریخی «توپ سیاه» (La Bola Negra) به عنوان بخت اصلی نتفلیکس برای کسب نخستین جایزه بهترین فیلم اسکار مطرح شده است.",
       "raw_title": "Could 'La Bola Negra' Earn Netflix Its First Best Picture Win?"
+    },
+    {
+      "date": "2026-12-31",
+      "headline": "اقتباس سینمایی «فرزندان خون و استخوان» در نیجریه",
+      "lead": "کمپانی پارامونت با برگزاری مراسمی ویژه در تئاتر ملی نیجریه، مسیر تولید فیلم اقتباسی «فرزندان خون و استخوان» را هموار کرد.",
+      "raw_title": "Paramount Lights Up National Theatre For ‘Children Of Blood And Bone’ - LEADERSHIP Newspapers"
     }
   ]
 }
