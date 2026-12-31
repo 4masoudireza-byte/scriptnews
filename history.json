@@ -104,7 +104,8 @@
     "a3d932570272ff9106839c48b284b0272e4304c8f753bb124001da00b4121ed2",
     "93528fa21d171657cb77dd2fd8aedf45a770df65ff39d349d2063b9dc4a7481e",
     "7d6bf9b87cc7118242bc292849cf7c5b1ad5ecb3604173c7a109d9889837c4de",
-    "d55fc662c51c8342f8134a0c980324d05b478c4aa4524c992ed2bf5f487232be"
+    "d55fc662c51c8342f8134a0c980324d05b478c4aa4524c992ed2bf5f487232be",
+    "26730e3f0cdd777a737a48a4097787e5ae015bfe9f5f6eead7d6ca89b956e80c"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -196,7 +197,8 @@
     "Could 'La Bola Negra' Earn Netflix Its First Best Picture Win?",
     "Paramount Lights Up National Theatre For ‘Children Of Blood And Bone’ - LEADERSHIP Newspapers",
     "باحث سيناريو يدعو للاستفادة من قضايا «الداخلية» الجنائية في السينما السعودية - جهات الإخبارية",
-    "🎥 تیزر سریال «خرداد» منتشر شد"
+    "🎥 تیزر سریال «خرداد» منتشر شد",
+    "Bursa’da Bir Yanım Üsküp dizisi TRT Türk’te başlıyor - Ensondakika"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -738,13 +740,29 @@
     "28532a42b494269e5af24a0797f0a82750b275f45e6e004846c13e02ca3063a8",
     "29861877fa9d0586fd274736e018b873696ddedd0c6364d3883cf6821a330e4f",
     "61e51d6b5978c7bd118cc4f15f4c129f47df8d80282c31d7761bdae6cbaafb66",
-    "d297ec4ef132600d9149ca52a4b200bc10598358b6a472b2f90876a842508e03"
+    "d297ec4ef132600d9149ca52a4b200bc10598358b6a472b2f90876a842508e03",
+    "2d0beeb1802e899de81d86be469695aaa9b4527f1856c83da38d66fe80ad79ef",
+    "ecb5d883d9430a147b0b2e2384a79435fd486bd435b5f063973f061a7c300c56",
+    "3b08716ba9ae337d3683092df86717ce7cd6ce04b86cf43d10ff823f203f5556",
+    "eec338e9847763081cd24c70eb28af2f87960771701f5711bbc68d7b6cf4a376",
+    "c66db826b08ca1fff390cce3185cd493afbf85dd9c0230bffa164394281f3cb9",
+    "a4ec04840ee5d5e7a634cdb1330c117b2a1041b9082488fa521c43f315bedcc9",
+    "bbc5e03444e0d1578d33b6e3fe868f089a2a300cfa0f208b98d838a4f341d428",
+    "3ce9cbc4e9775e1285a5a0e49f38be13f25ab2e872f96170cbc609e3a14bea52",
+    "18d55054a376ee6a5f1aab6d385be7f1c34b8abf4511eec7bde8da960fcaf6f3",
+    "023d38282c4d256c8fbe0e923b67a8efd291b47ca85412335d678cb2079e12b8",
+    "010acfc52721fba2dcacfb2937cdccf9785b9ea05229c6d47a063a0023873b74",
+    "0a6463a02560b0aa070c597d65e313d9a966e37b46dcd0d67f01c01cfcc69063",
+    "c0c65ff275cd1ac31a1324a55e5182db49cda21c851bcf3696d72d6093ab04c3",
+    "91d8726fcb466735f9a6a18e551f59719b12da1de53f845f12e931769f833f4f",
+    "7197fc6facb83e7a03aea3c0b5af082b81f09454a94d6a3a46e7f0fa5833c074",
+    "1e0237ef7fb7c9c047a294a4bae0e56bc1f8c4e036b1edf3aa0b0280e4a9cc07"
   ],
   "daily_counts": {
     "date": "2026-12-31",
     "counts": {
       "iran_script_adapt": 1,
-      "islamic_script_adapt": 2,
+      "islamic_script_adapt": 3,
       "world_script_adapt": 1
     },
     "iran_mediums": {
@@ -928,6 +946,12 @@
       "headline": "انتشار تیزر سریال «خرداد» با قلم امیرمحمد عبدی",
       "lead": "سریال تلویزیونی «خرداد» به نویسندگی امیرمحمد عبدی آماده پخش از شبکه یک سیما شد.",
       "raw_title": "🎥 تیزر سریال «خرداد» منتشر شد"
+    },
+    {
+      "date": "2026-12-31",
+      "headline": "آغاز پخش سریال ترکی «یک پای من در بورسا، یک پایم در اسکوپیه» از تی‌آرتی",
+      "lead": "سریال تلویزیونی جدید «یک پای من در بورسا، یک پایم در اسکوپیه» از آنتن شبکه تی‌آرتی ترک پخش خود را آغاز می‌کند.",
+      "raw_title": "Bursa’da Bir Yanım Üsküp dizisi TRT Türk’te başlıyor - Ensondakika"
     }
   ]
 }
