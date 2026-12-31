@@ -102,7 +102,8 @@
     "2e2f412abbbf2b59486c906faf848430b7a0acdd6e262f21c8142ec019c8ff95",
     "6858c3abe571e3d85acf38628065dc56eab454c1c83c83f6654b1cdfd9479f03",
     "a3d932570272ff9106839c48b284b0272e4304c8f753bb124001da00b4121ed2",
-    "93528fa21d171657cb77dd2fd8aedf45a770df65ff39d349d2063b9dc4a7481e"
+    "93528fa21d171657cb77dd2fd8aedf45a770df65ff39d349d2063b9dc4a7481e",
+    "7d6bf9b87cc7118242bc292849cf7c5b1ad5ecb3604173c7a109d9889837c4de"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -192,7 +193,8 @@
     "سینما فرایندی زنده است مانند زندگی / «نویسنده»؛ روایتی متفاوت از نسبت هنر، جامعه و واقعیت در سینمای ایران",
     "مسلسل «صيف جاف» الحلقة 5.. عودة عثمان تقلب موازين الصراع وتضع بهار أمام قرارات مصيرية - صدى البلد",
     "Could 'La Bola Negra' Earn Netflix Its First Best Picture Win?",
-    "Paramount Lights Up National Theatre For ‘Children Of Blood And Bone’ - LEADERSHIP Newspapers"
+    "Paramount Lights Up National Theatre For ‘Children Of Blood And Bone’ - LEADERSHIP Newspapers",
+    "باحث سيناريو يدعو للاستفادة من قضايا «الداخلية» الجنائية في السينما السعودية - جهات الإخبارية"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -696,13 +698,23 @@
     "cc4f24867dcf408a5ea9138aa07f0c00dcc55c7fdd9616c676e88750414760f8",
     "aa127173cedf7e61bd59a40872d703bb612228099ec1616b96f57a02329064c8",
     "9bae7f0df583727845f7beedaeb6b1a95c0e2788da57709c88fde63080b7bde9",
-    "28a150a3e1a19f6935dbc360b138cb11c860fa56d42812f7dbd8d408d583db4d"
+    "28a150a3e1a19f6935dbc360b138cb11c860fa56d42812f7dbd8d408d583db4d",
+    "b016f283d0e9ea1e8a71e706254f85ad4303ac3a1d79a7ce0bc51496a5cdc2b9",
+    "f1c29c31d99a5c509acab4d86f1d27f8eb608c8a77debd1b9049ded20c8388b2",
+    "784a8aecf909b0c285b62d44113a0b378f9a27e9bd43ae716cf0e1180d201cff",
+    "150c2ce2fa6799590b01b9ec5d4047125aa7886f8f4e74b6e40bb656cc4d5751",
+    "b3d5d0d1955684e6e7cdc7e9aa89aad06adb9a818107659ea8be12e94cd59a81",
+    "6a180c7d651ff1b7d02a92b34ffc4698bb41dee50af5f3f90b3b5bc99c3d58bc",
+    "9da3f02871f282795a664720d05c0bdd531a0c11ba37d077c228a94d48d04ead",
+    "74c0f012796a573c2e3af863749c1ac12839fbffa3886bdc1d13edba11666f41",
+    "87d50e22e13b86eaf6ef62213ad17fa58969ba318e2bfa7e8f7b011a90fedd05",
+    "d0e7eabd1be281b34b61f55d5524d7c7d6e6b7b18b7509251d9c3f805de1c630"
   ],
   "daily_counts": {
     "date": "2026-12-31",
     "counts": {
       "iran_script_adapt": 0,
-      "islamic_script_adapt": 1,
+      "islamic_script_adapt": 2,
       "world_script_adapt": 1
     },
     "iran_mediums": {
@@ -874,6 +886,12 @@
       "headline": "اقتباس سینمایی «فرزندان خون و استخوان» در نیجریه",
       "lead": "کمپانی پارامونت با برگزاری مراسمی ویژه در تئاتر ملی نیجریه، مسیر تولید فیلم اقتباسی «فرزندان خون و استخوان» را هموار کرد.",
       "raw_title": "Paramount Lights Up National Theatre For ‘Children Of Blood And Bone’ - LEADERSHIP Newspapers"
+    },
+    {
+      "date": "2026-12-31",
+      "headline": "دعوت برای بهره‌گیری از پرونده‌های جنایی وزارت کشور در سینمای عربستان",
+      "lead": "یک پژوهشگر حوزه فیلم‌نامه بر ضرورت استفاده از پرونده‌های جنایی و امنیتی وزارت کشور در درام‌های سینمایی تأکید کرد.",
+      "raw_title": "باحث سيناريو يدعو للاستفادة من قضايا «الداخلية» الجنائية في السينما السعودية - جهات الإخبارية"
     }
   ]
 }
