@@ -112,7 +112,8 @@
     "16056cbcb2c3a3dbdbaaefd9a3b6c6a880ce9fbbe48d7d6165fe7852dd1efd96",
     "3225b3034dc1d5b5cbaf3e8eb0acb7a38c3a65ad79b87aed6e7e49909772b51a",
     "81c848bbde4f969ee8aa96161eae68a3850493fff623a577fb793dba34bd6a08",
-    "a6ee79393faf9fc81e2d4fc6ccbc89741b02feb0ae6d77a3c12708732f44d329"
+    "a6ee79393faf9fc81e2d4fc6ccbc89741b02feb0ae6d77a3c12708732f44d329",
+    "d4994953f5d075affa89bd2a7c250c603861aeff2bc25b24fee73afd2d5d998a"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -211,7 +212,8 @@
     "Blue Card: Goodbye Julia Team Begins Filming New Drama - tbreak.com",
     "في ذكرى ميلاد إحسان عبد القدوس.. حكاية أديب غيّر شكل الرواية العربية وخلّد أعماله في السينما - جريدة عالم النجوم",
     "خون دختران روی پرده‌های سفید/ لورکا، شاملو و اجرای «خانه برناردا آلبا»",
-    "Mo Abudu’s ‘Baba Segi’s Wives’ makes box-office history with N1bn earnings - Goldmyne TV"
+    "Mo Abudu’s ‘Baba Segi’s Wives’ makes box-office history with N1bn earnings - Goldmyne TV",
+    "رئیس رسانه ملی از پشت‌صحنه «رئیسعلی» بازدید کرد؛ بازنمایی مقاومت مردم"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -881,17 +883,20 @@
     "2f6b44fae8f487be75fd75b2503cded5138e1ae6ab6b82e8938b652755995ecf",
     "58bb1b74d9ec9de5a18d687446e0d12b526bc70f81072c24c4448c32299a2918",
     "b3ddf6d7a619bd3c51950bbcf1ce34788efec0676a07080567f5b452ff9a9372",
-    "22821fc9f6fc9f0ed7906cd95cf2fb7506e7400239669720f830a2943e52297c"
+    "22821fc9f6fc9f0ed7906cd95cf2fb7506e7400239669720f830a2943e52297c",
+    "ff6f15719b6207c922ea87d7882118675ab6e41756f866fefb9fa6bd4b4f3766",
+    "58c26aa45d67199c542ab02c7651593440de8f3892a3df01c32f1cff99b1bd0f",
+    "5476e807dd1098623938f6c8918f0cd406bbb82285cd6d4d5d17fc45a192e1cf"
   ],
   "daily_counts": {
     "date": "2027-01-01",
     "counts": {
-      "iran_script_adapt": 2,
+      "iran_script_adapt": 3,
       "islamic_script_adapt": 3,
       "world_script_adapt": 1
     },
     "iran_mediums": {
-      "tv": 1,
+      "tv": 2,
       "cinema": 0,
       "vod": 0,
       "other": 1
@@ -1113,6 +1118,12 @@
       "headline": "رکوردشکنی تاریخی فیلم اقتباسی «همسران بابا سگی» در گیشه نیجریه",
       "lead": "فیلم سینمایی اقتباسی «همسران بابا سگی» به تهیه‌کنندگی مو ابودو توانست با عبور از مرز یک میلیارد نایرا، تاریخ‌ساز شود.",
       "raw_title": "Mo Abudu’s ‘Baba Segi’s Wives’ makes box-office history with N1bn earnings - Goldmyne TV"
+    },
+    {
+      "date": "2027-01-01",
+      "headline": "بازدید رئیس صداوسیما از پشت‌صحنه سریال اقتباسی «رئیسعلی»",
+      "lead": "رئیس رسانه ملی در بازدید از لوکیشن سریال «رئیسعلی» به کارگردانی رضا میرکریمی، بر اهمیت بازنمایی تاریخ مقاومت جنوب تأکید کرد.",
+      "raw_title": "رئیس رسانه ملی از پشت‌صحنه «رئیسعلی» بازدید کرد؛ بازنمایی مقاومت مردم"
     }
   ]
 }
