@@ -108,7 +108,8 @@
     "26730e3f0cdd777a737a48a4097787e5ae015bfe9f5f6eead7d6ca89b956e80c",
     "ce4f80e0844d178a0c210ddc8273bc764a8294eac01168030f0f68dc5341e413",
     "2e8e6690296047d19eed82feddcfb7c3aa4a4bf5be67463824c5d8a5a9f4ed0d",
-    "18220348901ef41e08a706416e424478d72715658b67018d6804b6b3bde6e1f2"
+    "18220348901ef41e08a706416e424478d72715658b67018d6804b6b3bde6e1f2",
+    "16056cbcb2c3a3dbdbaaefd9a3b6c6a880ce9fbbe48d7d6165fe7852dd1efd96"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -204,7 +205,8 @@
     "Bursa’da Bir Yanım Üsküp dizisi TRT Türk’te başlıyor - Ensondakika",
     "What I did in 2026",
     "ماجرای «خرداد» و جنگ و بازگشت به ایران؛ بیلبوردهایی که حاشیه‌ساز شد",
-    "Blue Card: Goodbye Julia Team Begins Filming New Drama - tbreak.com"
+    "Blue Card: Goodbye Julia Team Begins Filming New Drama - tbreak.com",
+    "في ذكرى ميلاد إحسان عبد القدوس.. حكاية أديب غيّر شكل الرواية العربية وخلّد أعماله في السينما - جريدة عالم النجوم"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -859,13 +861,19 @@
     "e9e5dcde87af1cd6423551ce2d672bb95454e649dacb3eb605dc3302961490b7",
     "29842967edc8a09b21ae3deba5e1d44c9d5e318bd0980197fc764b8734261bc4",
     "3100ad14a71b7d2fbb953e4fe84755d70d5c397082089fa4a3e2941a224b2322",
-    "214166e6ff9c145c1c875610baa1b6bef2d55d65cd5d79fb401e85c4fbc9fea4"
+    "214166e6ff9c145c1c875610baa1b6bef2d55d65cd5d79fb401e85c4fbc9fea4",
+    "bcc6977a334806f53cbc7c5f206838fea8cb3428b41023c884559580d73858e6",
+    "1153632d6e6f39d8f2b89c762863c49719d531e17ee468b95d546f89e14d79cd",
+    "3cee65dea563f5ff83cffd12e99d46f5f81109e872234bfe30501447a3a21db7",
+    "6a4be06d52e86c9743b7bbe1ea9ef47825ac19786b6fb6f9c7429073ff562f98",
+    "e4e66ad47dae054fba6b62679bb7faa438c4cf306edec75754f1d4ba6d6a3bf1",
+    "e03bb9de08738a9f8f3c3f294b979a84f2f7c4d8c2438439bde3489d734c30fe"
   ],
   "daily_counts": {
     "date": "2027-01-01",
     "counts": {
       "iran_script_adapt": 1,
-      "islamic_script_adapt": 1,
+      "islamic_script_adapt": 2,
       "world_script_adapt": 1
     },
     "iran_mediums": {
@@ -1073,6 +1081,12 @@
       "headline": "آغاز فیلم‌برداری درام جدید سازندگان «خداحافظ جولیا»",
       "lead": "تیم سازنده فیلم موفق «خداحافظ جولیا» تولید پروژه سینمایی جدید خود با عنوان «کارت آبی» (Blue Card) را کلید زدند.",
       "raw_title": "Blue Card: Goodbye Julia Team Begins Filming New Drama - tbreak.com"
+    },
+    {
+      "date": "2027-01-01",
+      "headline": "پاسداشت میراث اقتباس‌های سینمایی احسان عبدالقدوس",
+      "lead": "در سالگرد تولد احسان عبدالقدوس، نگاهی به نقش تحول‌آفرین این نویسنده مصری در پیوند میان ادبیات داستانی و پرده نقره‌ای سینما انداخته شده است.",
+      "raw_title": "في ذكرى ميلاد إحسان عبد القدوس.. حكاية أديب غيّر شكل الرواية العربية وخلّد أعماله في السينما - جريدة عالم النجوم"
     }
   ]
 }
