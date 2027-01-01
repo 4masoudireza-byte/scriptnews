@@ -111,7 +111,8 @@
     "18220348901ef41e08a706416e424478d72715658b67018d6804b6b3bde6e1f2",
     "16056cbcb2c3a3dbdbaaefd9a3b6c6a880ce9fbbe48d7d6165fe7852dd1efd96",
     "3225b3034dc1d5b5cbaf3e8eb0acb7a38c3a65ad79b87aed6e7e49909772b51a",
-    "81c848bbde4f969ee8aa96161eae68a3850493fff623a577fb793dba34bd6a08"
+    "81c848bbde4f969ee8aa96161eae68a3850493fff623a577fb793dba34bd6a08",
+    "a6ee79393faf9fc81e2d4fc6ccbc89741b02feb0ae6d77a3c12708732f44d329"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -209,7 +210,8 @@
     "ماجرای «خرداد» و جنگ و بازگشت به ایران؛ بیلبوردهایی که حاشیه‌ساز شد",
     "Blue Card: Goodbye Julia Team Begins Filming New Drama - tbreak.com",
     "في ذكرى ميلاد إحسان عبد القدوس.. حكاية أديب غيّر شكل الرواية العربية وخلّد أعماله في السينما - جريدة عالم النجوم",
-    "خون دختران روی پرده‌های سفید/ لورکا، شاملو و اجرای «خانه برناردا آلبا»"
+    "خون دختران روی پرده‌های سفید/ لورکا، شاملو و اجرای «خانه برناردا آلبا»",
+    "Mo Abudu’s ‘Baba Segi’s Wives’ makes box-office history with N1bn earnings - Goldmyne TV"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -870,13 +872,22 @@
     "3cee65dea563f5ff83cffd12e99d46f5f81109e872234bfe30501447a3a21db7",
     "6a4be06d52e86c9743b7bbe1ea9ef47825ac19786b6fb6f9c7429073ff562f98",
     "e4e66ad47dae054fba6b62679bb7faa438c4cf306edec75754f1d4ba6d6a3bf1",
-    "e03bb9de08738a9f8f3c3f294b979a84f2f7c4d8c2438439bde3489d734c30fe"
+    "e03bb9de08738a9f8f3c3f294b979a84f2f7c4d8c2438439bde3489d734c30fe",
+    "1ef45c6cb98eaba8f5f6ded21d43b69fc338651e3c3a451ca6fbf45f3dc9fb8a",
+    "54f3565bbd9818467c3544568585233bd2b0e97a938885d7dcbbee4565f7a75d",
+    "a2ec30e5be24abad4e57ac342e4361f3013388e150f3429ce0be324221cc61b4",
+    "d878f99e3737dff55ff548e20bbb85ddc5ebe8053700b9a11f40e6adc90f8a05",
+    "a4f6e3416d57460884c621644f1457d6ed8936d4511a4f337ff07f97e80a1d78",
+    "2f6b44fae8f487be75fd75b2503cded5138e1ae6ab6b82e8938b652755995ecf",
+    "58bb1b74d9ec9de5a18d687446e0d12b526bc70f81072c24c4448c32299a2918",
+    "b3ddf6d7a619bd3c51950bbcf1ce34788efec0676a07080567f5b452ff9a9372",
+    "22821fc9f6fc9f0ed7906cd95cf2fb7506e7400239669720f830a2943e52297c"
   ],
   "daily_counts": {
     "date": "2027-01-01",
     "counts": {
       "iran_script_adapt": 2,
-      "islamic_script_adapt": 2,
+      "islamic_script_adapt": 3,
       "world_script_adapt": 1
     },
     "iran_mediums": {
@@ -1096,6 +1107,12 @@
       "headline": "واکاوی درام و اقتباس در «خانه برناردا آلبا» اثر فدریکو گارسیا لورکا",
       "lead": "نگاهی به ساختار دراماتیک، ترجمه‌های فارسی و جهان نمایشنامه برجسته «خانه برناردا آلبا» نوشته فدریکو گارسیا لورکا.",
       "raw_title": "خون دختران روی پرده‌های سفید/ لورکا، شاملو و اجرای «خانه برناردا آلبا»"
+    },
+    {
+      "date": "2027-01-01",
+      "headline": "رکوردشکنی تاریخی فیلم اقتباسی «همسران بابا سگی» در گیشه نیجریه",
+      "lead": "فیلم سینمایی اقتباسی «همسران بابا سگی» به تهیه‌کنندگی مو ابودو توانست با عبور از مرز یک میلیارد نایرا، تاریخ‌ساز شود.",
+      "raw_title": "Mo Abudu’s ‘Baba Segi’s Wives’ makes box-office history with N1bn earnings - Goldmyne TV"
     }
   ]
 }
