@@ -105,7 +105,8 @@
     "93528fa21d171657cb77dd2fd8aedf45a770df65ff39d349d2063b9dc4a7481e",
     "7d6bf9b87cc7118242bc292849cf7c5b1ad5ecb3604173c7a109d9889837c4de",
     "d55fc662c51c8342f8134a0c980324d05b478c4aa4524c992ed2bf5f487232be",
-    "26730e3f0cdd777a737a48a4097787e5ae015bfe9f5f6eead7d6ca89b956e80c"
+    "26730e3f0cdd777a737a48a4097787e5ae015bfe9f5f6eead7d6ca89b956e80c",
+    "ce4f80e0844d178a0c210ddc8273bc764a8294eac01168030f0f68dc5341e413"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -198,7 +199,8 @@
     "Paramount Lights Up National Theatre For ‘Children Of Blood And Bone’ - LEADERSHIP Newspapers",
     "باحث سيناريو يدعو للاستفادة من قضايا «الداخلية» الجنائية في السينما السعودية - جهات الإخبارية",
     "🎥 تیزر سریال «خرداد» منتشر شد",
-    "Bursa’da Bir Yanım Üsküp dizisi TRT Türk’te başlıyor - Ensondakika"
+    "Bursa’da Bir Yanım Üsküp dizisi TRT Türk’te başlıyor - Ensondakika",
+    "What I did in 2026"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -822,17 +824,25 @@
     "d191e15419e1e93d72b1926cf4d7c5fdfc8aaf7c447bd1fca576e37f382d7e05",
     "48875fcf25084bd5a92856c37fc790648127863667a8e09e70066465ef07a019",
     "7e40f65cdbfb74430a4e607099ffb5c8c340aca90f7f92108db4dbfb4617a0bf",
-    "b79bb1bb669a12763969d18df1d59ca02094e4762ee8ac822e806b43167e75c9"
+    "b79bb1bb669a12763969d18df1d59ca02094e4762ee8ac822e806b43167e75c9",
+    "b0e862fd95afec9297b242c6666f1d41aa7d1f622c94e3f52eb87bf858c3fa07",
+    "3fc91e7cb6d33c84a6c402e52114a622d0c7bfcd9f634ebcf79b012d0f483c76",
+    "66816549fa5dc8679e4fd171504078b59589393c5c0cfc7ed6be3348a7737bc7",
+    "81f8d7ff6166cea0f4df6e5e370d608dc22b085f41da6879549e42c3ab51924a",
+    "3c9770559e4fb18883bc477997ef26e4c0ffb690159b4a9d0cc297c89fe37517",
+    "203d983c5173509e3e2099b730c14327d268fcc7324a118836b79147595e3147",
+    "332c4a5c34da300ea6f91e0088a0707bdea826d41e6de9b51a51c0d59b4d5d65",
+    "e69575aa50a3deedcc3fa2e7eaaf60e98cd90b21e5e348383e21198080dc798f"
   ],
   "daily_counts": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "counts": {
-      "iran_script_adapt": 1,
-      "islamic_script_adapt": 3,
+      "iran_script_adapt": 0,
+      "islamic_script_adapt": 0,
       "world_script_adapt": 1
     },
     "iran_mediums": {
-      "tv": 1,
+      "tv": 0,
       "cinema": 0,
       "vod": 0,
       "other": 0
@@ -1018,6 +1028,12 @@
       "headline": "آغاز پخش سریال ترکی «یک پای من در بورسا، یک پایم در اسکوپیه» از تی‌آرتی",
       "lead": "سریال تلویزیونی جدید «یک پای من در بورسا، یک پایم در اسکوپیه» از آنتن شبکه تی‌آرتی ترک پخش خود را آغاز می‌کند.",
       "raw_title": "Bursa’da Bir Yanım Üsküp dizisi TRT Türk’te başlıyor - Ensondakika"
+    },
+    {
+      "date": "2027-01-01",
+      "headline": "جان آگوست جزئیات اقتباس از بازی «دی‌جندز اند دراگونز» را فاش کرد",
+      "lead": "جان آگوست نویسنده سرشناس از توسعه سریال اقتباسی «ریون‌لوفت» با همکاری آلفونسو کوارون برای نتفلیکس خبر داد.",
+      "raw_title": "What I did in 2026"
     }
   ]
 }
