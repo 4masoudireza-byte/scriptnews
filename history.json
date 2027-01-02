@@ -121,7 +121,8 @@
     "f84a998684209b2edd6bb13a3b0c5be9ce9f622e262859df416a3fdc3b6c890e",
     "dc2ce7f2151cd2c2096a99f4c39a7b1525d8eb71fb7d9d8e583da98fddc578bb",
     "c4e6ef83811472a69130a6626154f6d2e7380bb6e392317e7b670f7b7b44b025",
-    "3b4fb62d33895a840d0396cc8929cbe37f7986f6997bbb31bf853406c89e6309"
+    "3b4fb62d33895a840d0396cc8929cbe37f7986f6997bbb31bf853406c89e6309",
+    "78fe02e6cf414083c0218ac770252df17f88bdeb6617c8ce28664c3e4dcca247"
   ],
   "recent_titles": [
     "بسته‌های خالی به جای گوشی‌های گران‌قیمت؛ کلاهبرداری جدید در زنجیره تأمین گوگل",
@@ -226,7 +227,8 @@
     "«سیزده‌ ساله‌ها» در مرز مردانگی و پایان کودکی",
     "کاوه سجادی حسینی: دو فیلم‌نامه کمدی‌ام در وزارت ارشاد رد شد تا به «سومری‌ها» رسیدم",
     "مهدی ارگانی: کاش از بهرام بیضایی نمی‌خواستم «مرگ یزدگرد» را برایمان «بوبین» کند",
-    "Netflix Sets Narnia The Magicians Nephew for 2027 Release - BeritaJejaring.co.id"
+    "Netflix Sets Narnia The Magicians Nephew for 2027 Release - BeritaJejaring.co.id",
+    "Harry Potter first look reportedly gives Lucius Malfoy an early entrance - Digg"
   ],
   "rejected_hashes": [
     "ad5f69365fef59fde65736765b270d01e7dafa391eed76652d2f6a8f7bfcd346",
@@ -958,14 +960,19 @@
     "67aa010a75f7a8eb7d992be55fccf0189a552ab5d07678fa5ad88d475f71953a",
     "9554edb3ad5e69ac38e099e77a9a46e53a50b964ff72fd68e9a74691817c641e",
     "3aa18125efe1f9905454e63b9731cd646bf82b5b567e49d933e8d7f6e87e2b48",
-    "c0feabd019edbb4543808a2313ffc0ab772bb183dcb2aab5b22acedb0c7e47ab"
+    "c0feabd019edbb4543808a2313ffc0ab772bb183dcb2aab5b22acedb0c7e47ab",
+    "c13b3e4a9af6705af519f195cb5346c27cf176bc0e035407343f6c28bc25b16f",
+    "705c728790e308ecccf7bf93d224f71c9ee3ecf8713ce497e88fdd3a73166aab",
+    "33d53b4e81f20c607d77e01477ef0cff118ce48f29b6dbf027be54aac7857fe3",
+    "6b4f2b5aed5fa073c951f7f0aa11815ac275f4aec819919fa3674784ac30d582",
+    "643f4119462e630fa1cdd7d50a58dd4e86bc68fa76549186834e9f314f1b5e3a"
   ],
   "daily_counts": {
     "date": "2027-01-02",
     "counts": {
       "iran_script_adapt": 0,
       "islamic_script_adapt": 1,
-      "world_script_adapt": 0
+      "world_script_adapt": 1
     },
     "iran_mediums": {
       "tv": 0,
@@ -1226,6 +1233,12 @@
       "headline": "اقتباس نتفلیکس از «خواهرزاده جادوگر» نارنیا در راه اکران",
       "lead": "پلتفرم نتفلیکس برنامه قطعی خود برای انتشار فیلم اقتباسی جدید از جهان نارنیا را اعلام کرد.",
       "raw_title": "Netflix Sets Narnia The Magicians Nephew for 2027 Release - BeritaJejaring.co.id"
+    },
+    {
+      "date": "2027-01-02",
+      "headline": "حضور زودهنگام لوسیوس مالفوی در سریال «هری پاتر»",
+      "lead": "نخستین تصاویر و گزارش‌های رسمی از پشت‌صحنه سریال اقتباسی «هری پاتر» حاکی از ورود زودهنگام شخصیت لوسیوس مالفوی به خط روایی داستان است.",
+      "raw_title": "Harry Potter first look reportedly gives Lucius Malfoy an early entrance - Digg"
     }
   ]
 }
